@@ -11,6 +11,8 @@
 - `RUN=$HOME/.agents/skills/blender-core/scripts/run_in_blender.py` (never Drive FUSE copy; if `readlink -f "$RUN"` is under `/content/drive`, copy the skill's `scripts/` to `/tmp` and run that)
 - `PH=$HOME/tools/polyhaven_fetch.py` (cache: `/tmp/polyhaven_cache`)
 - `CHK=$HOME/tools/ricks-clips-checker/scripts`
+- Repo helpers: `tools/` (canonical `polyhaven_fetch.py`, `vo_words_to_checker.py`, voice, loudness, captions, checker); stage prompts: `prompts/`
+- `CHROME=/tmp/gpu/chrome` from `tools/setup_gpu_chrome.sh` (T4 WebGL; plain headless Chrome renders on CPU)
 - `PROD=$STICKMAN_PRODUCTIONS_DIR/<slug>`
 - `TMP=/tmp/stickman_frames/<slug>` (all temp frames, scratch `.blend`, bakes, logs in `/tmp`)
 
@@ -48,7 +50,7 @@
 ## Hook, Ending & Anti-Static Audio
 - If `$PROD/hook_lock.md` exists, copy Line 1, Frame-0 visual, audio hit, and escalation bridge verbatim (`0-3.5s`). Include 1 mid-video re-hook (`~12-18s`). Verify Frame `0` & Frame `15` read muted as a thumbnail (above bottom 30% caption zone).
 - Default ending: **no spoken CTA/outro**; end cleanly on the punchline/loop (`0.04-0.52s` tail).
-- Anti-static audio: avoid `audio.py`'s continuous white-noise `ambience` preset (use `--minimal-sfx` + brief tonal/FLAC cues). Light voice denoise before `acompressor`: `afftdn=nr=8:nf=-45:tn=1,lowpass=f=15000`. Use **two-pass `linear=true` `loudnorm`** (`-15.0 LUFS`, TP `<=-1.2 dBTP`). Encode AAC once from 48 kHz `mix.wav` (`-c:a aac -b:a 192k -ar 48000`).
+- Anti-static audio: avoid `audio.py`'s continuous white-noise `ambience` preset (use `--minimal-sfx` + brief tonal/FLAC cues). Light voice denoise before `acompressor`: `afftdn=nr=8:nf=-45:tn=1,lowpass=f=15000`. Use **two-pass `linear=true` `loudnorm`** (`-15.0 LUFS`, TP `<=-1.2 dBTP`). Run it with `tools/loudnorm_two_pass.py` (exits if ffmpeg falls back to `dynamic`, which lifts the noise floor). Encode AAC once from 48 kHz `mix.wav` (`-c:a aac -b:a 192k -ar 48000`).
 
 ## Token Rules
 - Redirect verbose stdout (`npm`, `blender`, `ffmpeg`, `render-production.cjs`, `measure.py`) to `/tmp/*.log 2>&1`; print exit code + summary line (`tail -n 25` on failure).
@@ -56,5 +58,12 @@
 - Inspect `.shots.jpg` (1 contact sheet) instead of loading raw frames.
 - Reply in compact bullets/tables only, no prose recaps.
 
+## Scene Checks
+- `qa_check.py` and the exporter default to the last selected object: pass explicit `--objects`.
+- `camera_frame.py`: read the `pass` field (`ok` only means it ran).
+- Render from a local productions dir, not Drive FUSE; sync results back to `$PROD`.
+- Depth offsets and props must give the same frame in any render order.
+
 ## Workflow
 - Commit + push when done.
+- This repo is public: never commit API keys, tokens, `.env*`, voice IDs, or media (`*.mp4`, `*.wav`, `*.mp3`, `*.blend`). `FISH_API_KEY` and `FISH_VOICE_ID` come from the environment.
