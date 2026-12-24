@@ -18,7 +18,7 @@ document.body.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(30,width/height,.05,220);
 const json=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' could not be loaded');return r.json();};
-const [plan,castFile]=await Promise.all([json('./plan.json'),json('./cast.json')]);
+const [plan,castFile]=await Promise.all([json(window.PLAN??'./plan.json'),json('./cast.json')]);
 const url=p=>new URL(p,import.meta.url);
 
 // ---------------------------------------------------------------- light

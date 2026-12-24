@@ -49,7 +49,7 @@ for i, (env, cast, pr, fr, mv, bs) in enumerate(INFO):
     bs = [x for x in bs if x[0] < b]
     for k, (s, t) in enumerate(bs):
         beats.append({"id": f"{sid}-{k + 1}", "start": s, "end": bs[k + 1][0] if k + 1 < len(bs) else b, "shot": sid, "purpose": t})
-plan = {"title": "The Christmas UFO", "duration": end / FPS, "fps": FPS, "width": 1080, "height": 1920, "page": "index.html", "profile": "balanced", "mode": "comedy",
+plan = {"title": "The Christmas UFO", "duration": end / FPS, "fps": FPS, "width": 1080, "height": 1920, "page": "short.html" if short else "index.html", "profile": "balanced", "mode": "comedy",
         "narration": {"required": False, "words": [r for r in rows if r["end"] <= end]},
         "assets": {"environments": [E("capsule", night), E("mission-control", room), E("crew-quarters", room), E("orbit", night)],
                    "characters": [{"id": c} for c in ("pilot", "cmdr", "capcom", "fc1", "fc2", "fc3", "santa")], "props": props},
