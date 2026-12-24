@@ -112,7 +112,7 @@ def set_capsule():
         cyl((s * 1.18 - .1, .74, -.83), (s * 1.18 + .1, .74, -.83), .014, STEEL(), seg=12)
         for k in (-.1, .1):
             cyl((s * 1.18 + k, .74, -.86), (s * 1.18 + k, .74, -.825), .012, STEEL(), seg=10)
-        box((s * .62, .55, -.98), (.5, .9, .16), rib)
+        box((s * .60, .55, -.98), (.5, .9, .16), rib)
     box((0, 1.52, -1.0), (.92, .74, .12), panel)
     for x, y, r in ((-.28, 1.72, .1), (0, 1.72, .1), (.28, 1.72, .1)):
         gauge(x, y, -.94, r)
@@ -128,13 +128,13 @@ def set_capsule():
     group("cap-couches")
     fab = cc0("fab", "fabric_pattern_05", tint="#4a5a70", tile=3, metal=0)
     fab2 = cc0("fab2", "fabric_pattern_05", tint="#c8683a", tile=3, metal=0)
-    for x in (-.62, .62):
-        box((x, .92, -.05), (.64, .86, .16), fab)
+    for x in (-.57, .57):
+        box((x, .92, -.05), (.60, .86, .16), fab)
         box((x, 1.40, -.05), (.44, .2, .13), fab2)
         for s in (-1, 1):
-            box((x + s * .30, .98, .03), (.09, .62, .12), fab2)
-            cyl((x + s * .34, .66, -.08), (x + s * .34, .66, .22), .03, DARK(), seg=16)
-            cyl((x + s * .34, .66, .08), (x + s * .27, .42, .08), .02, STEEL(), seg=12)
+            box((x + s * .28, .98, .03), (.085, .62, .12), fab2)
+            cyl((x + s * .32, .66, -.08), (x + s * .32, .66, .22), .028, DARK(), seg=16)
+            cyl((x + s * .32, .66, .08), (x + s * .27, .42, .08), .02, STEEL(), seg=12)
         box((x, .425, .06), (.60, .09, .34), fab)
         box((x, .20, .03), (.38, .42, .24), DARK())
     finish("cap-couches", width=.03, seg=4, res=1024)
@@ -153,19 +153,25 @@ def set_capsule():
     finish("cap-stowage", width=.008, res=1024)
 
     group("cap-dash")
-    box((0, .15, 1.06), (2.5, .30, .30), panel)
-    box((0, .31, 1.04), (2.3, .05, .26), DARK())
-    for i in range(15):
-        x = -1.05 + i * .15
+    box((0, -.72, 1.06), (3.0, 2.04, .30), panel)
+    box((0, .31, 1.04), (2.6, .05, .26), DARK())
+    for i in range(17):
+        x = -1.2 + i * .15
         cyl((x, .32, 1.04), (x, .36, 1.04), .022, [AMBER, CREAM, RED, STEEL, GREEN][i % 5](), seg=16)
-    toggles(0, .17, 1.21, 15, 2, .15, .1)
+    for i in range(7):
+        gauge(-1.08 + i * .36, .10, 1.21, .11)
+    for y in (-.12, -.62, -1.12):
+        toggles(0, y, 1.21, 17, 2, .15, .1)
+        box((0, y - .14, 1.215), (2.6, .02, .03), STEEL(), hard=False)
+    for i in range(5):
+        box((-1.0 + i * .5, y + .75, 1.215), (.40, .16, .04), DARK())
     finish("cap-dash", width=.012, res=1024)
 
 
 def set_mission_control():
     wall = cc0("mwall", "beige_wall_001", tint="#8b9a99", tile=.6)
     group("mc-room")
-    box((0, -.05, -1.0), (8, .1, 6.4), cc0("mfloor", "concrete_floor_painted", tint="#6f7d7c", tile=.7))
+    box((0, -.05, .65), (8, .1, 9.7), cc0("mfloor", "concrete_floor_painted", tint="#6f7d7c", tile=.7))
     box((0, 1.9, -3.75), (8, 3.8, .16), wall)
     for s in (-1, 1):
         box((s * 3.9, 1.9, -1.2), (.16, 3.8, 5.2), wall)
@@ -194,19 +200,19 @@ def set_mission_control():
     group("mc-consoles")
     body = cc0("cbody", "metal_plate_02", tint="#7f9490", metal=0, tile=1.2)
     trim = paint("trim", "#39474b", .45)
-    for x in (-1.3, 0, 1.3):
-        box((x, .375, .50), (1.24, .69, .56), body)
-        box((x, .745, .48), (1.29, .055, .74), trim)
-        box((x, .40, .79), (1.06, .46, .05), trim)
+    for x in (-1.15, 0, 1.15):
+        box((x, .32, .50), (1.10, .58, .56), body)
+        box((x, .635, .48), (1.14, .055, .74), trim)
+        box((x, .345, .79), (.96, .37, .05), trim)
         for k in range(5):
-            box((x, .24 + k * .055, .82), (.8, .018, .03), BLACK(), hard=False)
-        toggles(x, .56, .815, 10, 1, .09, .08)
-        box((x, .05, .5), (1.27, .1, .60), DARK())
-        box((x - .30, .79, .30), (.42, .04, .18), DARK())
-        toggles_top(x - .30, .81, .30)
-    for x, t in ((0, "CAPCOM"), (-1.3, "FIDO"), (1.3, "RETRO")):
-        box((x, .80, .76), (.40, .07, .09), DARK())
-        sign(t, (x, .895, .76), .52, .15, .098, CREAM(), BLACK())
+            box((x, .20 + k * .05, .82), (.76, .018, .03), BLACK(), hard=False)
+        toggles(x, .485, .815, 10, 1, .085, .08)
+        box((x, .05, .5), (1.12, .1, .60), DARK())
+        box((x - .28, .68, .30), (.42, .04, .18), DARK())
+        toggles_top(x - .28, .70, .30)
+    for x, t in ((0, "CAPCOM"), (-1.15, "FIDO"), (1.15, "RETRO")):
+        box((x, .69, .76), (.40, .07, .09), DARK())
+        sign(t, (x, .785, .76), .52, .15, .098, CREAM(), BLACK())
     finish("mc-consoles", width=.012, res=2048)
 
 
@@ -222,7 +228,7 @@ def set_crew_quarters():
     dado = paint("dado", "#7fa3a0", .6)
     wood = paint("woodt", "#a56f42", .5, scale=5)
     group("cq-room")
-    box((0, -.05, -1.0), (6.4, .1, 6.6), cc0("qfloor", "concrete_floor_painted", tint="#b59a78", tile=.7))
+    box((0, -.05, .65), (6.4, .1, 9.9), cc0("qfloor", "concrete_floor_painted", tint="#b59a78", tile=.7))
     w = box((0, 1.6, -1.9), (6.4, 3.2, .16), wall)
     cut(w, [box((-1.42, 1.62, -1.9), (1.0, 1.05, .5), wall, hard=False), box((0, .98, -1.9), (.92, 2.1, .5), wall, hard=False)], width=.008)
     for s in (-1, 1):
