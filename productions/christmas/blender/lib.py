@@ -78,6 +78,12 @@ def cc0(name, tex, tint=None, tile=1.0, metal=None, gain=1.0):
         nt.links.new(src, hs.inputs["Color"]); nt.links.new(hs.outputs[0], cs[0])
         cs[1].default_value = (*lin(tint), 1)
         nt.links.new([s for s in mx.outputs if s.type == "RGBA"][0], b.inputs["Base Color"])
+    elif tint:      # map set ships without a colour map: noise-varied tint
+        no, mp = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeValToRGB")
+        no.inputs["Scale"].default_value = 14
+        for e, k in zip(mp.color_ramp.elements, (.78, 1.15)):
+            e.color = (*[min(1, x * k) for x in lin(tint)], 1)
+        nt.links.new(no.outputs[0], mp.inputs[0]); nt.links.new(mp.outputs[0], b.inputs["Base Color"])
     if metal is not None:
         for l in list(b.inputs["Metallic"].links):
             nt.links.remove(l)
