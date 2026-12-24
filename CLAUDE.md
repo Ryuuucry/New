@@ -1,22 +1,60 @@
-# CLAUDE.md
+# 3-Tool Shorts Pipeline (Colab T4)
 
-## Runtime
-- Target runtime: Google Colab Tesla T4 GPU (Linux, headless Blender 5.2.6 LTS, Python 3).
-- Never try to run Blender or heavy renders inside the Claude cloud container; only syntax-check (`python3 -m py_compile`) and push to git.
+## Runtime & Output
+- Target: Google Colab Tesla T4 (Linux, headless Blender 5.2.6 LTS, Python 3).
+- Never run Blender or heavy renders inside the Claude cloud container; only syntax-check there (`python3 -m py_compile`) and push to git.
+- Output: 9:16 vertical YouTube Shorts (1080x1920, 30fps, H.264/AAC MP4), final MP4 in `./renders/`.
+- No hardcoded `/content/drive` paths; use relative paths or the variables below.
 
-## Output
-- Format: 9:16 vertical YouTube Shorts (1080x1920, 30fps, H.264/AAC MP4) saved to `./renders/`.
+## Paths
+- `ENGINE=$HOME/tools/stickman-engine/.claude/skills/claude-3d-animated-shorts/engine`
+- `RUN=$HOME/.agents/skills/blender-core/scripts/run_in_blender.py` (never Drive FUSE copy; if `readlink -f "$RUN"` is under `/content/drive`, copy the skill's `scripts/` to `/tmp` and run that)
+- `PH=$HOME/tools/polyhaven_fetch.py` (cache: `/tmp/polyhaven_cache`)
+- `CHK=$HOME/tools/ricks-clips-checker/scripts`
+- `PROD=$STICKMAN_PRODUCTIONS_DIR/<slug>`
+- `TMP=/tmp/stickman_frames/<slug>` (all temp frames, scratch `.blend`, bakes, logs in `/tmp`)
 
-## Rendering
-- Use Cycles GPU (`CUDA` or `OPTIX`) with denoising enabled.
-- Use relative paths only (no hardcoded `/content/drive` paths).
+## Hard Rules
+- Use ONLY: `EL4CTEO/blender-skills`, `12valor/3d-stickman-animation-engine`, `Beerwerd/ricks-clips-checker`, `polyhaven_fetch.py`, plus Fish Audio + `faster-whisper`.
+- Never use `/roblox`, 2D `/stick-figure`, `ricks-clip-skill` `blender_render.py`, `openai-whisper`, PyTorch, or `--transcribe`.
+- Never pass bare `--preset final` to `render_batch.py` on T4 (override `--samples`, `--device GPU`, EEVEE raytracing OFF).
+- Never modify approved `audio/mix.wav`, `public/audio/voice.wav`, `audio/vo_words.json`, `public/audio/words.json`, or `script.txt`.
+- Single caption layer only (no double captions).
 
-## Companion tools (on Colab, not in this repo)
-- `~/tools/ricks-clip-skill`
-- `~/tools/blender-skills`
-- `~/tools/stickman-engine`
-- `~/tools/ricks-clips-checker`
-- `~/tools/vo_words_to_checker.py`
+## Face, Expression, Gaze & Talk Accuracy
+- ONLY 12 expression presets exist: `neutral`, `angry`, `surprised`, `worried`, `sad`, `happy`, `proud`, `smug`, `smirk`, `tired`, `closed`, `wink`. Set these directly on `actor.state.expr`.
+- Aliases work ONLY through `styxExpression()` (legacy `face()`/`styxMood`), not `actor.state.expr`: `calm`, `mad`, `wide`/`shocked`/`shock`/`startled`, `scared`/`nervous`/`pale`/`stress`/`confusion`, `unhappy`, `smile`/`grin`, `asleep`.
+- `styxExpression('surprised')` returns `neutral` (missing key): on the legacy path pass `shocked` instead.
+- Unmapped words (e.g., `confused`, `fear`, `panic`, `excited`, `frustration`, `disbelief`, `realization`, `laugh`, `bored`) silently fall back to `neutral` in `styxExpression()`. Never pass raw `acting.mjs` preset names into `expr`; always map them to the 12 presets.
+- Switch `expr` per shot phase (`anticipation -> peak -> reaction -> settle`) to match the actual action and emotion (no stuck `neutral` on reaction beats).
+- `talk: true` ONLY on the active speaker inside `vo_words.json` word spans (`false` on listeners and pauses).
+- Drive `gaze` toward the active speaker, subject, or prop. Keep face-reaction shots within `<60°` yaw delta (`>=60°` flips side, `>=120°` hides face) and keep faces lit with `setStyxFaceKey`.
+- Use `bigArms: false` for new characters, `actor.state.hands` (`relaxed|grip|fist|open|point|thumb`), and `actor.attachProp('head'|'leftHand'|'rightHand'|'leftFoot'|'rightFoot', prop)`.
+
+## Materials, Poly Haven & GLB Baking
+- Fetch CC0 HDRIs/textures/models on demand (`2k` hero closeups only):
+  - `python3 "$PH" search <query> --type hdris|textures|models`
+  - `python3 "$PH" get <asset_id> --res 1k --out /tmp/polyhaven_cache` (always pass `--res`; the default is `2k`)
+- Log license + source URL in `assets-manifest.json` -> `ASSET_SOURCES.md` via `assets-manifest.cjs`. Copy only used files into `$PROD`.
+- Do not export raw procedural Blender node trees or flat solid colors to `.glb` (they flatten to plastic). Use CC0 PBR maps or `build_pbr_material` (`sRGB` Base Color/Emissive, `Non-Color` Roughness/Metallic/AO/Normal `+Y`), then bake procedural shaders via `bake_maps --maps basecolor normal ao roughness metallic --res 1024 --margin-px 8 --pack-orm` (`glTF Material Output` ORM: R=AO, G=Roughness, B=Metallic; verify no blank maps).
+- Maintain physical roughness contrast (matte `0.70-0.92`, painted/plastic `0.35-0.55`, bare metal `0.15-0.38` metallic `1.0`) and layer separation `>=0.05m` (no Z-fighting).
+- Styx lighting: pair GLBs with `applyHdriEnvironment(renderer, scene, hdrUrl)`, `configureShadowLight(sun, { mapSize: 2048, extent: 12 })`, and `makeEpisodePost(..., { litCharacters: true, vignette: false, bloom: 0.05 })`.
+
+## Geometry, Grounding & Natural Motion
+- Avoid crude boxy placeholders for curved or organic subjects; use clean smooth geometry (or matching CC0 `.glb` assets logged in `assets-manifest.json`, scrubbed deterministically via `mixer.setTime(t)` if rigged) with baked PBR maps and clean pivots.
+- Keep movement grounded and natural: tie walk/move cycles to **actual distance traveled** (no sliding or idle `sin` wobble), keep grounded feet and resting props flush at `floorY` (no floating or clipping), align facing yaw with travel direction, and use natural anticipation, weight, and settle easing on actions, drops, or interactions.
+- Use `seatStyxActor`, `placeStyxRoot`, `actor.state.staging = { floorY, radius, obstacles }`, and `reactionBeats`/`samplePerformance` (`acting.mjs`).
+
+## Hook, Ending & Anti-Static Audio
+- If `$PROD/hook_lock.md` exists, copy Line 1, Frame-0 visual, audio hit, and escalation bridge verbatim (`0-3.5s`). Include 1 mid-video re-hook (`~12-18s`). Verify Frame `0` & Frame `15` read muted as a thumbnail (above bottom 30% caption zone).
+- Default ending: **no spoken CTA/outro**; end cleanly on the punchline/loop (`0.04-0.52s` tail).
+- Anti-static audio: avoid `audio.py`'s continuous white-noise `ambience` preset (use `--minimal-sfx` + brief tonal/FLAC cues). Light voice denoise before `acompressor`: `afftdn=nr=8:nf=-45:tn=1,lowpass=f=15000`. Use **two-pass `linear=true` `loudnorm`** (`-15.0 LUFS`, TP `<=-1.2 dBTP`). Encode AAC once from 48 kHz `mix.wav` (`-c:a aac -b:a 192k -ar 48000`).
+
+## Token Rules
+- Redirect verbose stdout (`npm`, `blender`, `ffmpeg`, `render-production.cjs`, `measure.py`) to `/tmp/*.log 2>&1`; print exit code + summary line (`tail -n 25` on failure).
+- Never read `node_modules/`, full `report.json`, or whole repos; read target files only.
+- Inspect `.shots.jpg` (1 contact sheet) instead of loading raw frames.
+- Reply in compact bullets/tables only, no prose recaps.
 
 ## Workflow
-- Keep replies short and commit + push when done.
+- Commit + push when done.
