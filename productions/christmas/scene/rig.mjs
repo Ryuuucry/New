@@ -58,9 +58,10 @@ export function cameraAt(keys,f){
 
 const UA=.215,FA=.235;   // upper arm; forearm plus half the hand
 const tmp=new THREE.Vector3(),cam=new THREE.Vector3();
-function solveArm(torso,hand,target,camera,{bend,behind,wrist}){
+function solveArm(torso,hand,target,camera,{bend,behind,front,wrist}){
   const fore=hand.parent,upper=fore.parent,side=upper.position.x<0?-1:1;
   if(behind)upper.position.z=-.02;
+  if(front)upper.position.z=.09;   // hand passes in front of the face card
   // move the target along the camera ray onto the card plane, so hand and prop meet on screen
   const plane=upper.position.z;
   tmp.fromArray(target);torso.worldToLocal(tmp);
@@ -95,8 +96,8 @@ export function solveActor(entry,camera){
   if(features&&now.lookY)features.position.y+=now.lookY*.03;
   if(now.nod)neck.rotation.z+=now.nod;
   slot.updateMatrixWorld(true);
-  if(now.L)solveArm(torso,L,now.L,camera,{bend:now.bendL,behind:now.behindL,wrist:now.wristL});
-  if(now.R)solveArm(torso,R,now.R,camera,{bend:now.bendR,behind:now.behindR,wrist:now.wristR});
+  if(now.L)solveArm(torso,L,now.L,camera,{bend:now.bendL,behind:now.behindL,front:now.frontL,wrist:now.wristL});
+  if(now.R)solveArm(torso,R,now.R,camera,{bend:now.bendR,behind:now.behindR,front:now.frontR,wrist:now.wristR});
   for(const h of entry.held){
     if(h.side==='head'){h.prop.position.fromArray(h.at??[0,0,.012]);h.prop.rotation.set(0,(now.turnDeg??0)*Math.PI/180*(h.follow??.45),0);h.prop.scale.setScalar(h.scale??1);continue;}
     const g=h.side==='L'?L:R,up=g.parent.parent;
