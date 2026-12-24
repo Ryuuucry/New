@@ -313,7 +313,7 @@ function poseActor(id,d,f,shot,def){
   now.bendL=d.bendL;now.bendR=d.bendR;now.wristL=d.wristL?.(f);now.wristR=d.wristR?.(f);
   now.leanTo=d.leanTo?d.leanTo(f):0;now.dirSign=yaw<0?1:-1;
   for(const [at,preset,intensity] of d.react??[]){
-    const total=Math.round(plan.duration*plan.fps),[,,,r]=reactionBeats({start:at-5,at:at-1,end:Math.min(at+26,total),reaction:preset},total);
+    const total=1506,[,,,r]=reactionBeats({start:at-5,at:at-1,end:Math.min(at+26,total),reaction:preset},total);
     const perf=samplePerformance({preset,start:at-5,contact:r.contact,end:r.end,intensity},f);
     if(perf)now.perf=perf;
   }
