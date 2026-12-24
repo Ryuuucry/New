@@ -60,8 +60,9 @@ const UA=.215,FA=.235;   // upper arm; forearm plus half the hand
 const tmp=new THREE.Vector3(),cam=new THREE.Vector3();
 function solveArm(torso,hand,target,camera,{bend,behind,front,wrist}){
   const fore=hand.parent,upper=fore.parent,side=upper.position.x<0?-1:1;
-  if(behind)upper.position.z=-.02;
-  if(front)upper.position.z+=front;   // hand passes in front of the face card
+  // depth offsets start from the kit's own z every time, so frames render the same in any order
+  const own=upper.userData;if(upper.position.z!==own.zSet)own.z0=upper.position.z;
+  own.zSet=upper.position.z=behind?-.02:own.z0+(front||0);   // front: hand passes before the face card or wall
   // move the target along the camera ray onto the card plane, so hand and prop meet on screen
   const plane=upper.position.z;
   tmp.fromArray(target);torso.worldToLocal(tmp);
