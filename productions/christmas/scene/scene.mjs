@@ -393,7 +393,7 @@ window.audit=f=>{
   const out=[];
   for(const [id,e] of Object.entries(cast)){
     if(!e.actor.object.visible||!e.now)continue;
-    const row={f,shot:shot.id,char:id,expr:e.actor.state.expr,talk:Boolean(e.actor.state.talk),facing:Math.round(e.now.turnDeg??0),points:{}};
+    const row={f,shot:shot.id,char:id,expr:e.actor.state.expr,talk:Boolean(e.actor.state.talk),facing:Math.round(e.now.turnDeg??0),head:e.actor.getAnchor('head').toArray(),cam:camera.matrixWorld.toArray(),fov:camera.fov,points:{}};
     const head=e.actor.getAnchor('head'),chest=head.clone().add(new THREE.Vector3(0,-.38,0)),feet=e.actor.getAnchor('leftFoot');
     for(const [n,p] of [['head',head],['chest',chest],['feet',feet]]){
       const q=p.clone().project(camera),dir=p.clone().sub(camera.position),len=dir.length();
