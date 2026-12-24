@@ -280,8 +280,7 @@ scene.onBeforeRender=()=>{
   scene.updateMatrixWorld(true);
 };
 
-const keyed=(spec,f)=>typeof spec==='function'?spec(f):Array.isArray(spec)&&Array.isArray(spec[1])&&spec[1].length===3&&typeof spec[1][0]==='number'&&(typeof spec[0]==='number'||spec[0].length===3)?path(...spec)(f):spec;
-const report=[];
+const keyed=(spec,f)=>typeof spec==='function'?spec(f):path(...spec)(f);
 function poseActor(id,d,f,shot,def){
   const e=cast[id],st=e.actor.state,now=e.now={};
   if(d.until&&f>=d.until||d.from&&f<d.from){e.actor.object.visible=false;e.now=null;return;}
