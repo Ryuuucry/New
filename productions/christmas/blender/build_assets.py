@@ -92,7 +92,7 @@ def set_capsule():
         cyl((1.68 * math.cos(t), 1 + 1.68 * math.sin(t), -1.1), (1.68 * math.cos(t), 1 + 1.68 * math.sin(t), 1.15), .022, STEEL() if a in (34, 146) else CREAM(), seg=12)
     box((0, -.05, 0), (2.9, .1, 2.3), cc0("floorplate", "metal_plate_02", tint="#4c5558", metal=0, tile=2))
     for s in (-1, 1):
-        x, y = 1.60 * math.cos(math.radians(47)) * s, 1 + 1.60 * math.sin(math.radians(47))
+        x, y = 1.665 * math.cos(math.radians(47)) * s, 1 + 1.665 * math.sin(math.radians(47))
         box((x, y, -.28), (.46, .10, .52), panel, r=(0, 0, 43 * -s))
     finish("cap-shell", width=.012, res=1024)
 
@@ -183,7 +183,7 @@ def set_mission_control():
     for y in (1.20, 2.92):
         box((0, y, -3.56), (3.5, .12, .34), f)
     for x in (-1.69, 1.69):
-        box((x, 2.06, -3.56), (.12, 1.72, .34), f)
+        box((x, 2.06, -3.56), (.115, 1.62, .30), f)
     box((0, 2.06, -3.68), (3.3, 1.64, .06), BLACK())
     sign("MISSION CONTROL", (0, 3.21, -3.5), 2.5, .34, .21, CREAM(), BLACK())
     box((0, 3.03, -3.55), (.5, .12, .1), f)
@@ -265,8 +265,8 @@ def set_crew_quarters():
     group("cq-doorframe")      # foreground jambs for the opening peek
     for s in (-1, 1):
         box((s * .62, 1.35, 2.6), (.18, 2.7, .16), dado)
-        box((s * .54, 1.35, 2.6), (.05, 2.7, .10), wood)
-    box((0, 2.62, 2.6), (1.42, .18, .15), dado)
+        box((s * .54, 1.34, 2.6), (.05, 2.64, .10), wood)
+    box((0, 2.63, 2.6), (1.46, .18, .135), dado)
     finish("cq-doorframe", width=.012, res=1024)
 
 
@@ -339,7 +339,7 @@ def prop_capsule_ext():
     for t, y in (("UNITED", .20), ("STATES", -.12)):
         xc = -1.60; r = 1.58 + (-.88 - xc) * (1.96 - 1.58) / 1.46
         z = math.sqrt(r * r - y * y)
-        text(t, (xc, y, z - .004), .23, paint("ink", "#1b2a55", .5), depth=.05, r=(-math.degrees(math.asin(y / r)), -sl, 0))
+        text(t, (xc, y, z - .004), .23, paint("ink", "#1b2a55", .5), depth=.05, r=(-math.degrees(math.asin(y / r)), sl, 0))
     for a in (60, 120, 240, 300):
         t = math.radians(a); r = 1.86
         p = (-1.96, r * math.sin(t), r * math.cos(t))
@@ -380,7 +380,7 @@ def catmull(P, n=6):
 def prop_sleigh():
     group("sleigh")
     red = paint("sred", "#b3241f", .4); red2 = paint("sred2", "#8c1a1c", .5)
-    P = [(-1.05, .34), (-1.24, .72), (-1.26, 1.10), (-1.10, 1.12), (-.92, .86), (-.55, .70), (0, .66), (.50, .70), (.86, .92), (1.06, 1.06),
+    P = [(-1.05, .34), (-1.24, .70), (-1.30, 1.00), (-1.20, 1.16), (-1.05, 1.08), (-.90, .84), (-.55, .70), (0, .66), (.50, .70), (.86, .92), (1.06, 1.06),
          (1.20, .92), (1.10, .56), (.86, .30), (0, .24), (-.75, .24)]
     side = catmull(P)
     for z in (-.44, .38):
@@ -389,7 +389,7 @@ def prop_sleigh():
     box((-1.12, .74, 0), (.07, .70, .80), red2, r=(0, 0, 4))
     box((.96, .66, 0), (.07, .60, .78), red2, r=(0, 0, -22))
     box((-.42, .47, 0), (.56, .16, .76), cc0("cush", "fabric_pattern_05", tint="#3d6b4a", tile=3, metal=0))
-    top = [(-1.25, 1.02), (-1.18, 1.14), (-1.08, 1.10), (-.92, .87), (-.55, .705), (0, .665), (.50, .705), (.86, .925), (1.06, 1.065), (1.17, 1.0)]
+    top = [(-1.30, 1.00), (-1.24, 1.14), (-1.12, 1.15), (-.92, .87), (-.55, .705), (0, .665), (.50, .705), (.86, .925), (1.06, 1.065), (1.17, 1.0)]
     for z in (-.41, .41):
         tube([(x, y, z) for x, y in top], .034, GOLD())
         r = z * .88
@@ -442,9 +442,9 @@ def prop_harmonica():
     holes = [box((-.048 + i * .032, 0, .018), (.020, .010, .030), BLACK(), hard=False) for i in range(4)]
     cut(bpy.data.objects[PARTS["harmonica"][0]], holes, width=.001, seg=1)
     for s in (-1, 1):
-        prof = [(-.071, .007), (-.071, .012), (-.064, .019), (-.05, .021), (.05, .021), (.064, .019), (.071, .012), (.071, .007)]
+        prof = [(-.071, .0077), (-.071, .012), (-.064, .019), (-.05, .021), (.05, .021), (.064, .019), (.071, .012), (.071, .0077)]
         prism([(x, s * y) for x, y in prof], -.0145, .014, STEEL())
-        box((0, s * .0205, -.002), (.085, .003, .014), GOLD(), hard=False)
+        box((0, s * .0218, -.002), (.085, .004, .014), GOLD(), hard=False)
         for x in (-.073, .073):
             cyl((x * .99, s * .004, -.004), (x * .99, s * .0098, -.004), .004, BRASS(), seg=10)
     finish("harmonica", width=.0015, res=2048, ao_dist=.02)
