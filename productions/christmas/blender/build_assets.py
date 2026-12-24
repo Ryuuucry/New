@@ -213,6 +213,7 @@ def set_mission_control():
     for x, t in ((0, "CAPCOM"), (-1.15, "FIDO"), (1.15, "RETRO")):
         box((x, .69, .76), (.40, .07, .09), DARK())
         sign(t, (x, .785, .76), .52, .15, .098, CREAM(), BLACK())
+    sign("MISSION CONTROL", (0, .345, .85), .94, .17, .085, CREAM(), BLACK())
     finish("mc-consoles", width=.012, res=2048)
 
 
