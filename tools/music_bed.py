@@ -1,16 +1,20 @@
-"""Add a ducked procedural music bed (pitched notes only, no noise sources) to voice + SFX, two-pass linear loudnorm, remux without video re-encoding.
+"""Clean ducked music bed (pitched synth notes only, no noise sources) under voice + SFX, two-pass linear loudnorm, optional copy-only remux.
 
-add_music.py [--remux]   voice.wav, SFX files and mix_plan.json are read only; writes audio/mix.wav, and with --remux final.mp4 + final_phone.mp4
+music_bed.py <PROD> [--remux]
+Reads  public/audio/voice.wav, audio/vo_words.json, audio/mix_plan.json (engine audio.py SFX plan) and audio/music.json:
+       {"progression": ["Am", "F", ...one chord per bar, 4 beats], "melody": {"8": [72, 76, 77], ...bar: up to 3 MIDI notes}, "rest_for": ["cue id prefix", ...]}
+Writes audio/mix.wav (first run keeps the old one as mix_no_music.wav); --remux also swaps the audio of final.mp4 and final_phone.mp4 with -c:v copy.
 """
 import json, os, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np
 from scipy.signal import butter, sosfiltfilt
-SR = 48000; P = Path(__file__).resolve().parent.parent; T = Path("/tmp/christmas_music"); T.mkdir(exist_ok=True)
+SR = 48000; P = Path(sys.argv[1]).resolve(); T = Path(f"/tmp/music_bed_{P.name}"); T.mkdir(exist_ok=True)
 sys.path.insert(0, os.path.expanduser("~/tools/stickman-engine/.claude/skills/claude-3d-animated-shorts/engine/production"))
 import audio as eng
 W = json.load(open(P / "audio/vo_words.json")); plan = json.load(open(P / "audio/mix_plan.json")); DUR = plan["duration"]; N = round(DUR * SR)
-BARS = 21; B = DUR / (BARS * 4)  # whole bars, so the bed loops with the video
+M = json.load(open(P / "audio/music.json")); PROG = M["progression"]; TUNE = {int(k): v for k, v in M.get("melody", {}).items()}
+BARS = len(PROG); B = DUR / (BARS * 4)  # whole bars, so the bed loops with the video
 DUCK_DB, BED_LUFS = -5.75, -26.0
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 bed = np.zeros((N, 2))
@@ -29,12 +33,11 @@ def pad(m, d):
 def thump():
     t = np.arange(int(.22 * SR)) / SR; return np.sin(2 * np.pi * (52 * t + 1.6 * (1 - np.exp(-t / .03)))) * np.exp(-t / .07) * np.minimum(t / .004, 1) * np.minimum((.22 - t) / .02, 1)
 
-CH = {"Am": (45, 57, 60, 64), "F": (41, 57, 60, 65), "E": (40, 56, 59, 64), "Dm": (38, 57, 62, 65), "C": (48, 55, 60, 64), "G": (43, 55, 59, 62)}
-PROG = "Am Am F E Am Dm E Am F C G Am F C G C F C C F E".split()
-song = next((c["start"] / 30, c["end"] / 30) for c in plan["tracks"]["audio"] if c["id"].startswith("jingle_bells"))
-TUNE = {8: (72, 76, 77), 9: (79, 76, 72), 11: (76, 72, 69), 12: (77, 81, 79), 13: (76, 79, 84), 14: (74, 79, 83), 15: (76, 79, 76), 16: (81, 77, 72), 19: (77, 81, 84), 20: (80, 76, 71)}
+CH = {"Em": (40, 55, 59, 64), "Am": (45, 57, 60, 64), "F": (41, 57, 60, 65), "E": (40, 56, 59, 64), "Dm": (38, 57, 62, 65), "C": (48, 55, 60, 64), "G": (43, 55, 59, 62)}
+rests = [(c["start"] / 30, c["end"] / 30) for c in plan["tracks"]["audio"] if c["id"].startswith(tuple(M.get("rest_for", ())))]
+free = lambda t: not any(a - .15 < t < b for a, b in rests)  # stay out of the way of melodic cues
 for b, name in enumerate(PROG):
-    t0 = b * 4 * B; root, *tri = CH[name]; free = lambda t: not (song[0] - .15 < t < song[1])  # leave the harmonica tune alone
+    t0 = b * 4 * B; root, *tri = CH[name];
     for m in tri: add(t0, pad(m, 4 * B + .6), .07, (-.12, .08, .12)[tri.index(m)])
     for beat, m in ((0, root), (2, root + 7 if root < 43 else root - 5)):
         if free(t0 + beat * B): add(t0 + beat * B, note(m, 1.0, .35, BASS, .008), .5, 0); add(t0 + beat * B, thump(), .3, 0)

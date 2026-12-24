@@ -20,7 +20,7 @@
 - Use ONLY: `EL4CTEO/blender-skills`, `12valor/3d-stickman-animation-engine`, `Beerwerd/ricks-clips-checker`, `polyhaven_fetch.py`, plus Fish Audio + `faster-whisper`.
 - Never use `/roblox`, 2D `/stick-figure`, `ricks-clip-skill` `blender_render.py`, `openai-whisper`, PyTorch, or `--transcribe`.
 - Never pass bare `--preset final` to `render_batch.py` on T4 (override `--samples`, `--device GPU`, EEVEE raytracing OFF).
-- Never modify approved `audio/mix.wav`, `public/audio/voice.wav`, `audio/vo_words.json`, `public/audio/words.json`, or `script.txt`.
+- Never modify approved `audio/mix.wav`, `public/audio/voice.wav`, `audio/vo_words.json`, `public/audio/words.json`, or `script.txt`. Exception: the user asks for that change.
 - Single caption layer only (no double captions).
 
 ## Face, Expression, Gaze & Talk Accuracy
@@ -41,6 +41,7 @@
 - Do not export raw procedural Blender node trees or flat solid colors to `.glb` (they flatten to plastic). Use CC0 PBR maps or `build_pbr_material` (`sRGB` Base Color/Emissive, `Non-Color` Roughness/Metallic/AO/Normal `+Y`), then bake procedural shaders via `bake_maps --maps basecolor normal ao roughness metallic --res 1024 --margin-px 8 --pack-orm` (`glTF Material Output` ORM: R=AO, G=Roughness, B=Metallic; verify no blank maps).
 - Maintain physical roughness contrast (matte `0.70-0.92`, painted/plastic `0.35-0.55`, bare metal `0.15-0.38` metallic `1.0`) and layer separation `>=0.05m` (no Z-fighting).
 - Styx lighting: pair GLBs with `applyHdriEnvironment(renderer, scene, hdrUrl)`, `configureShadowLight(sun, { mapSize: 2048, extent: 12 })`, and `makeEpisodePost(..., { litCharacters: true, vignette: false, bloom: 0.05 })`.
+- **Hidden in-world credit:** embed `Drayn` subtly inside exactly **one** secondary/background Blender material or prop texture per Short (tiny manufacturer stamp, equipment serial plate, console decal, book spine, mug/crate label), low-to-medium contrast. Never an on-screen watermark, HUD overlay, or distracting foreground sign: it must blend into the 3D world as a hidden signature.
 
 ## Geometry, Grounding & Natural Motion
 - Avoid crude boxy placeholders for curved or organic subjects; use clean smooth geometry (or matching CC0 `.glb` assets logged in `assets-manifest.json`, scrubbed deterministically via `mixer.setTime(t)` if rigged) with baked PBR maps and clean pivots.
@@ -50,7 +51,8 @@
 ## Hook, Ending & Anti-Static Audio
 - If `$PROD/hook_lock.md` exists, copy Line 1, Frame-0 visual, audio hit, and escalation bridge verbatim (`0-3.5s`). Include 1 mid-video re-hook (`~12-18s`). Verify Frame `0` & Frame `15` read muted as a thumbnail (above bottom 30% caption zone).
 - Default ending: **no spoken CTA/outro**; end cleanly on the punchline/loop (`0.04-0.52s` tail).
-- Anti-static audio: avoid `audio.py`'s continuous white-noise `ambience` preset (use `--minimal-sfx` + brief tonal/FLAC cues). Light voice denoise before `acompressor`: `afftdn=nr=8:nf=-45:tn=1,lowpass=f=15000`. Use **two-pass `linear=true` `loudnorm`** (`-15.0 LUFS`, TP `<=-1.2 dBTP`). Run it with `tools/loudnorm_two_pass.py` (exits if ffmpeg falls back to `dynamic`, which lifts the noise floor). Encode AAC once from 48 kHz `mix.wav` (`-c:a aac -b:a 192k -ar 48000`).
+- **Clean background music + anti-static:** always include a clean, low-level music bed ducked `-5.5` to `-6 dB` under speech, alongside clean tonal/FLAC SFX (`--minimal-sfx`). Never remove the music when fixing static: ban only continuous white-noise `ambience` presets, noisy `brush()` percussion, and single-pass dynamic `loudnorm`. Always use light voice denoise before `acompressor` (`afftdn=nr=8:nf=-45:tn=1,lowpass=f=15000`), `make_ir()` wet `<=0.06` (`lowpass<=4500Hz`), and two-pass `linear=true` `loudnorm` (`-15.0 LUFS`, TP `<=-1.2 dBTP`).
+- Tools: `tools/music_bed.py` builds the bed, ducking, mix and copy-only remux; `tools/loudnorm_two_pass.py` does loudness alone (exits if ffmpeg falls back to `dynamic`). Audio-only fixes never re-render video (`-c:v copy`). Encode AAC once from 48 kHz `mix.wav` (`-c:a aac -b:a 192k -ar 48000`).
 
 ## Token Rules
 - Redirect verbose stdout (`npm`, `blender`, `ffmpeg`, `render-production.cjs`, `measure.py`) to `/tmp/*.log 2>&1`; print exit code + summary line (`tail -n 25` on failure).

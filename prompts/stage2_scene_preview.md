@@ -7,6 +7,7 @@ Read `$PROD/hook_lock.md`, `beat_sheet.md`, `assets-manifest.json`, `audio/vo_wo
 2. Blender GLBs (via `python3 "$RUN"`, scratch in `$TMP`):
    - Build hard-surface sets/props with `apply_stack.py` (`--preset midpoly|render`, explicit `--width` on thin props, `--cutters`, `--apply`).
    - For any curved or organic subject in the scene, avoid crude boxy primitives — use a matching CC0 `.glb` (if available) or clean smooth geometry with well-placed pivots and readable silhouette.
+   - Hidden credit: bake `Drayn` into one secondary/background prop texture (serial plate, stamp, decal), low-to-medium contrast; never a watermark, HUD or foreground sign.
    - PBR & bake: `build_pbr_material` (`sRGB` Base Color, `Non-Color` Roughness/Metallic/AO/Normal `+Y`) -> `bake_maps --maps basecolor normal ao roughness metallic --res 1024 --margin-px 8 --pack-orm` (`2048` hero closeup only; verify no blank maps; `glTF Material Output` ORM).
    - `qa_check.py --profile render` via `--require-pass` before exporting `.glb`s (origin at floor or grip, layer gap `>=0.05m`).
 3. Styx Scene, Faces, Motion & Framing:

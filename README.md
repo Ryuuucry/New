@@ -45,6 +45,7 @@ Set `STICKMAN_PRODUCTIONS_DIR`, `FISH_API_KEY` and `FISH_VOICE_ID` in the enviro
 |---|---|
 | `polyhaven_fetch.py` | Search and download CC0 assets |
 | `gen_voice.py` | Narration, anti-static chain, word timings |
+| `music_bed.py` | Clean ducked music bed, final mix, copy-only remux |
 | `loudnorm_two_pass.py` | Linear two-pass loudness |
 | `gauge.sh`, `vo_words_to_checker.py` | Checker without transcription |
 | `burn_captions.py` | Captions and final encodes |
