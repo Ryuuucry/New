@@ -61,7 +61,7 @@ const tmp=new THREE.Vector3(),cam=new THREE.Vector3();
 function solveArm(torso,hand,target,camera,{bend,behind,front,wrist}){
   const fore=hand.parent,upper=fore.parent,side=upper.position.x<0?-1:1;
   if(behind)upper.position.z=-.02;
-  if(front)upper.position.z=.09;   // hand passes in front of the face card
+  if(front)upper.position.z+=front;   // hand passes in front of the face card
   // move the target along the camera ray onto the card plane, so hand and prop meet on screen
   const plane=upper.position.z;
   tmp.fromArray(target);torso.worldToLocal(tmp);

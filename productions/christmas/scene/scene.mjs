@@ -143,9 +143,9 @@ const S={};
 S.S01={env:'capsule',exp:0.55,red:1,cam:[{f:0,x:-.75,y:.90,z:.3,h:1.74,yaw:3,pitch:-5},{f:56,x:-.70,y:.95,z:.3,h:1.54,yaw:3,pitch:-4},{f:82,x:-.41,y:.96,z:.3,h:1.52,yaw:0,pitch:-1},{f:92,x:-.33,y:.93,z:.3,h:1.66,yaw:-1,pitch:-1},{f:118,x:0,y:.50,z:.3,h:3.02,yaw:3,pitch:-1}],
   cast:{
     pilot:{p:P0,sit:1,expr:[[0,'surprised'],[71,'smirk']],yaw:[-35,[66,76,40]],gaze:[WIN,[66,74,FACE.cmdr]],
-      L:path([-1.02,1.12,.32],[60,84,[-.86,.62,.36]]),R:path([-.46,.95,.36],[62,66,[-.44,.97,.36]],[66,88,WALL]),hL:[[0,'point'],[72,'relaxed']],hR:[[0,'grip'],[84,'fist']],react:[[71,'realization',.7]]},
+      L:path([-1.02,1.12,.32],[60,84,[-.86,.62,.36]]),R:path([-.46,.95,.36],[61,67,[-.42,.89,.36]],[66,88,WALL]),hL:[[0,'point'],[72,'relaxed']],hR:[[0,'grip'],[84,'fist']],react:[[71,'realization',.7]]},
     cmdr:{p:C0,sit:1,expr:[[0,'neutral'],[80,'smug']],yaw:[-10,[74,84,-38]],gaze:[[.1,1.5,-1],[74,82,FACE.pilot]],L:lap(CX,-1),R:lap(CX,1)}},
-  props:f=>{f<67?hold(props.mic,'pilot','R',{rot:.50,at:[-.005,.0],scale:1.05}):free(props.mic,drift([-.44,1.00,.42],[.12,-.34,.02],67)(f),[0,0,.50+(f-67)*.006],1.05);}};
+  props:f=>{f<67?hold(props.mic,'pilot','R',{rot:.50,at:[-.005,.0],scale:1.05}):free(props.mic,drift([-.42,.93,.42],[.12,-.46,.02],67)(f),[0,0,.50+(f-67)*.006],1.05);}};
 
 S.S02={env:'orbit',exp:0.42,bg:'#03050c',ship:f=>[(f-118)*.0036,(f-118)*.0004,0],
   cam:[{f:118,x:.25,y:-.75,z:.8,h:3.4,yaw:7,pitch:-4},{f:160,x:.28,y:-.9,z:.8,h:3.9,yaw:5,pitch:-3},{f:190,x:.20,y:-1.1,z:.6,h:4.6,yaw:3,pitch:-.5},{f:222,x:-.20,y:-1.55,z:0,h:5.8,yaw:-1,pitch:2.5},{f:238,x:-.32,y:-1.62,z:0,h:5.8,yaw:-2,pitch:2.8}],
@@ -159,7 +159,7 @@ S.S03={env:'capsule',exp:0.63,red:.8,cam:[{f:238,x:0,y:.47,z:.3,h:3.10,yaw:-7,pi
       hL:[[238,'grip']],hR:[[238,'relaxed'],[268,'point'],[306,'relaxed']],bendR:1,react:[[280,'look',.6]]}},
   props:()=>hold(props.checklist,'cmdr','L',{rot:.06,at:[-.02,.02,.034],scale:1.28})};
 
-S.S04={env:'mission-control',exp:0.7,dim:1,cam:[{f:335,x:.60,y:.46,z:0,h:3.12,yaw:5,pitch:4},{f:372,x:.05,y:.45,z:0,h:3.18,yaw:0,pitch:4},{f:397,x:-.52,y:.46,z:0,h:3.12,yaw:-3,pitch:3},{f:425,x:-.40,y:.55,z:0,h:2.78,yaw:-4,pitch:2}],
+S.S04={env:'mission-control',exp:0.62,dim:1,cam:[{f:335,x:.60,y:.46,z:0,h:3.12,yaw:5,pitch:4},{f:372,x:.05,y:.45,z:0,h:3.18,yaw:0,pitch:4},{f:397,x:-.52,y:.46,z:0,h:3.12,yaw:-3,pitch:3},{f:425,x:-.40,y:.55,z:0,h:2.78,yaw:-4,pitch:2}],
   cast:{
     capcom:{p:mc(0),sit:1,expr:[[335,'neutral'],[370,'worried'],[397,'surprised'],[415,'worried']],yaw:[14,[366,374,-34],[394,401,-40]],gaze:[[.2,.8,.5],[366,372,SCREEN]],L:path([-.20,.73,.30],[372,384,[-.30,1.12,.2]]),R:[.22,.72,.30],hR:[[335,'open']],hL:[[335,'relaxed'],[380,'grip']],react:[[397,'shock',.6]]},
     fc1:{p:mc(-1.15),sit:1,expr:[[335,'tired'],[397,'surprised']],yaw:[14,[393,400,-25]],gaze:[[-1.1,.8,.4],[393,399,SCREEN]],L:[-1.35,.72,.3],R:[-.95,.72,.3],react:[[397,'shock',.6]]},
@@ -167,7 +167,7 @@ S.S04={env:'mission-control',exp:0.7,dim:1,cam:[{f:335,x:.60,y:.46,z:0,h:3.12,ya
     fc3:{p:[.58,0,-1.20],stand:1,expr:[[335,'happy'],[397,'surprised']],yaw:[8,[393,400,-22]],gaze:[[.83,1.0,-1.0],[393,399,SCREEN]],L:[.38,.62,-1.18],R:path([.84,.68,-1.13],[374,396,[.80,.82,-1.13]]),react:[[397,'shock',.7]]}},
   props:()=>hold(props.mug,'fc3','R',{at:[.0,-.045,.03],scale:1.15})};
 
-S.S05={env:'mission-control',exp:0.64,dim:.55,cam:[{f:425,x:.03,y:.94,z:0,h:1.52,yaw:-3,pitch:2},{f:462,x:0,y:1.03,z:0,h:1.22,yaw:2,pitch:0},{f:483,x:0,y:1.05,z:0,h:1.16,yaw:3,pitch:-1}],
+S.S05={env:'mission-control',exp:0.48,dim:.55,cam:[{f:425,x:.03,y:.94,z:0,h:1.52,yaw:-3,pitch:2},{f:462,x:0,y:1.03,z:0,h:1.22,yaw:2,pitch:0},{f:483,x:0,y:1.05,z:0,h:1.16,yaw:3,pitch:-1}],
   cast:{capcom:{p:mc(0),sit:1,expr:[[425,'worried'],[440,'surprised'],[460,'worried']],yaw:[-28,[456,465,-16]],gaze:[SCREEN,[456,464,[-.6,3.4,.6]]],L:path([-.31,1.13,.2],[425,434,[-.29,1.15,.2]]),R:[.24,.73,.32],hL:[[425,'grip']],hR:[[425,'open']],leanTo:path(0,[425,440,.03],[455,468,-.02]),react:[[440,'shock',.7]]},
     fc2:{p:mc(1.15),sit:1,expr:[[425,'worried']],yaw:[-30],gaze:[[0,1.2,0]],L:[.97,.72,.3],R:[1.35,.72,.3]},fc3:{p:[.58,0,-1.20],stand:1,expr:[[425,'surprised']],yaw:[-22],gaze:[SCREEN],L:[.38,.62,-1.18],R:[.80,.82,-1.13]}},
   props:()=>hold(props.mug,'fc3','R',{at:[0,-.045,.03],scale:1.15})};
@@ -180,7 +180,7 @@ S.S07={env:'capsule',exp:0.8,red:.15,cam:[{f:549,x:-.07,y:.87,z:.26,h:.78,yaw:-7
   cast:{
     pilot:{p:P0,sit:1,expr:[[549,'smug'],[605,'proud'],[657,'happy']],yaw:[35,[696,704,40]],gaze:[[-.03,.82,.3],[648,660,[-.22,1.0,.3]],[697,704,FACE.cmdr]],
       L:[-.80,.62,.36],R:path(WALL,[598,602,[-.03,.805,.23]],[604,618,[-.165,.90,.27]],[632,642,[-.13,.86,.27]],[644,668,[-.27,.98,.36]],[700,720,[-.30,.90,.36]]),
-      hR:[[549,'fist'],[605,'open'],[640,'grip']],react:[[605,'excitement',.5]]},
+      hR:[[549,'fist'],[605,'open'],[640,'grip']],frontR:f=>.17*(1-smooth((f-640)/16)),react:[[605,'excitement',.5]]},
     cmdr:{p:C0,sit:1,expr:[[549,'neutral'],[685,'smirk'],[712,'proud'],[751,'smug']],yaw:[24,[680,690,22],[709,717,-24],[748,757,-34]],gaze:[[1.2,1.5,-1],[680,688,[.80,.55,.4]],[709,716,[.43,.80,.4]],[748,755,FACE.pilot]],
       R:path([.82,.62,.36],[680,690,[.84,.55,.36]],[728,750,[.70,.79,.42]]),L:path([.42,.62,.36],[684,696,[.70,.60,.38]],[698,714,[.43,.80,.42]]),hL:[[549,'relaxed'],[694,'grip']],hR:[[549,'relaxed'],[740,'thumb']],wristR:f=>f>=736?Math.PI:undefined,react:[[712,'excitement',.5]]}},
   props:f=>{
@@ -203,7 +203,7 @@ S.S08={env:'capsule',exp:0.62,red:1,cam:[{f:774,x:0,y:.46,z:.3,h:3.14,yaw:9,pitc
 const V9=.021,form=f=>14+(f-893)*V9,sleighAt=f=>[form(f)-6.9,-.35,0];
 const T9=(f,dx,y,z=0)=>({x:form(f)+dx,y,z});
 S.S09={env:'orbit',exp:0.68,bg:'#1b2f63',story:1,ship:()=>[0,0,0],
-  cam:[{f:851,x:-.12,y:-.18,z:1,h:1.50,yaw:4,pitch:0},{f:878,x:-.08,y:-.14,z:1,h:1.38,yaw:9,pitch:0},{f:893,...T9(893,-1.7,.10),h:6.6,yaw:50,pitch:16},{f:910,...T9(910,-2.15,.0),h:7.7,yaw:56,pitch:17},{f:928,...T9(928,-2.6,.0),h:7.4,yaw:54,pitch:16},{f:950,...T9(950,-6.7,.55),h:3.3,yaw:42,pitch:9},{f:972,...T9(972,-7.05,.72),h:2.30,yaw:34,pitch:6},{f:1001,...T9(1001,-7.1,.80),h:1.94,yaw:29,pitch:5}],
+  cam:[{f:851,x:-.12,y:-.18,z:1,h:1.50,yaw:4,pitch:0},{f:878,x:-.08,y:-.14,z:1,h:1.38,yaw:9,pitch:0},{f:893,...T9(893,-1.45,.10),h:6.6,yaw:50,pitch:16},{f:910,...T9(910,-1.75,.0),h:7.7,yaw:56,pitch:17},{f:928,...T9(928,-2.2,.0),h:7.4,yaw:54,pitch:16},{f:950,...T9(950,-6.7,.55),h:3.3,yaw:42,pitch:9},{f:972,...T9(972,-7.05,.72),h:2.30,yaw:34,pitch:6},{f:1001,...T9(1001,-7.1,.80),h:1.94,yaw:29,pitch:5}],
   cast:{cmdr:{inShip:1,until:893,expr:[[851,'smug'],[880,'proud']],yaw:[-14,[876,884,25]],gaze:[[-.5,-.4,3],[876,882,[4,.8,3]]]},
     santa:{inSleigh:1,expr:[[851,'neutral'],[970,'happy'],[989,'wink']],yaw:[34,[962,972,10]],gaze:f=>[form(f)+3,1.2,0],camGaze:966,L:f=>{const s=sleighAt(f);return path([s[0]-.12,s[1]+.80,s[2]+.16],[968,980,[s[0]-.16,s[1]+.78,s[2]+.16]])(f);},
       R:f=>{const s=sleighAt(f);return path([s[0]+.06,s[1]+.80,s[2]-.02],[964,980,[s[0]+.07,s[1]+1.05,s[2]-.10]])(f);},hL:[[851,'grip']],hR:[[851,'grip'],[972,'thumb']],wristR:f=>f>=970?Math.PI:undefined,react:[[970,'excitement',.6]]}}};
@@ -232,16 +232,16 @@ function sketchAt(f){
 
 S.S11={env:'capsule',exp:1.0,red:.2,blue:1,cam:[{f:1210,x:0,y:.44,z:.3,h:3.18,yaw:-6,pitch:-3},{f:1250,x:0,y:.52,z:.3,h:2.96,yaw:-1,pitch:-2},{f:1316,x:0,y:.52,z:.3,h:2.96,yaw:9,pitch:0}],
   cast:{
-    pilot:{p:P0,sit:1,expr:[[1210,'smirk'],[1244,'happy'],[1290,'proud']],yaw:[30,[1240,1247,-18],[1286,1294,-28]],gaze:[FACE.cmdr,[1240,1246,[-.98,1.0,.4]],[1286,1292,WIN]],
-      L:f=>{const b=path([-.86,.66,.36],[1222,1242,[-.96,1.03,.38]])(f);return f>=1244?[b[0],b[1]+.06*ringing(f,1244),b[2]]:b;},R:path([-.40,.64,.36],[1214,1236,[-.20,.98,.40]]),hL:[[1210,'grip']],hR:[[1210,'grip']],react:[[1244,'excitement',.6]]},
+    pilot:{p:P0,sit:1,expr:[[1210,'smirk'],[1244,'happy'],[1290,'proud']],yaw:[30,[1240,1247,-18],[1286,1294,-28]],gaze:[FACE.cmdr,[1240,1246,[-.76,.80,.4]],[1286,1292,WIN]],
+      L:f=>{const b=path([-.78,.68,.38],[1222,1242,[-.76,.79,.40]])(f);return f>=1244?[b[0],b[1]+.06*ringing(f,1244),b[2]]:b;},R:path([-.40,.64,.36],[1214,1236,[-.20,.98,.40]]),hL:[[1210,'grip']],hR:[[1210,'grip']],react:[[1244,'excitement',.6]]},
     cmdr:{p:C0,sit:1,expr:[[1210,'smug'],[1244,'closed'],[1300,'happy']],yaw:[-25],gaze:[[-.15,1.05,.4],[1296,1302,FACE.pilot]],
       L:path([.42,.66,.36],[1222,1242,[.395,1.045,.40]],[1296,1308,[.38,.86,.40]]),R:path([.82,.62,.36],[1226,1242,[.76,.99,.40]],[1296,1308,[.84,.72,.38]]),hL:[[1210,'grip']],hR:[[1210,'relaxed'],[1240,'grip']],frontL:[1232,1300],
       leanTo:f=>f>1244&&f<1300?.02*ringing(f,1244):0,react:[[1300,'excitement',.5]]}},
-  props:f=>{hold(props.bells,'pilot','L',{at:[.02,-.03,.03],rot:.10+.24*ringing(f,1244),scale:.95});hold(props.mic,'pilot','R',{rot:-.75,scale:1.05});
+  props:f=>{hold(props.bells,'pilot','L',{at:[.05,-.03,.05],rot:.10+.24*ringing(f,1244),scale:.85});hold(props.mic,'pilot','R',{rot:-.75,scale:1.05});
     hold(props.harmonica,'cmdr','L',{at:[.075,.03,.036],rot:.03,scale:1.25});
     free(props.checklist,drift([-.36,1.62,.10],[.16,.022,.02],1210)(f),[.15,.25,(f-1210)*.0045],.85);}};
 
-S.S12={env:'mission-control',exp:1.08,dim:-1,cam:[{f:1316,x:0,y:.90,z:0,h:1.62,yaw:3,pitch:1},{f:1340,x:.10,y:.84,z:0,h:1.80,yaw:4,pitch:2},{f:1379,x:.50,y:.48,z:0,h:3.05,yaw:6,pitch:3}],
+S.S12={env:'mission-control',exp:0.95,dim:-1,cam:[{f:1316,x:0,y:.90,z:0,h:1.62,yaw:3,pitch:1},{f:1340,x:.10,y:.84,z:0,h:1.80,yaw:4,pitch:2},{f:1379,x:.50,y:.48,z:0,h:3.05,yaw:6,pitch:3}],
   cast:{
     capcom:{p:mc(0),sit:1,talk:1,expr:[[1316,'surprised'],[1322,'happy'],[1345,'smirk']],yaw:[-24,[1319,1326,18],[1342,1350,-28]],gaze:[SCREEN,[1319,1325,[.30,.9,.5]],[1342,1349,[.58,1.1,-1.2]]],L:path([-.29,1.15,.2],[1340,1356,[-.22,.73,.3]]),R:path([.24,.73,.32],[1318,1328,[.36,.98,.30]],[1338,1350,[.24,.73,.32]]),hL:[[1316,'grip'],[1346,'open']],hR:[[1316,'open']],leanTo:path(.02,[1318,1334,-.05]),react:[[1322,'excitement',.6]]},
     fc1:{p:mc(-1.15),sit:1,expr:[[1316,'surprised'],[1335,'happy']],yaw:[-25,[1330,1338,26]],gaze:[SCREEN,[1331,1337,[0,1.15,0]]],L:[-1.35,.72,.3],R:path([-.95,.72,.3],[1335,1350,[-.97,.70,.3]]),leanTo:path(0,[1335,1350,.04])},
@@ -309,7 +309,7 @@ function poseActor(id,d,f,shot,def){
   now.R=d.R?(typeof d.R==='function'?d.R(f):d.R):[hx+.15,hy+.62,hz+.02];
   st.hands={left:d.hL?step(d.hL)(f):'relaxed',right:d.hR?step(d.hR)(f):'relaxed'};
   if(d.behind&&f>=d.behind[0]&&f<d.behind[1])now.behindL=now.behindR=true;
-  now.frontL=d.frontL&&f>=d.frontL[0]&&f<d.frontL[1];now.frontR=d.frontR&&f>=d.frontR[0]&&f<d.frontR[1];
+  const front=v=>!v?0:typeof v==='function'?v(f):f>=v[0]&&f<v[1]?.09:0;now.frontL=front(d.frontL);now.frontR=front(d.frontR);
   now.bendL=d.bendL;now.bendR=d.bendR;now.wristL=d.wristL?.(f);now.wristR=d.wristR?.(f);
   now.leanTo=d.leanTo?d.leanTo(f):0;now.dirSign=yaw<0?1:-1;
   for(const [at,preset,intensity] of d.react??[]){
