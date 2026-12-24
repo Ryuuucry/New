@@ -109,9 +109,9 @@ for(const c of castFile.cast){
   cast[c.id]={id:c.id,actor,held:[],worn:[],now:null};
 }
 const wear=(id,...rows)=>{for(const [prop,opt] of rows){cast[id].actor.attachProp('head',prop);cast[id].worn.push({prop,side:'head',...opt});prop.visible=true;}};
-wear('pilot',[headsets[0],{}],[ring,{at:[0,-.262,0],follow:0}]);
-wear('cmdr',[headsets[1],{}],[ringBlue,{at:[0,-.262,0],follow:0}]);
-['capcom','fc1','fc2','fc3'].forEach((id,i)=>wear(id,[headsets[2+i],{}]));
+wear('pilot',[headsets[0],{at:[0,0,.05],follow:0}],[ring,{at:[0,-.262,0],follow:0}]);
+wear('cmdr',[headsets[1],{at:[0,0,.05],follow:0}],[ringBlue,{at:[0,-.262,0],follow:0}]);
+['capcom','fc1','fc2','fc3'].forEach((id,i)=>wear(id,[headsets[2+i],{at:[0,0,.05],follow:0}]));
 wear('santa',[props.santahat,{follow:.2,at:[0,.012,.012]}],[props.beard,{follow:.5,at:[0,0,.012]}]);
 const bound=new Map();
 function hold(prop,id,side,opt={}){
