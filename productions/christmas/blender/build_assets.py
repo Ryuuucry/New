@@ -195,7 +195,7 @@ def set_mission_control():
     body = cc0("cbody", "metal_plate_02", tint="#7f9490", metal=0, tile=1.2)
     trim = paint("trim", "#39474b", .45)
     for x in (-1.3, 0, 1.3):
-        box((x, .36, .50), (1.24, .72, .56), body)
+        box((x, .375, .50), (1.24, .69, .56), body)
         box((x, .745, .48), (1.29, .055, .74), trim)
         box((x, .40, .79), (1.06, .46, .05), trim)
         for k in range(5):
@@ -262,6 +262,13 @@ def set_crew_quarters():
     cyl((.72, 1.72, -1.60), (.72, 1.72, -1.84), .014, STEEL(), seg=12)
     finish("cq-locker", width=.012, res=1024)
 
+    group("cq-doorframe")      # foreground jambs for the opening peek
+    for s in (-1, 1):
+        box((s * .62, 1.35, 2.6), (.18, 2.7, .16), dado)
+        box((s * .54, 1.35, 2.6), (.05, 2.7, .10), wood)
+    box((0, 2.62, 2.6), (1.42, .18, .15), dado)
+    finish("cq-doorframe", width=.012, res=1024)
+
 
 def set_orbit():
     group("orb-earth")
@@ -320,14 +327,14 @@ def prop_capsule_ext():
     for i in range(48):
         a = 2 * math.pi * i / 48
         x, y = -.12 + .385 * math.cos(a), .02 + .365 * math.sin(a)
-        pts.append((x, y, surf(x, y) + .012))
+        pts.append((x, y, surf(x, y)))
     tube(pts, .036, STEEL(), closed=True)
     for i in range(7):      # corrugation beads on the nose section
         cy_x = .9 + i * .14
         rr = 1.50 - (cy_x + .62) * k
-        ring((cy_x, 0, 0), rr + .002, .012, DARK(), axis="x", n=48)
+        ring((cy_x, 0, 0), rr, .012, DARK(), axis="x", n=48)
     for x, r in ((-1.18, 1.66), (-2.02, 1.876)):
-        ring((x, 0, 0), r + .003, .016, STEEL(), axis="x", n=48)
+        ring((x, 0, 0), r, .016, STEEL(), axis="x", n=48)
     sl = math.degrees(math.atan((1.96 - 1.58) / 1.46))
     for t, y in (("UNITED", .20), ("STATES", -.12)):
         xc = -1.60; r = 1.58 + (-.88 - xc) * (1.96 - 1.58) / 1.46
@@ -436,7 +443,7 @@ def prop_harmonica():
     cut(bpy.data.objects[PARTS["harmonica"][0]], holes, width=.001, seg=1)
     for s in (-1, 1):
         prof = [(-.071, .007), (-.071, .012), (-.064, .019), (-.05, .021), (.05, .021), (.064, .019), (.071, .012), (.071, .007)]
-        prism([(x, s * y) for x, y in prof], -.017, .014, STEEL())
+        prism([(x, s * y) for x, y in prof], -.0145, .014, STEEL())
         box((0, s * .0205, -.002), (.085, .003, .014), GOLD(), hard=False)
         for x in (-.073, .073):
             cyl((x * .99, s * .004, -.004), (x * .99, s * .0098, -.004), .004, BRASS(), seg=10)
