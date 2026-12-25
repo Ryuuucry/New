@@ -99,7 +99,7 @@ const office=(t,{sky='day',clock=10.2,chair=[0,0,-.52],chairR=0,lampOn=0,pigeon}
   if(pigeon){put('pigeon',pigeon.p,{r:[0,pigeon.yaw,0],s:1.15});const f=Math.sin(t*26)*.75;part('pigeon','pigeon_wingL').rotation.z=-f;part('pigeon','pigeon_wingR').rotation.z=f;}};
 const mug=(n,p,tilt=0,fill=1,yaw=0)=>{const m=put(n,p,{r:[0,yaw,tilt],s:1.0});const l=m.getObjectByName('mug_liquid');l.visible=fill>.02;l.position.y=.128-.10*(1-fill);return m;};
 const BTN=[.06,DESK+.005,.10],mouth=(p,tilt)=>[p[0]-Math.sin(tilt)*.152,p[1]+Math.cos(tilt)*.152,p[2]];
-const vapour=(p,t)=>steam.set(i=>{const u=(t*.42+i/22)%1;return {p:[p[0]+.030*Math.sin(u*5+i),p[1]+.02+u*.26,p[2]],s:.05+.10*u,stretch:1.5,o:.30*Math.sin(Math.PI*Math.min(1,u*1.02))};});
+const vapour=(p,t)=>steam.set(i=>{const u=(t*.42+i/22)%1;return {p:[p[0]+.030*Math.sin(u*5+i),p[1]+.02+u*.26,p[2]],s:.05+.10*u,stretch:1.5,o:.15*Math.sin(Math.PI*Math.min(1,u*1.02))};});
 const TV=t=>t; // VO seconds == film seconds
 
 /* ---------- shots ---------- */
@@ -170,7 +170,7 @@ SH.S11=t=>{const dog=T('dog',30.1),hel=T('hello',31);SETS.snow.visible=true;put(
 SH.S12=t=>{const n1=T('nothing',31.9),bc=T('because',33.2),ha=T('happens',33.7),al=T('all',34.3);SETS.living.visible=true;put('sky',[-1.42,1.45,-2.8],{s:[3,3,1]});P.sky.material=SKY.grey;light(LIGHT.living);put('calendar',[.34,1.88,-1.398],{s:.92});put('clock',[-.40,1.96,-1.398],{s:.95});part('clock','clock_min').rotation.z=-Math.floor(t)*Math.PI/30;part('clock','clock_hour').rotation.z=-1.9;const cu=SETS.living.getObjectByName('living_curtain');cu.rotation.z=.012*Math.sin(t*1.1);cu.rotation.x=.018*Math.sin(t*.9);
   const seat=[0,-.02,-.30];put('bubblewrap',[0,.47,-.30],{s:[1.02,.98,.86]});const b=[0,.545,.09];btn(b,{r:[.38,0,0],s:.62,lit:[1,0,0]});mug('mug',[.26,.3575,.62],0,1,-.5);const pop=span(t,T('nothing',33.4),T('nothing',33.4)+.22);if(pop>0&&pop<1){put(popRing,[.17,.74,-.075],{s:.018+.055*out(pop)});popRing.material.opacity=1-pop;}
   act(HERO,{p:seat,sit:true,yaw:lerp(0,-10,ease(span(t,31.97,34.9))),expr:seqE(t,[[31.96,'proud'],[bc,'neutral'],[ha,'tired'],[al,'sad']]),gaze:t<bc?[-1.2,1.3,-.6]:t<al?[0,.5,.4]:[.15,.9,3],hands:{left:'relaxed',right:'relaxed'},pose:{lean:0,x:0,tilt:0,hd:t>al?.06*ease(span(t,al,al+.3)):0},arms:{left:{to:[-.17,.60,.10],max:1.4},right:{to:[.17,.60,.10],max:1.4}}});wear(HERO,'head',P.helmet,[0,0,0],.96);
-  camMix({az:0,el:6,d:4.05,at:[0,1.02,-.4]},{az:0,el:6,d:3.72,at:[0,1.01,-.4]},span(t,31.967,34.9));focus(null);armBias(250000);};
+  camMix({az:0,el:6,d:4.05,at:[0,1.02,-.4]},{az:0,el:6,d:3.8,at:[0,1.05,-.4]},span(t,31.967,34.9));focus(null);armBias(250000);};
 const street=(L,over)=>{SETS.cafe.visible=true;put('sky',[0,3,-6.5],{s:[20,11,1]});P.sky.material=SKY.day;light(L,over);const d=SETS.cafe.getObjectByName('cafe_door');d.position.set(.40,0,-1.52);d.rotation.y=0;put('streetlamp',[-2.75,0,-.35],{s:.66});return d;};
 const HP=[-.31,0,.10],SP=[.33,0,-.02];
 SH.S13=t=>{const str=T('straight',36.6),into=T('into',37),cof=T('coffee',37.6),ev=T('everywhere',38.2);const d=street(LIGHT.street);const open=ease(span(t,35.0,35.5));d.rotation.y=-1.75*open*(1-ease(span(t,36.7,37.6)));
