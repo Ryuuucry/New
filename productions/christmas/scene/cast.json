@@ -1,0 +1,9 @@
+{"cast":[
+ {"id":"pilot","base":"youngman","seed":1.3,"look":{"bigArms":false,"hairStyle":"slick","hair":"#8a5a30","outfit":"vest","main":"#ece8dc","second":"#f3f0e6","accent":"#c9c6ba","pants":"#e4e0d3","shoe":"#d8d4c8","hat":null}},
+ {"id":"cmdr","base":"banker","seed":2.1,"look":{"bigArms":false,"mustache":false,"hairStyle":"part","hair":"#2a211c","outfit":"vest","main":"#e6e4dc","second":"#efede6","accent":"#2c62b0","pants":"#dedbd0","shoe":"#d8d4c8","hat":null}},
+ {"id":"capcom","base":"cop","seed":3.7,"look":{"bigArms":false,"mustache":false,"hairStyle":"part","hair":"#d8b25c","outfit":"suit","main":"#f4f1e8","second":"#fbf9f3","accent":"#23262e","pants":"#3a4150","hat":null}},
+ {"id":"fc1","base":"goldman","seed":4.4,"look":{"bigArms":false,"apron":false,"glasses":true,"hairStyle":"part","hair":"#1f1a18","outfit":"suit","main":"#f1eee4","second":"#fbf9f3","accent":"#6b2a26","pants":"#4a4338","hat":null}},
+ {"id":"fc2","base":"shopper2","seed":5.2,"look":{"bigArms":false,"mustache":true,"hairStyle":"slick","hair":"#1b1614","outfit":"suit","main":"#eef0ee","second":"#fbf9f3","accent":"#2d5a50","pants":"#31363f","hat":null}},
+ {"id":"fc3","base":"magee","seed":6.9,"look":{"bigArms":false,"mustache":false,"glasses":false,"hairStyle":"part","hair":"#b9b4ae","outfit":"suit","main":"#f3efe4","second":"#fbf9f3","accent":"#2f3f6a","pants":"#4a4e5a","hat":null}},
+ {"id":"santa","base":"magee","seed":7.7,"look":{"bigArms":false,"mustache":true,"glasses":false,"hair":"#f6f3ee","hairStyle":"part","outfit":"suit","main":"#c4201f","second":"#f6f3ee","accent":"#f6f3ee","pants":"#a81a1b","wide":1.18,"shoe":"#1c1a1c","hat":null}}
+]}

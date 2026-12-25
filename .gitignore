@@ -1,0 +1,13 @@
+# secrets
+*key*.txt
+*token*.txt
+.env*
+
+# media, scenes, builds
+*.mp4
+*.wav
+*.mp3
+*.blend
+node_modules/
+/tmp/
+__pycache__/
