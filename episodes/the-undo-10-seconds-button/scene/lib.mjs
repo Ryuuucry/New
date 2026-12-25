@@ -67,3 +67,4 @@ export function skyTex(kind){return canvasTex(512,512,(g,W,H)=>{const C={day:['#
   for(const [c,y,a,f] of [[C[2],330,26,.013],[C[3],385,20,.021]]){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=4)g.lineTo(x,y+a*Math.sin(x*f+y)+8*Math.sin(x*.07));g.lineTo(W,H);g.fill();}});}
 
 export function haloTex(){return canvasTex(256,256,(g)=>{const r=g.createRadialGradient(128,128,10,128,128,127);r.addColorStop(0,'rgba(255,190,110,1)');r.addColorStop(.55,'rgba(226,140,66,.72)');r.addColorStop(1,'rgba(120,60,24,0)');g.fillStyle=r;g.fillRect(0,0,256,256);});}
+let puff;export function puffTex(){return puff??=canvasTex(128,128,(g)=>{const r=g.createRadialGradient(64,64,2,64,64,63);r.addColorStop(0,'rgba(255,255,255,.8)');r.addColorStop(.5,'rgba(255,255,255,.3)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);});}
