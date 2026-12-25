@@ -45,10 +45,10 @@ Set `STICKMAN_PRODUCTIONS_DIR`, `FISH_API_KEY` and `FISH_VOICE_ID` in the enviro
 |---|---|
 | `polyhaven_fetch.py` | Search and download CC0 assets |
 | `gen_voice.py` | Narration, anti-static chain, word timings |
-| `music_bed.py` | Clean ducked music bed, final mix, copy-only remux |
+| `music_bed.py` | Optional (`BG Music: on`): ducked music bed, final mix, copy-only remux |
 | `loudnorm_two_pass.py` | Linear two-pass loudness |
 | `gauge.sh`, `vo_words_to_checker.py` | Checker without transcription |
-| `burn_captions.py` | Captions and final encodes |
+| `finalize.sh` | Saves the clean master, makes `final.mp4` and `final_phone.mp4` |
 | `setup_gpu_chrome.sh` | WebGL on the T4 |
 
 `productions/christmas/` is a worked example. Rules: `CLAUDE.md`, `ANTIGRAVITY.md`.

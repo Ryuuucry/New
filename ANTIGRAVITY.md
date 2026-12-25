@@ -24,7 +24,7 @@ Same rules as `CLAUDE.md`. If the two differ, `CLAUDE.md` wins; update both toge
 - `RUN=$HOME/.agents/skills/blender-core/scripts/run_in_blender.py` (never Drive FUSE copy; if `readlink -f "$RUN"` is under `/content/drive`, copy the skill's `scripts/` to `/tmp` and run that)
 - `PH=$HOME/tools/polyhaven_fetch.py` (cache: `/tmp/polyhaven_cache`)
 - `CHK=$HOME/tools/ricks-clips-checker/scripts`
-- Repo helpers: `tools/` (canonical `polyhaven_fetch.py`, `vo_words_to_checker.py`, voice, loudness, captions, checker); stage prompts: `prompts/`
+- Repo helpers: `tools/` (canonical `polyhaven_fetch.py`, `vo_words_to_checker.py`, voice, loudness, music, finalize, checker); stage prompts: `prompts/`
 - `CHROME=/tmp/gpu/chrome` from `tools/setup_gpu_chrome.sh` (T4 WebGL; plain headless Chrome renders on CPU)
 - `PROD=$STICKMAN_PRODUCTIONS_DIR/<slug>`
 - `TMP=/tmp/stickman_frames/<slug>` (all temp frames, scratch `.blend`, bakes, logs in `/tmp`)
@@ -34,7 +34,7 @@ Same rules as `CLAUDE.md`. If the two differ, `CLAUDE.md` wins; update both toge
 - Never use `/roblox`, 2D `/stick-figure`, `ricks-clip-skill` `blender_render.py`, `openai-whisper`, PyTorch, or `--transcribe`.
 - Never pass bare `--preset final` to `render_batch.py` on T4 (override `--samples`, `--device GPU`, EEVEE raytracing OFF).
 - Never modify approved `audio/mix.wav`, `public/audio/voice.wav`, `audio/vo_words.json`, `public/audio/words.json`, or `script.txt`. Exception: the user asks for that change.
-- Single caption layer only (no double captions).
+- **No captions (permanent):** never burn voice-to-text captions or `libass`/engine text overlays. Keep `vo_words.json` strictly for animation timing, `talk` sync, and `ricks-clips-checker`.
 
 ## Face, Expression, Gaze & Talk Accuracy
 - ONLY 12 expression presets exist: `neutral`, `angry`, `surprised`, `worried`, `sad`, `happy`, `proud`, `smug`, `smirk`, `tired`, `closed`, `wink`. Set these directly on `actor.state.expr`.
@@ -62,10 +62,10 @@ Same rules as `CLAUDE.md`. If the two differ, `CLAUDE.md` wins; update both toge
 - Use `seatStyxActor`, `placeStyxRoot`, `actor.state.staging = { floorY, radius, obstacles }`, and `reactionBeats`/`samplePerformance` (`acting.mjs`).
 
 ## Hook, Ending & Anti-Static Audio
-- If `$PROD/hook_lock.md` exists, copy Line 1, Frame-0 visual, audio hit, and escalation bridge verbatim (`0-3.5s`). Include 1 mid-video re-hook (`~12-18s`). Verify Frame `0` & Frame `15` read muted as a thumbnail (above bottom 30% caption zone).
+- If `$PROD/hook_lock.md` exists, copy Line 1, Frame-0 visual, audio hit, and escalation bridge verbatim (`0-3.5s`). Include 1 mid-video re-hook (`~12-18s`). Verify Frame `0` & Frame `15` read muted as a thumbnail (above bottom 30% Shorts UI area, no captions).
 - Default ending: **no spoken CTA/outro**; end cleanly on the punchline/loop (`0.04-0.52s` tail).
-- **Clean background music + anti-static:** always include a clean, low-level music bed ducked `-5.5` to `-6 dB` under speech, alongside clean tonal/FLAC SFX (`--minimal-sfx`). Never remove the music when fixing static: ban only continuous white-noise `ambience` presets, noisy `brush()` percussion, and single-pass dynamic `loudnorm`. Always use light voice denoise before `acompressor` (`afftdn=nr=8:nf=-45:tn=1,lowpass=f=15000`), `make_ir()` wet `<=0.06` (`lowpass<=4500Hz`), and two-pass `linear=true` `loudnorm` (`-15.0 LUFS`, TP `<=-1.2 dBTP`).
-- Tools: `tools/music_bed.py` builds the bed, ducking, mix and copy-only remux; `tools/loudnorm_two_pass.py` does loudness alone (exits if ffmpeg falls back to `dynamic`). Audio-only fixes never re-render video (`-c:v copy`). Encode AAC once from 48 kHz `mix.wav` (`-c:a aac -b:a 192k -ar 48000`).
+- **Anti-static audio & optional BG music:** default mix is **voice + clean tonal/FLAC SFX only** (`audio.py --no-music --minimal-sfx`; never the continuous white-noise `ambience` presets). BG music is **OFF by default**: add it only when `BG Music: on` is explicitly requested (clean tonal bed, `brush()` noise disabled, `make_ir()` wet `<=0.06` with `lowpass<=4500Hz`, ducked `-5.5` to `-6 dB` under speech). Light voice denoise before `acompressor`: `afftdn=nr=8:nf=-45:tn=1,lowpass=f=15000`. Use **two-pass `linear=true` `loudnorm`** (`-15.0 LUFS`, TP `<=-1.2 dBTP`), never single-pass dynamic.
+- Tools: `tools/music_bed.py` (only with `BG Music: on`) builds the bed, ducking, mix and copy-only remux; `tools/finalize.sh` saves the clean master to `$PROD/renders/` first (`/tmp` is lost on a Colab reset), then makes both finals; `tools/loudnorm_two_pass.py` does loudness alone (exits if ffmpeg falls back to `dynamic`). Audio-only fixes never re-render video (`-c:v copy`). Encode AAC once from 48 kHz `mix.wav` (`-c:a aac -b:a 192k -ar 48000`).
 
 ## Token Rules
 - Redirect verbose stdout (`npm`, `blender`, `ffmpeg`, `render-production.cjs`, `measure.py`) to `/tmp/*.log 2>&1`; print exit code + summary line (`tail -n 25` on failure).

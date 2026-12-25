@@ -6,7 +6,7 @@ Write ONLY `$PROD/hook_lock.md` (no TTS, no Blender, no full script yet).
    A) Paradox/Contradiction | B) In-Medias-Res Consequence | C) Hidden Mechanism | D) Relatable Micro-Trap | E) High-Stakes Anomaly
 3. Each specifies:
    - Verbal Open (`0.0-1.8s`, exact anomaly, <=3 figures across script, 0 years for P013)
-   - Frame-0 Visual (`0.0-0.4s`, muted-readable action, 3/4 framing, 15-20% headroom, above bottom 30% caption zone, camera push frame 1, hero's exact Styx face preset from the 12 valid moods)
+   - Frame-0 Visual (`0.0-0.4s`, muted-readable action, 3/4 framing, 15-20% headroom, above bottom 30% Shorts UI area, camera push frame 1, hero's exact Styx face preset from the 12 valid moods)
    - Audio Hit (`0.0-0.4s`, first consonant <=0.10s + 1 clean tonal/FLAC accent — no white-noise hiss)
    - Escalation Bridge (`1.8-3.5s`, tighter curiosity loop, no backstory dump)
 4. Score 0-5: `Muted Clarity | Open-Loop | Showability | Economy`. Pick highest.
