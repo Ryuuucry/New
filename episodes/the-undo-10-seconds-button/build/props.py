@@ -4,15 +4,15 @@ only=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 def go(n): return not only or n in only
 rnd=random.Random(7)
 if go('button'):
-    reset(); body=M('Body','#e9e4d8','plastic',.38); dark=M('Dark','#2c2e36','plastic',.5); red=M('Red','#d3221b','paint',.22); br=M('Brass',None,'brass'); led=M('Led','#ffd9a0','plastic',.25)
+    reset(); body=M('Body','#e9e4d8','plastic',.38); dark=M('Dark','#2c2e36','plastic',.5); red=M('Red','#d3221b','paint',.22); br=M('Brass',None,'brass'); tx=M('Engrave','#fff3d2','plastic',.45); led=M('Led','#ffd9a0','plastic',.25)
     rec=box('rec',(0,.056,.112),(.262,.082,.012),None,bw=0)
     base=box('b0',(0,.055,0),(.30,.11,.22),body,bw=.014,cut=[rec]); panel=box('panel',(0,.056,.1060),(.268,.088,.004),dark,bw=0)
-    t1=text('t1','3 USES.',(0,.076,.1092),.040,.005,br); t2=text('t2','FOR LIFE.',(0,.037,.1092),.040,.005,br)
+    t1=text('t1','3 USES.',(0,.076,.1092),.040,.005,tx); t2=text('t2','FOR LIFE.',(0,.037,.1092),.040,.005,tx)
     top=box('top',(0,.112,0),(.262,.010,.182),dark,bw=.004); col=lathe('col',(0,.114,-.018),[(0,0),(.094,0),(.098,.006),(.094,.018),(.082,.020),(.082,.008),(0,.008)],br)
     feet=[cyl(f'f{i}',(sx*.115,.0,sz*.08),.014,.012,dark,n=20,bw=.002) for i,(sx,sz) in enumerate(((1,1),(-1,1),(1,-1),(-1,-1)))]
     b=join('button_base',[base,panel,t1,t2,top,col]+feet)
     cap=lathe('button_cap',(0,.121,-.018),[(0,-.0088),(.077,-.0088),(.079,.012),(.076,.030),(.064,.045),(.042,.054),(.018,.0575),(0,.058)],red,ang=80); cap=join('button_cap',[cap],(0,.121,-.018))
-    L=[join(f'button_light{i+1}',[lathe(f'l{i}',(x,.110,.074),[(0,0),(.0135,0),(.0135,.005),(.010,.012),(.005,.0155),(0,.0165)],led,n=28,ang=80)],(x,.114,.074)) for i,x in enumerate((-.075,0,.075))]
+    L=[join(f'button_light{i+1}',[lathe(f'l{i}',(x,.110,.080),[(0,0),(.019,0),(.019,.007),(.0145,.017),(.007,.0215),(0,.0225)],led,n=28,ang=80)],(x,.114,.080)) for i,x in enumerate((-.092,0,.092))]
     bake(b,2048); bake(cap,512); [bake(l,256) for l in L]; ship('button',[b,cap]+L)
 if go('mug'):
     reset(); w=M('Mug','#e8893a','ceramic',.18); wi=M('MugIn','#f7efe0','ceramic',.2); cf=M('Coffee','#3a1d0e','plastic',.12)

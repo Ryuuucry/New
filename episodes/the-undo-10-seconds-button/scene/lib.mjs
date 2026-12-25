@@ -10,7 +10,7 @@ function ik(tx,ty,sx,sy,L1,L2,bend){const dx=tx-sx,dy=ty-sy,d=clamp(Math.hypot(d
 /** Arm targets are world points slid along the camera ray onto the card plane, so hand and prop meet on screen. */
 export function poseHook(spec){
   return (p,{view,dir=1},c,cam)=>{
-    Object.assign(p,spec.pose||{});
+    p.blink=!!spec.blink&&p.blink;Object.assign(p,spec.pose||{});
     if(spec.legs){if(spec.legs.left)p.lL=spec.legs.left;if(spec.legs.right)p.lR=spec.legs.right;}
     if(view==='back')return;
     const S=spec.scale??1,sq=p.sq,drop=l=>SK.T*(1-l[3])*Math.cos(l[0])+SK.S*Math.cos(l[0]+l[1])+SK.FH,hipY=Math.max(drop(p.lL),drop(p.lR))+p.y,tr=-p.lean+p.tilt;
@@ -65,3 +65,5 @@ export function skyTex(kind){return canvasTex(512,512,(g,W,H)=>{const C={day:['#
   if(kind==='night'){g.fillStyle='#eef3ff';for(let i=0;i<60;i++){g.globalAlpha=.3+.6*hash(i);g.fillRect(hash(i+9)*W,hash(i+40)*H*.6,2,2);}g.globalAlpha=1;g.beginPath();g.arc(330,120,44,0,7);g.fill();}
   else if(kind!=='dusk'){g.fillStyle='rgba(255,255,255,.75)';for(const [x,y,r] of [[110,120,34],[150,110,44],[195,125,32],[360,190,30],[395,180,38],[430,195,28]]){g.beginPath();g.arc(x,y,r,0,7);g.fill();}}
   for(const [c,y,a,f] of [[C[2],330,26,.013],[C[3],385,20,.021]]){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=4)g.lineTo(x,y+a*Math.sin(x*f+y)+8*Math.sin(x*.07));g.lineTo(W,H);g.fill();}});}
+
+export function haloTex(){return canvasTex(256,256,(g)=>{const r=g.createRadialGradient(128,128,10,128,128,127);r.addColorStop(0,'rgba(255,190,110,1)');r.addColorStop(.55,'rgba(226,140,66,.72)');r.addColorStop(1,'rgba(120,60,24,0)');g.fillStyle=r;g.fillRect(0,0,256,256);});}
