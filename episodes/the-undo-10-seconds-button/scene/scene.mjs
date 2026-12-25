@@ -214,7 +214,7 @@ SH.S18=t=>{const two=T('two',52.6);office(t,{sky:'dusk',clock:6.1});P.chair.visi
 SH.S19=t=>{const st=T('still',55.4),fe=T('fell',56.3),settle=1614/30+ (90/30);office(t,{clock:10.2});light(LIGHT.day);const mp=[-.36,.80,.06];mug('mug',mp,0,1);vapour([mp[0],mp[1]+.16,mp[2]],t);
   const tap=samplePerformance({preset:'point',start:Math.round(fe*30)-9,contact:Math.round(fe*30),end:Math.round(fe*30)+14},Math.round(t*30)),tk=ease(span(t,fe-.42,fe))*(1-.55*ease(span(t,fe+.18,fe+.5)));
   act(HEROS,{p:SEAT,sit:true,yaw:lerp(25,35,ease(span(t,54.2,55.4))),expr:seqE(t,[[53.8,'proud'],[st,'happy'],[fe,'smirk']]),gaze:t<54.9?[.10,.60,.1]:t<fe+.1?[.6,1.05,-.6]:[-.36,.8,.1],hands:{left:'grip',right:'relaxed'},pose:{lean:0},arms:{left:{to:[mp[0]+.066,mp[1]+.07,mp[2]+.03]},right:{to:[.27,DESK+.05,.06]}}});
-  act(STRS.clean??STR,{p:[.40,0,-.88],yaw:lerp(-28,16,ease(span(t,55.6,56.2))),expr:seqE(t,[[53.8,'happy'],[fe,'wink'],[fe+.42,'happy']]),gaze:t<fe+.2?[.08,.65,-.3]:[0,1.1,-.4],seed:6,hands:{left:'point',right:'relaxed'},pose:{lean:0,tilt:.10+.02*(tap?.followThrough??0)},arms:{left:{to:mix([.30,.62,-.8],[.115,.755,-.36],tk),k:Math.max(.25,tk),max:1.9}}});
+  act(STRS.clean??STR,{p:[.40+.07*ease(span(t,55.5,56.2)),0,-.88],yaw:lerp(-28,38,ease(span(t,55.6,56.2))),expr:seqE(t,[[53.8,'happy'],[fe,'wink'],[fe+.42,'happy']]),gaze:t<fe+.2?[.08,.65,-.3]:[0,1.1,-.4],seed:6,hands:{left:'point',right:'relaxed'},pose:{lean:0,tilt:.10+.02*(tap?.followThrough??0)},arms:{left:{to:mix([.30,.62,-.8],[.115,.755,-.36],tk),k:Math.max(.25,tk),max:1.9}}});
   const z=ease(span(t,54.3,56.75));camMix({az:4,el:10,d:2.35,at:[.08,.95,-.35]},DESKCAM,z);focus([0,.9,-.35],.004);setBias(400000);};
 
 /* ---------- frame ---------- */
