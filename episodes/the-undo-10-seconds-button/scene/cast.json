@@ -1,0 +1,5 @@
+{
+  "lead": {"id":"the-undo-10-seconds-button-lead","base":"youngman","look":{"hat":null,"outfit":null,"main":"#f3e6c8","second":"#f3e6c8","accent":"#2f6f73","hair":"#3a2418","bigArms":false,"shoe":"#3a2620"},"shape":{"w":1}},
+  "support": {"id":"the-undo-10-seconds-button-support","base":"youngwoman","look":{"hat":null,"main":"#e0a526","second":"#fbf1da","accent":"#8a4a24","dots":null,"hair":"#7a3320","bigArms":false,"scale":0.98},"shape":{"w":1.01}},
+  "neighbor": {"id":"the-undo-10-seconds-button-neighbor","base":"oldman","look":{"main":"#4f7f63","hatCol":"#b8402f","glasses":false,"bigArms":false,"scale":1.0},"shape":{"w":1.02}}
+}

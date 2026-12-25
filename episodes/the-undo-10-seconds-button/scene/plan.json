@@ -1,0 +1,541 @@
+{
+ "title": "The \"Undo 10 Seconds\" Button",
+ "duration": 57.13333333333333,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "page": "index.html",
+ "profile": "balanced",
+ "mode": "comedy",
+ "narration": {
+  "required": false
+ },
+ "assets": {
+  "environments": [
+   {
+    "id": "office",
+    "path": "assets/set_office.glb",
+    "hdri": "hdr/kiara_interior_1k.hdr"
+   },
+   {
+    "id": "bedroom",
+    "path": "assets/set_bedroom.glb",
+    "hdri": "hdr/dikhololo_night_1k.hdr"
+   },
+   {
+    "id": "lobby",
+    "path": "assets/set_lobby.glb",
+    "hdri": "hdr/cayley_interior_1k.hdr"
+   },
+   {
+    "id": "snow",
+    "path": "assets/set_snow.glb",
+    "hdri": "hdr/snowy_park_01_1k.hdr"
+   },
+   {
+    "id": "living",
+    "path": "assets/set_living.glb",
+    "hdri": "hdr/cayley_interior_1k.hdr"
+   },
+   {
+    "id": "cafe",
+    "path": "assets/set_cafe.glb",
+    "hdri": "hdr/urban_street_01_1k.hdr"
+   }
+  ],
+  "characters": [
+   {
+    "id": "hero"
+   },
+   {
+    "id": "stranger"
+   },
+   {
+    "id": "neighbor"
+   }
+  ],
+  "props": [
+   {
+    "id": "button",
+    "path": "assets/button.glb"
+   },
+   {
+    "id": "mug",
+    "path": "assets/mug.glb"
+   },
+   {
+    "id": "sandwich",
+    "path": "assets/sandwich.glb"
+   },
+   {
+    "id": "plate",
+    "path": "assets/plate.glb"
+   },
+   {
+    "id": "helmet",
+    "path": "assets/helmet.glb"
+   },
+   {
+    "id": "bubblewrap",
+    "path": "assets/bubblewrap.glb"
+   },
+   {
+    "id": "dog",
+    "path": "assets/dog.glb"
+   },
+   {
+    "id": "pigeon",
+    "path": "assets/pigeon.glb"
+   },
+   {
+    "id": "clock",
+    "path": "assets/clock.glb"
+   },
+   {
+    "id": "paperball",
+    "path": "assets/paperball.glb"
+   },
+   {
+    "id": "bin",
+    "path": "assets/bin.glb"
+   },
+   {
+    "id": "calendar",
+    "path": "assets/calendar.glb"
+   },
+   {
+    "id": "creditbook",
+    "path": "assets/creditbook.glb"
+   },
+   {
+    "id": "shelf",
+    "path": "assets/shelf.glb"
+   },
+   {
+    "id": "chair",
+    "path": "assets/chair.glb"
+   },
+   {
+    "id": "lamp",
+    "path": "assets/lamp.glb"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "bS01",
+   "start": 0,
+   "end": 108,
+   "shot": "S01",
+   "purpose": "beat_sheet S01",
+   "environment": "office"
+  },
+  {
+   "id": "bS02",
+   "start": 108,
+   "end": 183,
+   "shot": "S02",
+   "purpose": "beat_sheet S02",
+   "environment": "office"
+  },
+  {
+   "id": "bS03",
+   "start": 183,
+   "end": 250,
+   "shot": "S03",
+   "purpose": "beat_sheet S03",
+   "environment": "office"
+  },
+  {
+   "id": "bS04",
+   "start": 250,
+   "end": 338,
+   "shot": "S04",
+   "purpose": "beat_sheet S04",
+   "environment": "office"
+  },
+  {
+   "id": "bS05",
+   "start": 338,
+   "end": 469,
+   "shot": "S05",
+   "purpose": "beat_sheet S05",
+   "environment": "office"
+  },
+  {
+   "id": "bS06",
+   "start": 469,
+   "end": 524,
+   "shot": "S06",
+   "purpose": "beat_sheet S06",
+   "environment": "office"
+  },
+  {
+   "id": "bS07",
+   "start": 524,
+   "end": 645,
+   "shot": "S07",
+   "purpose": "beat_sheet S07",
+   "environment": "office"
+  },
+  {
+   "id": "bS08",
+   "start": 645,
+   "end": 773,
+   "shot": "S08",
+   "purpose": "beat_sheet S08",
+   "environment": "office"
+  },
+  {
+   "id": "bS09",
+   "start": 773,
+   "end": 840,
+   "shot": "S09",
+   "purpose": "beat_sheet S09",
+   "environment": "bedroom"
+  },
+  {
+   "id": "bS10",
+   "start": 840,
+   "end": 900,
+   "shot": "S10",
+   "purpose": "beat_sheet S10",
+   "environment": "lobby"
+  },
+  {
+   "id": "bS11",
+   "start": 900,
+   "end": 959,
+   "shot": "S11",
+   "purpose": "beat_sheet S11",
+   "environment": "snow"
+  },
+  {
+   "id": "bS12",
+   "start": 959,
+   "end": 1047,
+   "shot": "S12",
+   "purpose": "beat_sheet S12",
+   "environment": "living"
+  },
+  {
+   "id": "bS13",
+   "start": 1047,
+   "end": 1175,
+   "shot": "S13",
+   "purpose": "beat_sheet S13",
+   "environment": "cafe"
+  },
+  {
+   "id": "bS14",
+   "start": 1175,
+   "end": 1227,
+   "shot": "S14",
+   "purpose": "beat_sheet S14",
+   "environment": "cafe"
+  },
+  {
+   "id": "bS15",
+   "start": 1227,
+   "end": 1325,
+   "shot": "S15",
+   "purpose": "beat_sheet S15",
+   "environment": "cafe"
+  },
+  {
+   "id": "bS16",
+   "start": 1325,
+   "end": 1435,
+   "shot": "S16",
+   "purpose": "beat_sheet S16",
+   "environment": "cafe"
+  },
+  {
+   "id": "bS17",
+   "start": 1435,
+   "end": 1473,
+   "shot": "S17",
+   "purpose": "beat_sheet S17",
+   "environment": "cafe"
+  },
+  {
+   "id": "bS18",
+   "start": 1473,
+   "end": 1614,
+   "shot": "S18",
+   "purpose": "beat_sheet S18",
+   "environment": "office"
+  },
+  {
+   "id": "bS19",
+   "start": 1614,
+   "end": 1714,
+   "shot": "S19",
+   "purpose": "beat_sheet S19",
+   "environment": "office"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 108,
+   "environment": "office",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS01"
+  },
+  {
+   "id": "S02",
+   "start": 108,
+   "end": 183,
+   "environment": "office",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS02"
+  },
+  {
+   "id": "S03",
+   "start": 183,
+   "end": 250,
+   "environment": "office",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS03"
+  },
+  {
+   "id": "S04",
+   "start": 250,
+   "end": 338,
+   "environment": "office",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS04"
+  },
+  {
+   "id": "S05",
+   "start": 338,
+   "end": 469,
+   "environment": "office",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS05"
+  },
+  {
+   "id": "S06",
+   "start": 469,
+   "end": 524,
+   "environment": "office",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS06"
+  },
+  {
+   "id": "S07",
+   "start": 524,
+   "end": 645,
+   "environment": "office",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS07"
+  },
+  {
+   "id": "S08",
+   "start": 645,
+   "end": 773,
+   "environment": "office",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS08"
+  },
+  {
+   "id": "S09",
+   "start": 773,
+   "end": 840,
+   "environment": "bedroom",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS09"
+  },
+  {
+   "id": "S10",
+   "start": 840,
+   "end": 900,
+   "environment": "lobby",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS10"
+  },
+  {
+   "id": "S11",
+   "start": 900,
+   "end": 959,
+   "environment": "snow",
+   "characters": [
+    "hero",
+    "neighbor"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS11"
+  },
+  {
+   "id": "S12",
+   "start": 959,
+   "end": 1047,
+   "environment": "living",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS12"
+  },
+  {
+   "id": "S13",
+   "start": 1047,
+   "end": 1175,
+   "environment": "cafe",
+   "characters": [
+    "hero",
+    "stranger"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS13"
+  },
+  {
+   "id": "S14",
+   "start": 1175,
+   "end": 1227,
+   "environment": "cafe",
+   "characters": [
+    "hero"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS14"
+  },
+  {
+   "id": "S15",
+   "start": 1227,
+   "end": 1325,
+   "environment": "cafe",
+   "characters": [
+    "hero",
+    "stranger"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS15"
+  },
+  {
+   "id": "S16",
+   "start": 1325,
+   "end": 1435,
+   "environment": "cafe",
+   "characters": [
+    "hero",
+    "stranger"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS16"
+  },
+  {
+   "id": "S17",
+   "start": 1435,
+   "end": 1473,
+   "environment": "cafe",
+   "characters": [
+    "hero",
+    "stranger"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS17"
+  },
+  {
+   "id": "S18",
+   "start": 1473,
+   "end": 1614,
+   "environment": "office",
+   "characters": [
+    "hero",
+    "stranger"
+   ],
+   "props": [
+    "button"
+   ],
+   "beat": "bS18"
+  },
+  {
+   "id": "S19",
+   "start": 1614,
+   "end": 1714,
+   "environment": "office",
+   "characters": [
+    "hero",
+    "stranger"
+   ],
+   "props": [
+    "mug"
+   ],
+   "beat": "bS19"
+  }
+ ],
+ "tracks": {
+  "animation": [],
+  "camera": [],
+  "vfx": [],
+  "audio": [],
+  "captions": []
+ }
+}
