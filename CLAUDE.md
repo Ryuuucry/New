@@ -12,7 +12,6 @@
 - Use relative paths only (no hardcoded `/content/drive` paths).
 
 ## Companion tools (on Colab, not in this repo)
-- `~/tools/ricks-clip-skill`
 - `~/tools/blender-skills`
 - `~/tools/stickman-engine`
 - `~/tools/ricks-clips-checker`
