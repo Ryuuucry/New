@@ -115,9 +115,14 @@ Bone rolls themselves were consistent and mirrored; weights were normalised but 
 ### Character
 Bare grey thighs, over-the-knee boots, short ridged skirt, plain banded belt (leggings and gold buckle removed), wrist cuffs, smooth helmet and one-piece tunic. Heavier brow, cheekbones and jaw. Skin bump .60 -> .20 with sparse fissures.
 
-### v3 status when the Colab was restarted (no v3 video exists yet)
-- Done and checked: rig refit + stress sheet, worlds, scene gate 11/0/0, mix v3 (-14.8 LUFS, LRA 4.8, -1.5 dBTP, floor -80 dBFS).
-- The user then sent a New 52 picture as the wanted look. The classic-costume hero above is superseded; its render was stopped.
-- `scripts/character_new52.py` is written but **has never completed a run**. Render the stress sheet and look at it before using it.
-- The user heard "Darkseid" as "dark-sed". `checkpoints/audio_v3/script.json` has the phonetic fix; it has not been synthesised yet, and `mix_30s_v3.wav` still has the old line.
+### v3 final character: New 52, from the user's picture
+| Problem | Cause | Fix |
+|---|---|---|
+| Wrong costume (classic Kirby) | Built from web refs; the user was never asked which version | Rebuilt in `character_new52.py`; SKILL.md now says: ask for a reference picture first |
+| "Darksed" in the voice-over | Raw spelling sent to TTS; the ASR check was prompted with the script, so it "heard" the right name | `say: "Dark side."`, new take; unprompted ASR hears "Dark Side"; new checker row |
+| Thumb floating 4 cm off the fist | Thumb angles were guessed; the earlier stress sheet was too small to show it | Angles solved against target points on the finger fronts |
+| Smooth face, smirk | Bump-only stone; upturned mouth corners | Carved cracks, brow and mouth folds in the mesh; mouth corners pulled down |
+| Earth hid his face | World held at chin height | 13 cm lower, 21 % smaller |
+| Shards at the neck | Trap skin pushed through the armour | Hidden skin deleted, tunic tucked under the collar |
 
+Known limits: crossed arms clip the chest (pose not used), LRA is 4.8 (target 9; a 30 s dense narration cannot reach it without quiet gaps).

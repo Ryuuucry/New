@@ -19,7 +19,7 @@ LIM = {"clavicle": ((-18, 28), (-12, 12), (-28, 28)), "upperarm": ((-60, 135), (
        "thigh": ((-110, 35), (-40, 40), (-45, 45)), "calf": ((0, 140), (0, 0), (0, 0)), "ball": ((-35, 30), (0, 0), (0, 0))}
 HAND = {"l": ((-20, 20), (-165, 25), (-62, 58)), "r": ((-20, 20), (-25, 165), (-58, 62))}          # X deviation, Y pronation, Z flex
 FL = {"01": ((-12, 92), (-6, 6), (-14, 14)), "02": ((0, 108), (0, 0), (0, 0)), "03": ((0, 82), (0, 0), (0, 0))}
-TH = {"01": ((-52, 20), (-25, 25), (-30, 30)), "02": ((-8, 58), (0, 0), (0, 0)), "03": ((-8, 75), (0, 0), (0, 0))}
+TH = {"01": ((-52, 20), (-25, 25), (-30, 30)), "02": ((-20, 58), (0, 0), (-55, 55)), "03": ((-24, 75), (0, 0), (-45, 45))}
 clamp = lambda x, a, b: max(a, min(b, x))
 
 
@@ -209,9 +209,10 @@ def solve(arm, l="stance", r="stance", yaw=0, pitch=0, torso=0, lean=0, legs="st
         err, e = _hand_euler(arm, s, S3 @ m(H), S3 @ m(P)); C[(f"hand_{s}", "rot")] = tuple(D2R(a) for a in e); pb[f"hand_{s}"].rotation_euler = C[(f"hand_{s}", "rot")]
         for f in FING:
             c = ci if f == "index" else cu * {"middle": 1, "ring": 1.04, "pinky": 1.08}[f]; sp = {"index": -5, "middle": -1, "ring": 3, "pinky": 7}[f] * (1 - min(1, c / 60)) * -g
-            for k, q in (("01", .92), ("02", 1.12), ("03", .72)): n = f"{f}_{k}_{s}"; C[(n, "rot")] = tuple(D2R(clamp(a, *l)) for a, l in zip((c * q, 0, sp if k == "01" else 0), FL[k])); pb[n].rotation_euler = C[(n, "rot")]
+            for k, q in (("01", 1.0), ("02", 1.2), ("03", .85)) if f == "index" else (("01", .92), ("02", 1.12), ("03", .72)): n = f"{f}_{k}_{s}"; C[(n, "rot")] = tuple(D2R(clamp(a, *l)) for a, l in zip((c * q, 0, sp if k == "01" else 0), FL[k])); pb[n].rotation_euler = C[(n, "rot")]
+        # thumb angles are solved so it lies across the index and middle finger of a closed fist
         tc = cu / 90
-        for k, q in (("01", (-50 * tc, 0, 10 * tc * g)), ("02", (22 * tc, 0, 0)), ("03", (68 * tc, 0, 0))): n = f"thumb_{k}_{s}"; C[(n, "rot")] = tuple(D2R(clamp(a, *l)) for a, l in zip(q, TH[k])); pb[n].rotation_euler = C[(n, "rot")]
+        for k, q in (("01", (-26 * tc, 0, -5 * tc * g)), ("02", (-13 * tc, 0, 46 * tc * g)), ("03", (-19 * tc, 0, 34 * tc * g))): n = f"thumb_{k}_{s}"; C[(n, "rot")] = tuple(D2R(clamp(a, *l)) for a, l in zip(q, TH[k])); pb[n].rotation_euler = C[(n, "rot")]
     up(); return C
 
 

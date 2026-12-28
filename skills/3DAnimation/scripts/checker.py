@@ -731,6 +731,16 @@ def run_v2_check(mp4, out_dir, ass=None, timeline=None, cues=None, scene=None, e
         if cues:
             ts = sorted(c["t"] for c in json.loads(cues.read_text())["cues"]); gap = max(b - a for a, b in zip(ts, ts[1:])); add("SFX density", "max gap <=3.0s", f"{len(ts)} cues, max gap {gap:.1f}s", gap <= 3, "add motivated cues")
         else: add("SFX density", "cue sheet", "none", False, "write cues.json")
+        mr = cues.with_name("mix_report.json") if cues else None
+        if mr and mr.exists() and "sfx_layers" in (R := json.loads(mr.read_text())):
+            add("Audio dynamics", ">=2.5 layers/s, LRA>=4, >=3 dips", f"{R['layers_per_s']}/s, LRA {R['lra']}, {R['dips']} dips", R["layers_per_s"] >= 2.5 and R["lra"] >= 4 and R["dips"] >= 3, "layer SFX per marker, widen VO level arc, add pre-impact dips", warn=R["lra"] >= 3)
+        if timeline:      # names are transcribed WITHOUT the script as a hint: a prompted ASR "hears" whatever it is told
+            from faster_whisper import WhisperModel
+            wm = None
+            for l in timeline["lines"]:
+                if not l.get("say") or l["say"].lower().strip(" .!?") == l["text"].lower().strip(" .!?") or not Path(l["wav"]).exists(): continue
+                wm = wm or WhisperModel("small", device="cpu", compute_type="int8"); raw = subprocess.run(["ffmpeg", "-v", "error", "-i", l["wav"], "-af", "adelay=400,apad=pad_dur=0.4", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout; hd = " ".join(s.text for s in wm.transcribe(np.frombuffer(raw, np.float32), language="en")[0]).strip()
+                add(f"Name spoken: {l['text']}", f"sounds like '{l['say']}'", f"heard '{hd}'", difflib.SequenceMatcher(None, "".join(norm(hd)), "".join(norm(l["say"]))).ratio() >= .85, "change the phonetic say, bump take")
         if timeline and W and ass:
             flat = [w for l in timeline["lines"] for w in l["words"]]; sm = difflib.SequenceMatcher(None, [" ".join(norm(w[0])) for w in W], [" ".join(norm(w[0])) for w in flat]); dr = [abs(W[b.a + i][1] - flat[b.b + i][1]) * 1000 for b in sm.get_matching_blocks() for i in range(b.size)]; add("Word-sync drift", "median<=90ms, p90<=220ms", f"{np.median(dr):.0f} / {np.percentile(dr, 90):.0f} ms", np.median(dr) <= 90 and np.percentile(dr, 90) <= 220, "re-align VO", warn=np.median(dr) <= 150)
     if ass and Path(ass).exists():

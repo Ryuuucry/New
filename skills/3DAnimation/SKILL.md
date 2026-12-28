@@ -9,13 +9,13 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 
 ---
 
-## 0. CURRENT PIPELINE (v3, IN PROGRESS: no v3 video yet, see STATE.json next_step; sections below are v1 background, v3 wins on conflict)
+## 0. CURRENT PIPELINE (v3; sections below are v1 background, v3 wins on conflict)
 
 | Step | Command |
 |---|---|
 | 1 Pull | `python3 scripts/bootstrap.py` (HF -> local; needs `HF_TOKEN`, `FISH_API_KEY` in the environment, never on disk) |
-| 2 Voice + word stamps | `python3 scripts/audio_engine.py vo --script checkpoints/audio_v2/script.json --work checkpoints/audio_v3` |
-| 3 Hero polish + rig (only if the character changes) | `blender -b archive_v2/hero_char.blend --python scripts/character_polish_v3.py -- assets/characters/hero_char.blend assets/characters/hero_char.glb` |
+| 2 Voice + word stamps | `python3 scripts/audio_engine.py vo --script checkpoints/audio_v3/script.json --work checkpoints/audio_v3` |
+| 3 Hero polish + rig (only if the character changes) | `blender -b archive_v2/hero_char.blend --python scripts/character_new52.py -- assets/characters/hero_char.blend assets/characters/hero_char.glb` |
 | 4 Rig gate | `blender -b HERO --python scripts/rig_and_anim.py -- verify` **and look at** `scripts/rig_stress_test.py` (6 poses x 2 views) |
 | 5 Build scene | `blender -b --python scripts/build_preview_v3.py -- --timeline checkpoints/audio_v3/timeline.json --out S.blend` (prints `ANIM_JOINTS ALL_OK`) |
 | 6 Captions + SFX markers (**re-run after EVERY scene build**) | `python3 scripts/timing_v3.py --work checkpoints/audio_v3 --scene S.json --ass checkpoints/audio_v3/caps.ass` |
@@ -30,14 +30,17 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 - **Never aim bones one by one.** Pose with `rg.solve(arm, left, right, ...)` (IK + pole + limits + three forearm twist bones) and animate with `rg.act(...)` (anticipation, overshoot, settle, 4 % drift). Add poses to `rg.ARM` as direction vectors.
 - **A numeric rig pass is not enough:** v3's first pass was `RIG_VERIFY PASS` with visibly broken fingers. Always open the stress sheet.
 - **Every shot has three layers** from `world_kit.py`: `foreground()` debris at the frame edge, `dais()` + `terrain()`, `skyline()` + `ridge()` + `mist()`. Environment meshes are named `ENV_*` and must carry colour + normal + roughness maps.
-- **Stone is planes, not pebbles:** skin bump <= .20, sparse stretched fissures, cavity darkening. The scene gate fails above .45.
+- **Rock is geometry, not bump:** `character_new52.py` subdivides the bare skin and carves cracks, chips and the scowl into the mesh; bump (<= .45, gated) only adds grain.
+- **Bulk the bones with the skin:** fit the joints on the clean mesh, then pass bones and vertices through the same `bulk()` field. Fitting after bulking misplaces the knuckles. Scale hands evenly in all axes or the thumb splays.
+- **Close-up the hands** (`middle_01_*` at ~1 m) for every fist pose; the 12-up stress sheet is too small to show a loose thumb.
+- **Big arms rule out crossed-arm poses:** `cross` clips the chest on this body; use `stance`.
 - **SFX come from the animation:** `play()` in the builder calls `mark(kind, frame)`; `timing_v3.py` turns those marks into layered sounds.
 
 ### RULE: ask the user for a reference picture FIRST
 Before designing or changing any character, ask: "Do you have a reference photo, and which version of the character do you want (comic era, film, game)?" The user's picture beats web refs and beats "canon". Only fall back to the web search below if they have none. Write the look into `references/character_dna.json` -> `user_look_ref`.
 
 ### RULE: check how names are pronounced
-Listen for / ASR-check every proper name in the narration. Put the phonetic spelling in the script line's `say` field and bump `take` (the cache key uses `text`, not `say`). Darkseid is said **"Dark-side"**, never "dark-sed".
+Listen for / ASR-check every proper name in the narration. Put the phonetic spelling in the script line's `say` field and bump `take` (the cache key uses `text`, not `say`). Darkseid is said **"Dark-side"**, never "dark-sed". Test names with NO script hint: v2 passed because the ASR was prompted with the script and "heard" the right name. The video check now does this for every line with a `say`.
 
 ### RULE: search the web for how a character looks BEFORE building or refining it
 1. Run `python3 scripts/char_refs.py --name NAME --fandom WIKI --page "PAGE"` and also do a web image/text search (front, side, face, costume, colours). Never model a known character from memory.

@@ -12,5 +12,7 @@ L = [[(0, 1.52), (0, 1.32)], [(0, 1.335), (.07, 1.312), (.16, 1.312), (.25, 1.34
 g = Image.new("L", (W, H), 255); d = ImageDraw.Draw(g)
 for l in L:
     for s in (1, -1): d.line([S(s * x, z) for x, z in cr(l)], fill=0, width=13, joint="curve")
-h = g.filter(ImageFilter.GaussianBlur(4)); wide = g.filter(ImageFilter.GaussianBlur(13)); edge = ImageChops.multiply(ImageChops.invert(wide).point(lambda v: min(255, int(v * 2.6))), g.filter(ImageFilter.GaussianBlur(3)).point(lambda v: 255 if v > 235 else 0).filter(ImageFilter.GaussianBlur(2)))
+import numpy as np; from scipy.ndimage import distance_transform_edt as distance_transform, gaussian_filter
+D = distance_transform(np.asarray(g) > 128); h = Image.fromarray((np.clip(gaussian_filter(1 - np.exp(-D / 26.0), 3), 0, 1) * 255).astype('uint8'))      # pillowed plates, not just grooves
+wide = g.filter(ImageFilter.GaussianBlur(13)); edge = ImageChops.multiply(ImageChops.invert(wide).point(lambda v: min(255, int(v * 2.6))), g.filter(ImageFilter.GaussianBlur(3)).point(lambda v: 255 if v > 235 else 0).filter(ImageFilter.GaussianBlur(2)))
 Image.merge("RGB", (h, edge, h)).save(sys.argv[1])

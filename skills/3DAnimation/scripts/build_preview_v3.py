@@ -91,7 +91,7 @@ root2 = next(o for o in new if o.name.startswith("Hero_Darkseid_Root")); arm2 = 
 BSK = pbr("Mat_Brother", (.030, .060, .15), .55, 0, .25, 14); BCL = pbr("Mat_BrotherCloth", (.016, .018, .035), .6, .1, .2, 12); BEY = emis("Mat_BrotherEyes", (.25, .65, 1), 6)
 for o in new:
     if o.type != "MESH": continue
-    if any(k in o.name for k in ("Cowl", "Omega", "Trim")): bpy.data.objects.remove(o); continue
+    if any(k in o.name for k in ("Cowl", "Omega", "Trim", "Glow")): bpy.data.objects.remove(o); continue
     o.data.materials.clear(); o.data.materials.append(BEY if "Eyes" in o.name else BSK if "Body" in o.name or "brow" in o.name else BCL)
 brother = [root2] + [c for c in root2.children_recursive]
 
@@ -105,7 +105,7 @@ def area(n, loc, tgt, col, e, size, par=None):
     return o
 RIG = empty("LightRig")
 KEY = area("Key_Neutral", (-2.3, -3.6, 3.7), (0, 0, 1.6), (1, .84, .68), 1, 1.5, RIG); RB = area("Rim_Blue", (2.5, 1.7, 2.7), (0, 0, 1.55), (.10, .28, 1), 1, 1.1, RIG)
-RC = area("Rim_Crimson", (-2.4, 1.9, 2.3), (0, 0, 1.5), (1, .09, .10), 1, 1.1, RIG); UP = area("Under_Fire", (.3, -1.8, -.6), (0, 0, 1.4), (1, .22, .04), 1, 1.8, RIG)
+RC = area("Rim_Crimson", (-2.4, 1.9, 2.3), (0, 0, 1.5), (1, .20, .045), 1, 1.1, RIG); UP = area("Under_Fire", (.3, -1.8, -.6), (0, 0, 1.4), (1, .22, .04), 1, 1.8, RIG)
 FI = area("Fill_Blue", (3.2, -3.4, 1.4), (0, 0, 1.4), (.22, .36, 1), 1, 2.4, RIG)
 
 # ------------------------------------------------------------------ 3D elements
@@ -236,8 +236,8 @@ SHOT = {
  "fire":   dict(c=((-.75, -1.75, .95), (-.35, -1.50, 1.22)), l=((0, 0, 1.62), (0, 0, 1.76)), z=(32, 35), f=3.5, sky=1, li=(230, 420, 330, 170, 50), p=("fist", "stand"), h=((14, 6, 8, 0), (2, 0, 0, -3)), ring=None, v=("WC","EMB",)),
  "brother":dict(c=((-2.75, -1.55, 1.52), (-2.45, -1.25, 1.66)), l=((0, -.50, 1.66), (0, -.50, 1.72)), z=(33, 35), f=5.6, sky=1, li=(300, 420, 420, 40, 60), p=("stand", "reach"), h=((0, 2, 0, 0), (0, -2, 10, 2)), ring=None, v=("WC","BRO", "EMB")),
  "steal":  dict(c=((-.75, -1.95, 1.62), (-.50, -1.55, 1.64)), l=((-.27, -.45, 1.60), (-.25, -.40, 1.66)), z=(42, 46), f=2.8, sky=0, li=(300, 380, 120, 0, 50), p=("stand", "palm"), h=((-10, 14, 0, 0), (-6, 6, 0, 0)), ring=((.2, 1.7, 1.7), 1), v=("WN","CORE",)),
- "stone":  dict(c=((-1.15, -.80, 1.86), (-.72, -1.10, 1.96)), l=((0, -.04, 1.93), (0, -.05, 1.94)), z=(66, 74), f=2.8, sky=0, li=(420, 460, 110, 0, 40), p=("behind", "behind"), h=((0, 4, 0, 0), (0, 0, 0, 0)), ring=None, v=("WN",)),
- "eyes":   dict(c=((0, -1.32, 1.93), (0, -.92, 1.965)), l=((0, 0, 1.93), (0, 0, 1.955)), z=(62, 74), f=2.8, sky=0, li=(230, 400, 230, 0, 30), p=("stand", "stand"), h=((0, 9, 0, 0), (0, 0, 0, 0)), ring=None, v=("WN",)),
+ "stone":  dict(c=((-1.15, -.85, 1.81), (-.72, -1.15, 1.91)), l=((0, -.07, 1.875), (0, -.08, 1.885)), z=(66, 74), f=2.8, sky=0, li=(420, 460, 110, 0, 40), p=("behind", "behind"), h=((0, 4, 0, 0), (0, 0, 0, 0)), ring=None, v=("WN",)),
+ "eyes":   dict(c=((0, -1.36, 1.875), (0, -.96, 1.91)), l=((0, 0, 1.875), (0, 0, 1.90)), z=(62, 74), f=2.8, sky=0, li=(230, 400, 230, 0, 30), p=("stand", "stand"), h=((0, 9, 0, 0), (0, 0, 0, 0)), ring=None, v=("WN",)),
  "beams":  dict(c=((.55, -4.3, 1.30), (.20, -3.6, 1.38)), l=((0, 0, 1.55), (0, 0, 1.62)), z=(34, 33), f=5.6, sky=1, li=(400, 420, 380, 30, 50), p=("flare", "flare"), h=((0, 5, 0, 2), (0, 1, 0, -4)), ring=((0, 1.6, 1.7), 1.1), v=("WC","BEAMA",)),
  "hit":    dict(c=((.5, -4.9, .2), (.2, -5.6, .3)), l=((0, 0, 0), (0, 0, 0)), z=(38, 36), f=8, sky=1, li=(170, 380, 200, 0, 20), p=("flare", "flare"), h=((0, 0, 0, 0), (0, 0, 0, 0)), ring=None, v=("MOON", "BEAMB"), off=(0, 0, 0), hero=(0, 0, -60)),
  "throne": dict(hero=(0, 0, .3), c=((1.35, -3.0, .75), (.70, -3.7, 1.05)), l=((.0, .4, 1.72), (0, .5, 1.88)), z=(30, 28), f=5.6, sky=1, li=(330, 330, 230, 30, 14), p=("stand", "fist"), h=((-14, 4, -8, 0), (6, 0, 0, 0)), ring=((0, 3.4, 2.6), 1.35), v=("WC","THR", "EMB")),
@@ -274,7 +274,7 @@ def play(k):
     elif k == "anti":
         A_([(f0, s_("relax", "relax", pitch=12, lean=4, legs="wide"), "hold"), (f0 + 14, s_("spread", "spread", pitch=-8, lean=-6, legs="wide"), "move")]); mark("cloth", f0 + 8, .2); mark("armor", f0 + 14, -.2)
     elif k == "solve": A_([(f0, s_("cup", "cup", pitch=13, lean=3, legs="wide"), "hold"), (fr_(solve_die), s_("crush", "crush", pitch=5, lean=5, legs="wide"), "move")], over=.03); mark("fist", fr_(solve_die))
-    elif k == "cta": A_([(f0, s_("relax", "relax", pitch=9, legs="wide"), "hold"), (f0 + 16, s_("cross", "cross_b", pitch=-2, legs="wide", lean=-2), "move")], over=.03); mark("cloth", f0 + 9, .15); mark("armor", f0 + 17)
+    elif k == "cta": A_([(f0, s_("relax", "relax", pitch=9, legs="wide"), "hold"), (f0 + 16, s_("stance", "stance", pitch=-3, legs="wide", lean=-4), "move")], over=.03); mark("cloth", f0 + 9, .15); mark("armor", f0 + 17)
 solve_die = wd("solve", 5); ign = wd("eyes", 4); HIT_BRO = fr_(wd("brother", 2))
 bpy.context.view_layer.update()
 for k in order: play(k)
@@ -288,7 +288,7 @@ for k in order:
     for fr in range(F[k][0], F[k][1] + 1, 6): S.frame_set(fr); j = rg.joints(arm); [rep.setdefault(k, []).append((fr, x, j[x])) for x in j if not j[x]["ok"]]
 print("ANIM_JOINTS", "ALL_OK" if not rep else {k: (len(v), v[0]) for k, v in rep.items()})
 PALM = {fr: (bone_at(arm, "middle_01_r", fr) + bone_at(arm, "hand_r", fr)) / 2 for fr in range(F["steal"][0], F["steal"][1] + 1)}; palm0 = PALM[F["steal"][0] + 20]
-fw = F["solve"][0] + 6; pl_, pr_ = [(bone_at(arm, "middle_01_" + x, fw) + bone_at(arm, "hand_" + x, fw)) / 2 for x in "lr"]; WC_ = (pl_ + pr_) / 2; WR = min(.285, max(.15, (pl_ - pr_).length / 2 - .035)); print("WORLD", WC_, WR)
+fw = F["solve"][0] + 6; pl_, pr_ = [(bone_at(arm, "middle_01_" + x, fw) + bone_at(arm, "hand_" + x, fw)) / 2 for x in "lr"]; WC_ = (pl_ + pr_) / 2 - V((0, 0, .13)); WR = min(.225, max(.15, (pl_ - pr_).length / 2 - .035)); print("WORLD", WC_, WR)
 eyes_ob = bpy.data.objects["Darkseid_Eyes"]; S.frame_set(F["beams"][0] + 14); ev = eyes_ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); P = [ev.matrix_world @ v.co for v in me.vertices]
 E = [sum((p for p in P if p.x * s > 0), V()) / max(1, sum(p.x * s > 0 for p in P)) for s in (1, -1)]
 def poly(name, pts, r, grp):
@@ -341,7 +341,7 @@ for k in order:
         if k == "eyes" and t > ign: shake = .012 * math.exp(-(t - ign) * 5)
         p += V((math.sin(t * 71), 0, math.cos(t * 83))) * shake
         cam.location = p; cam.rotation_euler = (lk - p).to_track_quat("-Z", "Y").to_euler(); cam.rotation_euler.rotate_axis("Z", math.radians(nz(t, 5) * .8)); cam.data.lens = s["z"][0] + (s["z"][1] - s["z"][0]) * q
-        eyes = V((0, -.10, 1.98)); fo = V(s["foc"]) if "foc" in s else (V((0, 0, 0)) - V((0, 1, 0)) if k == "hit" else palm0 if k == "steal" else V((0, -.8, 1.6)) if k == "solve" else eyes); tgt.location = fo
+        eyes = V((0, -.13, 1.93)); fo = V(s["foc"]) if "foc" in s else (V((0, 0, 0)) - V((0, 1, 0)) if k == "hit" else palm0 if k == "steal" else V((0, -.8, 1.6)) if k == "solve" else eyes); tgt.location = fo
         kf(cam, "location", fr); kf(cam, "rotation_euler", fr); kf(cam.data, "lens", fr); kf(tgt, "location", fr)
         eyeS.default_value = eye_e(k, t, u); eyeS.keyframe_insert("default_value", frame=fr)
         sm = s["sky"] if k != "hook" else (0 if t < twist else min(1, (t - twist) / .2)); SKY[fr] = round(sm, 3)

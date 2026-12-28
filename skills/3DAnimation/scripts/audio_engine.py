@@ -97,7 +97,7 @@ def cmd_vo(a):
             ac.write_text(json.dumps(align(wm, wav, L["text"])))
         words, heard = json.loads(ac.read_text())
         t = max(t, L.get("at", 0))
-        out.append(dict(id=L["id"], text=L["text"], wav=str(wav), start=round(t, 3), end=round(t + d, 3),
+        out.append(dict(id=L["id"], text=L["text"], say=L.get("say", L["text"]), wav=str(wav), start=round(t, 3), end=round(t + d, 3),
                         words=[[w, round(t + s, 3), round(t + e, 3)] for w, s, e in words], heard=heard))
         print(f"{L['id']:>4} {t:6.2f}-{t + d:6.2f} ({d:.2f}s) heard: {heard}")
         t += d + L.get("gap", S.get("gap", 0.12))
