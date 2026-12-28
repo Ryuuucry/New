@@ -110,6 +110,18 @@ def lathe(name, origin, axis, u, w, stations, trees, pad, mat, wf, seg=40, smoot
     for a, b in zip(rings, rings[1:]):
         for i in range(seg): bm.faces.new((a[i], a[(i + 1) % seg], b[(i + 1) % seg], b[i]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+def headshape(c):      # proportions read off the user's close-up: tall wide dome, heavy jaw, broad nose, wide downturned mouth, V brow
+    ax, y, z = abs(c.x), c.y, c.z; g = 1 if c.x >= 0 else -1
+    if z < 1.553 or ax > .125: return c
+    G = lambda v, m, w: math.exp(-((v - m) / w) ** 2); fr = smooth(-.03, -.05, y) if False else 1 - smooth(-.055, -.035, y); w = smooth(1.70, 1.77, z)
+    x = ax * (1 + .13 * w + .15 * smooth(1.555, 1.60, z) * (1 - smooth(1.645, 1.69, z))); gm = G(z, 1.627, .015) * fr; gn = G(z, 1.667, .017) * (1 - smooth(.013, .030, ax)) * fr; gb = G(z, 1.721, .015) * fr
+    if y > -.015 and 1.60 < z < 1.76: x = min(x, .079)                      # ears lie flat under the helmet
+    x *= 1 + .30 * gm * (1 - smooth(.040, .062, ax)) + .55 * gn; y -= .008 * gn + .011 * gb * G(ax, .028, .030) - .05 * w * (y - .01) * 0
+    ch = (1 - smooth(1.572, 1.606, z)) * smooth(1.553, 1.566, z) * (1 - smooth(-.045, -.015, y)) * (1 - smooth(.045, .07, ax)); z -= .013 * ch; y -= .011 * ch
+    z += .021 * smooth(1.725, 1.80, z) - .011 * gm * G(ax, .034, .014) - .011 * gb * G(ax, 0, .017) + .004 * gb * G(ax, .052, .015); return V((g * x, y, z))
+for n_ in ("Darkseid_Body", "Darkseid_Eyebrows", "Darkseid_Eyes"):
+    for v in O[n_].data.vertices: v.co = headshape(v.co)
+for v in O["Darkseid_Eyes"].data.vertices: v.co.z = 1.6965 + (v.co.z - 1.6985) * .62; v.co.y += .0025      # narrow slits, deep under the brow
 # the skin under the tunic shrinks away from it, so the tunic's own clean rim is the only visible border (no sawtooth material edge)
 tt_ = tree("Darkseid_Tunic"); NV = [v.normal.copy() for v in body.data.vertices]
 for v in body.data.vertices:
@@ -131,34 +143,41 @@ skinned("Darkseid_LipSeal", bm, M["Mat_Darkseid_StoneSkin"], lambda v: {"Head": 
 def helmet():
     c0 = V((0, .004, 1.685)); bt = OLD["Darkseid_Body"]; rows = []; els = lin(89.6, 32, 20) + lin(28, -48, 24); nc = 34
     for el in els:
-        a0 = 62 + 12 * smooth(30, 80, el) - 27 * smooth(6, 40, -el); row = []
+        a0 = ip(el, (-48, -40, -26, -12, 4, 25, 60, 90), (20, 25, 38, 58, 65, 72, 78, 80)); row = []
         for k in range(nc):
-            az = math.radians(a0 + (180 - a0) * k / (nc - 1)); e = math.radians(el); d = V((math.sin(az) * math.cos(e), -math.cos(az) * math.cos(e), math.sin(e))); tl = math.radians(46 * smooth(12, 80, el)); d = V((d.x, d.y * math.cos(tl) + d.z * math.sin(tl), d.z * math.cos(tl) - d.y * math.sin(tl))); h = bt.ray_cast(c0 + d * .20, -d, .2); r = .20 - h[3] if h[0] is not None else .09; row.append([d, min(r, .110) + .012])
+            az = math.radians(a0 + (180 - a0) * k / (nc - 1)); e = math.radians(el); d = V((math.sin(az) * math.cos(e), -math.cos(az) * math.cos(e), math.sin(e))); tl = math.radians(46 * smooth(12, 80, el)); d = V((d.x, d.y * math.cos(tl) + d.z * math.sin(tl), d.z * math.cos(tl) - d.y * math.sin(tl))); h = bt.ray_cast(c0 + d * .20, -d, .2); r = .20 - h[3] if h[0] is not None else .09; row.append([d, min(r, .100 + .070 * smooth(15, 60, el)) + .0105 - .0055 * smooth(10, 40, el) + .0045 * smooth(5, 25, -el)])
         rows.append(row)
-    for _ in range(9):
+    for _ in range(5):
         q = [[(rows[max(i - 1, 0)][k][1] + rows[min(i + 1, len(rows) - 1)][k][1] + rows[i][max(k - 1, 0)][1] + rows[i][min(k + 1, nc - 1)][1] + 2 * rows[i][k][1]) / 6 for k in range(nc)] for i in range(len(rows))]
         for i in range(len(rows)):
             for k in range(nc): rows[i][k][1] = q[i][k]
+    global RIM; RIM = [(el, c0 + row[0][0] * (row[0][1] + .0115)) for el, row in zip(els, rows)]
     bm = bmesh.new(); top = None
     for g in (1, -1):
         G = [[bm.verts.new((c0 + d * r).to_tuple() if g > 0 else ((-(d.x * r)), c0.y + d.y * r, c0.z + d.z * r)) for d, r in row] for row in rows]
         for a, b in zip(G, G[1:]):
             for k in range(nc - 1): bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0012); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
-O.remove(O["Darkseid_Cowl"], do_unlink=True); CW = skinned("Darkseid_Cowl", helmet(), M["Mat_Darkseid_ArmorNavy"], lambda v: {"Head": 1}, 0); clean_rims(CW, 45); m = CW.modifiers.new("Solidify", "SOLIDIFY"); m.thickness = .008; m.offset = 1; CW.modifiers.move(len(CW.modifiers) - 1, 0)
+O.remove(O["Darkseid_Cowl"], do_unlink=True); CW = skinned("Darkseid_Cowl", helmet(), M["Mat_Darkseid_ArmorNavy"], lambda v: {"Head": 1}, 0); clean_rims(CW, 3); m = CW.modifiers.new("Solidify", "SOLIDIFY"); m.thickness = .006; m.offset = 1; CW.modifiers.move(len(CW.modifiers) - 1, 0)
 skinned("Darkseid_NeckSleeve", lathe("n", lambda z: V((0, .030 - .02 * smooth(1.52, 1.60, z), z)), Z, X, Y, [(z, 0) for z in lin(1.510, 1.566, 8)], [OLD["Darkseid_Body"]], .008, None, None, 48, 1), M["Mat_Darkseid_TunicFabric"], lambda v: {"Head": smooth(1.555, 1.61, v.co.z), "neck_01": 1 - smooth(1.555, 1.61, v.co.z)}, .004)
 for v in O['Darkseid_Tunic'].data.vertices: v.co.z -= .016 * smooth(1.47, 1.50, v.co.z) * (1 - smooth(.165, .205, abs(v.co.x)))      # stays under the collar plate
+A0_ = lambda el: ip(el, (-48, -40, -26, -12, 4, 25, 60, 90), (20, 25, 38, 58, 65, 72, 78, 80))      # skin under the helmet shrinks away from it
+for v in body.data.vertices:
+    d_ = v.co - V((0, .004, 1.685))
+    if abs(v.co.x) < .13 and v.co.z > 1.585 and d_.length > .02:
+        el_ = math.degrees(math.asin(d_.z / d_.length)); az_ = math.degrees(math.atan2(abs(d_.x), -d_.y))
+        if el_ < 12: v.co -= d_ * .15 * smooth(2, 9, az_ - A0_(max(-48, el_)))
 # --- rock: subdivide the bare skin once or twice and carve real cracks, chips and an old man's scowl into it
 from mathutils import noise as NZ
 for v in body.data.vertices:      # chest/trap skin hides well below the armour
     if abs(v.co.x) < .235 and 1.08 < v.co.z < 1.60 and not (v.co.z > 1.53 and abs(v.co.x) < .105): v.co = V((v.co.x * .93, .04 + (v.co.y - .04) * .86, v.co.z - .030 * smooth(1.40, 1.50, v.co.z)))
-bm = bmesh.new(); bm.from_mesh(body.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if 1.36 < f.calc_center_median().z < 1.62 and abs(f.calc_center_median().x) < .195 and not (f.calc_center_median().z > 1.53 and abs(f.calc_center_median().x) < .105)], context="FACES"); bm.to_mesh(body.data); bm.free()
+bm = bmesh.new(); bm.from_mesh(body.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if 1.36 < f.calc_center_median().z < 1.74 and abs(f.calc_center_median().x) < (.225 if f.calc_center_median().z > 1.455 else .195) and not (f.calc_center_median().z > 1.53 and abs(f.calc_center_median().x) < .100)], context="FACES"); bm.to_mesh(body.data); bm.free()
 SKIN = lambda c: (c.z > 1.555 and abs(c.x) < .105) or abs(c.x) > .20 and c.z > 1.15
 bm = bmesh.new(); bm.from_mesh(body.data)
 for lim in (.011, .0065):
     ed = [e for e in bm.edges if SKIN(e.verts[0].co) and SKIN(e.verts[1].co) and e.calc_length() > (lim if abs(e.verts[0].co.x) > .16 else lim * .5)]; bmesh.ops.subdivide_edges(bm, edges=ed, cuts=1, use_grid_fill=True, smooth=.35)
 bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4]); bm.normal_update()
-FOLD = [([(.007, 1.712), (.009, 1.730), (.006, 1.748)], .0045, .0034), ([(.017, 1.668), (.030, 1.650), (.043, 1.628), (.046, 1.606)], .0062, .0050), ([(.0, 1.752), (.022, 1.756), (.050, 1.747)], .0038, .0034), ([(.0, 1.768), (.024, 1.771), (.052, 1.760)], .0036, .0034), ([(.018, 1.681), (.034, 1.675), (.052, 1.682)], .0036, .0032), ([(.0, 1.606), (.016, 1.605), (.030, 1.600)], .0034, .0036), ([(.055, 1.664), (.060, 1.640), (.056, 1.612)], .0040, .0050)]
+FOLD = [([(.008, 1.700), (.010, 1.722), (.005, 1.748)], .0055, .0036), ([(.022, 1.672), (.036, 1.650), (.050, 1.622), (.053, 1.594)], .0080, .0052), ([(.0, 1.760), (.026, 1.764), (.058, 1.752)], .0040, .0036), ([(.0, 1.782), (.028, 1.785), (.060, 1.772)], .0036, .0036), ([(.018, 1.681), (.036, 1.673), (.056, 1.682)], .0046, .0032), ([(.0, 1.606), (.018, 1.605), (.036, 1.597)], .0030, .0040), ([(.062, 1.664), (.068, 1.640), (.064, 1.610)], .0050, .0050), ([(.0, 1.626), (.020, 1.625), (.036, 1.617), (.046, 1.607)], .0060, .0026)]
 def seg(p, a, b): dx, dz = b[0] - a[0], b[1] - a[1]; t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz + 1e-12))); return math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dz * t)
 mv = {}
 for v in bm.verts:
@@ -167,7 +186,7 @@ for v in bm.verts:
     head = abs(c.x) < .16; ax = abs(c.x); w = V((c.x * 1.0, c.y, c.z * .8)); w = w + NZ.noise_vector(w * 9) * .035; sc = 19 if head else 11; D, P_ = NZ.voronoi(w * sc); e = D[1] - D[0]
     ck_ = (1 - smooth(0, .16, e)); cell = NZ.cell(P_[0] * 7.3); rg_ = NZ.ridged_multi_fractal(c * (44 if head else 24), .9, 2.1, 4, 1.0, 2.0)
     if head:
-        eye = smooth(.012, .026, math.hypot((ax - .035) * .8, c.z - 1.699)) if c.y < -.02 else 1; d = -.0030 * ck_ + .0020 * (cell - .5) + .0011 * (rg_ - 1.2); d *= eye * (.55 if c.y < -.03 and c.z < 1.74 else 1.35)
+        eye = smooth(.012, .026, math.hypot((ax - .035) * .8, c.z - 1.699)) if c.y < -.02 else 1; d = -.0030 * ck_ + .0020 * (cell - .5) + .0011 * (rg_ - 1.2); d *= eye * (.45 + .55 * smooth(1.60, 1.63, c.z) if c.z < 1.63 else 1) * (.55 if c.y < -.03 and c.z < 1.74 else 1.35)
         if c.y < -.025:
             for pl, dep, wd in FOLD: q = min(seg((ax, c.z), a, b) for a, b in zip(pl, pl[1:])); d += -dep * math.exp(-(q / wd) ** 2) + .35 * dep * math.exp(-((q - wd * 2.1) / wd) ** 2)
     else: k_ = smooth(.20, .25, ax) * (1 - .80 * smooth(.88, .96, ax)); d = (-.0105 * ck_ + .0085 * (cell - .5) + .0034 * (rg_ - 1.2)) * k_
@@ -209,7 +228,7 @@ class Sh:
             else: i.default_value = (*v, 1) if isinstance(v, tuple) and len(v) == 3 else v
 
 # --- skin: chiselled slate. Clean planes, sparse long fissures, micro-grain only
-s = Sh("Mat_Darkseid_StoneSkin"); tone = s.mix(s.rng(s.noise(6.5, 6, .62), .36, .64), (.056, .044, .040), (.178, .143, .127))
+s = Sh("Mat_Darkseid_StoneSkin"); tone = s.mix(s.rng(s.noise(6.5, 6, .62), .36, .64), (.078, .064, .061), (.240, .202, .188))
 def fissure(sc, stretch, width, lo, hi):      # stretched voronoi edges, kept only inside noise patches -> directional cracks, not a pebble net
     wv = s.n("ShaderNodeTexNoise"); wv.inputs["Scale"].default_value = 7; wv.inputs["Detail"].default_value = 4; s.l(s.V, wv.inputs["Vector"]); off = s.n("ShaderNodeVectorMath", operation="SCALE"); s.l(wv.outputs[1], off.inputs[0]); off.inputs[3].default_value = .10
     ad = s.n("ShaderNodeVectorMath", operation="ADD"); s.l(s.scaled(stretch), ad.inputs[0]); s.l(off.outputs[0], ad.inputs[1]); vo = s.n("ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE"); vo.inputs["Scale"].default_value = sc; s.l(ad.outputs[0], vo.inputs["Vector"])
@@ -239,7 +258,9 @@ def banded(name, axis_foot):      # boots / feet / cuffs: overlapping plates
     s.set(Base_Color=pl, Metallic=.55, Roughness=s.rng(s.noise(14, 6, .65), .3, .7, .32, .52)); s.bump(hh_, .9, .020); return s.m
 BOOT = banded("Mat_Darkseid_Boot", True)
 def glowm(n, c, e): s = Sh(n); s.set(Base_Color=c, Emission_Color=c, Emission_Strength=e, Roughness=.4); return s.m
-GLOW = glowm("Mat_Darkseid_Glow", (1, .40, .13), 8.0); ORB = glowm("Mat_Darkseid_Orb", (1, .012, .008), 1.3); ORB.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 1; ORB.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .08
+GLOW = glowm("Mat_Darkseid_Glow", (1, .40, .11), 8.0); ORB = glowm("Mat_Darkseid_Orb", (.42, .003, .002), .30); n_ = ORB.node_tree.nodes; tn = n_.new("ShaderNodeTexNoise"); tn.inputs["Scale"].default_value = 60; mr_ = n_.new("ShaderNodeMapRange"); mr_.inputs[3].default_value = .04; mr_.inputs[4].default_value = .16; bp_ = n_.new("ShaderNodeBump"); bp_.inputs["Strength"].default_value = .06; bp_.inputs["Distance"].default_value = .001; tl_ = ORB.node_tree.links.new; tl_(tn.outputs[0], mr_.inputs[0]); tl_(mr_.outputs[0], n_["Principled BSDF"].inputs["Roughness"]); tl_(tn.outputs[0], bp_.inputs["Height"]); tl_(bp_.outputs[0], n_["Principled BSDF"].inputs["Normal"]); COL_ = plate("Mat_Darkseid_Collar", (.016, .016, .020), (.034, .035, .042), (.30, .31, .34), .5, .34, .5, .1)
+for q in M["Mat_Darkseid_OmegaEyes"].node_tree.nodes:
+    if q.type == "BSDF_PRINCIPLED": q.inputs["Emission Color"].default_value = (1, .010, .004, 1); q.inputs["Base Color"].default_value = (.25, .002, .001, 1); q.inputs["Emission Strength"].default_value = 1.6; ORB.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 1; ORB.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .08
 
 # --- belt band, tabard, collar
 old = O["Darkseid_Belt"]; O.remove(old, do_unlink=True); BT = OLD["Darkseid_Body"]
@@ -265,10 +286,10 @@ def tab(sgn):
     return bm
 wt = lambda v: (lambda k: {"pelvis": 1 - k, "thigh_l": k / 2, "thigh_r": k / 2})(.62 * (1 - smooth(.62, .95, v.co.z)))
 # (no cloth: the user's picture has none)
-bm = bmesh.new(); CR_ = [[bm.verts.new((g_ * rx * math.sin(a), .048 - ry * math.cos(a), z + .018 * smooth(1.2, 3.1, a))) for g_, a in [(-1, math.pi - (math.pi - 1.05) * i / 17) if False else ((1 if i > 17 else -1), 1.05 + (math.pi - 1.05) * (1 - abs(i - 17) / 17)) for i in range(35)]] for z, rx, ry in ((1.476, .196, .152), (1.507, .172, .144), (1.536, .152, .132), (1.560, .152, .134))]
+bm = bmesh.new(); CR_ = [[bm.verts.new((g_ * rx * math.sin(a), .048 - ry * math.cos(a), z + .018 * smooth(1.2, 3.1, a))) for g_, a in [(-1, math.pi - (math.pi - 1.05) * i / 17) if False else ((1 if i > 17 else -1), 1.05 + (math.pi - 1.05) * (1 - abs(i - 17) / 17)) for i in range(35)]] for z, rx, ry in ((1.478, .186, .146), (1.500, .160, .132), (1.520, .136, .118), (1.545, .112, .108), (1.572, .106, .106))]
 for a, b in zip(CR_, CR_[1:]):
     for i in range(34): bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
-bmesh.ops.recalc_face_normals(bm, faces=bm.faces); skinned("Darkseid_Collar", bm, NAVY, lambda v: {"spine_03": .6, "neck_01": .4}, .012)
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces); skinned("Darkseid_Collar", bm, COL_, lambda v: {"spine_03": .6, "neck_01": .4}, .012)
 cl = [i for i, m in enumerate(body.data.materials) if m and "Tunic" in m.name][0]
 for p in body.data.polygons:
     if p.center.z < 1.03 and abs(p.center.x) < .33: p.material_index = cl
@@ -308,7 +329,7 @@ def trims(o, r, out, mat_=None):
     bm.free()
     if not vs: return
     b2 = bmesh.new(); W = [b2.verts.new(v) for v in vs]; [b2.faces.new([W[i] for i in f]) for f in fs]; bmesh.ops.recalc_face_normals(b2, faces=b2.faces); skinned(o.name + "_Trim", b2, mat_ or TRIM, lambda v: ws_[v.index])
-for n, r, k in (("Darkseid_Cowl", .0027, .010), ("Darkseid_Tunic", .0085, .006), ("Darkseid_Vambraces", .0062, .002), ("Darkseid_Boots", .0066, .002)): trims(O[n], r, k, GLOW if "Cowl" in n else None)
+for n, r, k in (("Darkseid_Cowl", .0027, .010), ("Darkseid_Tunic", .0085, .006), ("Darkseid_Vambraces", .0062, .002), ("Darkseid_Boots", .0066, .002)): trims(O[n], r, k)
 for n in ():      # curved plates without facets
     if not O[n].modifiers.get("Smooth2"): m = O[n].modifiers.new("Smooth2", "SUBSURF"); m.levels = m.render_levels = 1
 # --- glowing line work, laid onto the armour by raycast and skinned with the nearest armour weights
@@ -340,12 +361,35 @@ def line(name, pts, r, out=.004, closed=False, mat_=None, belt=False):
     if not closed: bm.faces.new(RG[0]); bm.faces.new(RG[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return skinned("Darkseid_Glow_" + name, bm, mat_ or GLOW, wb if belt else near)
 def omega(cx, cz, R_, feet): A = [(cx + R_ * math.cos(math.radians(a)), cz + R_ * .98 * math.sin(math.radians(a))) for a in range(-58, 239, 9)]; return [(-x, z) for x, z in reversed(feet)] + list(reversed(A)) + feet if False else [(x, z) for x, z in reversed(feet)] + A + [(-x, z) for x, z in feet]
-line("OmegaChest", omega(0, 1.418, .056, [(.044, 1.362), (.120, 1.360), (.185, 1.368), (.222, 1.392)]), .0072)
+line("OmegaChest", omega(0, 1.424, .062, [(.050, 1.362), (.120, 1.356), (.185, 1.366), (.226, 1.394)]), .0086)
 line("OmegaBelt", omega(0, 1.036, .031, [(.024, 1.004), (.052, 1.002)]), .0050, .005, belt=True); line("BeltFrame", [(.052, 1.002), (.120, 1.000), (.158, 1.086), (0, 1.092), (-.158, 1.086), (-.120, 1.000), (-.052, 1.002)], .0055, .005, belt=True)
-for g_, nm_ in ((1, "l"), (-1, "r")): line("Strap_" + nm_, [(g_ * .150, 1.500), (g_ * .176, 1.472), (g_ * .192, 1.438)], .0075, .007)
+def ribbon(name, pts, out=.010, mat_=None):      # pts = [(x, z, half width)] mitred flat blade on the armour
+    P = []
+    for a, b in zip(pts, pts[1:]): P += [tuple(a[k] + (b[k] - a[k]) * i / 6 for k in range(3)) for i in range(6)]
+    P.append(pts[-1]); bm = bmesh.new(); L = []
+    for i, p in enumerate(P):
+        a, b = P[max(i - 1, 0)], P[min(i + 1, len(P) - 1)]; t = V((b[0] - a[0], 0, b[1] - a[1])).normalized(); n = V((-t.z, 0, t.x)); L.append([surf(p[0] + n.x * p[2] * u, p[1] + n.z * p[2] * u, out) for u in (-1, 0, 1)])
+    for _ in range(4):
+        Y_ = [[q.y for q in r_] for r_ in L]
+        for i in range(len(L)):
+            for k in range(3): L[i][k].y = min(Y_[i][k], (Y_[max(i - 1, 0)][k] + Y_[min(i + 1, len(L) - 1)][k] + Y_[i][k] + Y_[i][1]) / 4)
+    L = [[bm.verts.new(q) for q in r_] for r_ in L]
+    for a, b in zip(L, L[1:]):
+        for k in range(2): bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return skinned("Darkseid_Glow_" + name, bm, mat_ or GLOW, near, .004)
+for g_, nm_ in ((1, "l"), (-1, "r")): ribbon("Strap_" + nm_, [(g_ * .128, 1.505, .0125), (g_ * .165, 1.478, .0125), (g_ * .197, 1.446, .0120), (g_ * .186, 1.418, .0070), (g_ * .176, 1.394, .0015)])
+def tube(name, P, rad, wf):
+    bm = bmesh.new(); RG = []; n = len(P)
+    for i in range(n):
+        t = (P[min(i + 1, n - 1)] - P[max(i - 1, 0)]).normalized(); a = (P[i] - V((0, .02, 1.66))); a = (a - t * a.dot(t)).normalized(); b = t.cross(a); r = rad * min(1, .25 + min(i, n - 1 - i) / 1.5); RG.append([bm.verts.new(P[i] + a * math.cos(math.tau * k / 8) * r * .6 + b * math.sin(math.tau * k / 8) * r) for k in range(8)])
+    for i in range(n - 1):
+        for k in range(8): bm.faces.new((RG[i][k], RG[i][(k + 1) % 8], RG[i + 1][(k + 1) % 8], RG[i + 1][k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); skinned("Darkseid_Glow_" + name, bm, GLOW, wf)
+CG = [p for el, p in RIM if -41 < el < 9]
+for g_, nm_ in ((1, "l"), (-1, "r")): tube("Helm_" + nm_, [V((g_ * p.x, p.y, p.z)) for p in CG], .0040, lambda v: {"Head": 1})
 def orb(name, x, z, r, belt):
     c = surf(x, z, -.004); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=16, radius=r); [setattr(v, "co", V((v.co.x, v.co.y * .7, v.co.z)) + c) for v in bm.verts]; skinned("Darkseid_Glow_" + name, bm, ORB, (lambda v: wb(type("q", (), dict(co=c)))) if belt else (lambda w: (lambda v: w))(near(type("q", (), dict(co=c)))))
-orb("OrbChest", 0, 1.434, .033, False); orb("OrbBelt", 0, 1.044, .023, True)
+orb("OrbChest", 0, 1.436, .036, False); orb("OrbBelt", 0, 1.044, .023, True)
 for o in col.objects:
     if o.type == "MESH" and not o.data.attributes.get("rest"): a = o.data.attributes.new("rest", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", [c for v in o.data.vertices for c in v.co])
 def sink(c): k = smooth(1.515, 1.600, c.z); return V((c.x, c.y - .030 * k, c.z - .046 * k))

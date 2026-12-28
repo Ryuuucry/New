@@ -310,13 +310,23 @@ FGM = wk.tex_mat("Mat_Foreground", "rock35", (.55, .55, .72), .45, (.4, .9), 1.0
 for k in order:
     s = SHOT[k]; FGE[k] = empty("FG_" + k); c0, c1 = V(s["c"][0]), V(s["c"][1]); l0, l1 = V(s["l"][0]), V(s["l"][1]); back = (c1 - l1).length > (c0 - l0).length + .2; uu = .85 if back else .30; p = c0.lerp(c1, uu); lk = l0.lerp(l1, uu)
     wk.foreground(k, FGE[k], FGM, Matrix.Translation(p) @ (lk - p).to_track_quat("-Z", "Y").to_matrix().to_4x4(), s["z"][0] + (s["z"][1] - s["z"][0]) * uu, FG.get(k, []))
+# firestorm behind him: a white-hot core fading through orange, only in the crimson world (the user's picture)
+FM = bpy.data.materials.new("Mat_FireBurst"); FM.use_nodes = True; nt_ = FM.node_tree; nt_.nodes.clear(); N_ = lambda k_, **kw: (lambda x: ([setattr(x, a, b) for a, b in kw.items()], x)[1])(nt_.nodes.new(k_)); lk = nt_.links.new
+tc_ = N_("ShaderNodeTexCoord"); mp_ = N_("ShaderNodeMapping"); mp_.inputs["Location"].default_value = (-1, -1, 0); mp_.inputs["Scale"].default_value = (2, 2, 0); lk(tc_.outputs["UV"], mp_.inputs[0]); nz_ = N_("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 1.7; nz_.inputs["Detail"].default_value = 6; nz_.inputs["Roughness"].default_value = .62; lk(mp_.outputs[0], nz_.inputs["Vector"])
+ln_ = N_("ShaderNodeVectorMath", operation="LENGTH"); lk(mp_.outputs[0], ln_.inputs[0]); ad_ = N_("ShaderNodeMath", operation="ADD"); lk(ln_.outputs["Value"], ad_.inputs[0]); ml_ = N_("ShaderNodeMath", operation="MULTIPLY_ADD"); lk(nz_.outputs[0], ml_.inputs[0]); ml_.inputs[1].default_value = 1.5; ml_.inputs[2].default_value = -.75; lk(ml_.outputs[0], ad_.inputs[1])
+rp_ = N_("ShaderNodeValToRGB"); E_ = rp_.color_ramp.elements; E_[0].position = .0; E_[0].color = (1, .62, .30, 1); E_[1].position = .62; E_[1].color = (.30, .012, .004, 1); e_ = E_.new(.28); e_.color = (1, .22, .035, 1); lk(ad_.outputs[0], rp_.inputs[0])
+al_ = N_("ShaderNodeMapRange", interpolation_type="SMOOTHSTEP"); lk(ad_.outputs[0], al_.inputs[0]); [setattr(al_.inputs[i], "default_value", v) for i, v in ((1, .15), (2, .72), (3, .95), (4, 0))]; em_ = N_("ShaderNodeEmission"); em_.inputs[1].default_value = 1.5; lk(rp_.outputs[0], em_.inputs[0]); tr_ = N_("ShaderNodeBsdfTransparent"); mx_ = N_("ShaderNodeMixShader"); lk(al_.outputs[0], mx_.inputs[0]); lk(tr_.outputs[0], mx_.inputs[1]); lk(em_.outputs[0], mx_.inputs[2]); lk(mx_.outputs[0], N_("ShaderNodeOutputMaterial").inputs[0])
+bpy.ops.mesh.primitive_plane_add(size=1); FB = bpy.context.object; FB.name = "ENVFX_FireBurst"; [setattr(v, 'co', (v.co.x * 15, v.co.y * 12, 0)) for v in FB.data.vertices]; FB.rotation_euler = (math.pi / 2, 0, 0); FB.location = (0, 15, 4.2); FB.data.materials.append(FM); FB.visible_shadow = False
+for c_ in list(FB.users_collection): c_.objects.unlink(FB)
+S.collection.objects.link(FB); FB.parent = WC
 G = dict(EMB=[EMB], CITY=[CITY], BRO=[root2], CORE=[CORE], BEAMA=[BA], MOON=[MOON], BEAMB=[BM], THR=[THR], EQ=[EQ], EARTH=[EARTH], RING=[RING], WN=[WN], WC=[WC], **{"FG_" + k: [FGE[k]] for k in order})
 vis_objs = {g: [x for r in rs for x in [r] + list(r.children_recursive) if x.type != "EMPTY"] for g, rs in G.items()}
 hero_m = [x for x in root.children_recursive if x.type == "MESH"]
 tw_f = int(twist * FPS) + 1; SKY = {}
 nz = lambda t, k: mnoise.noise(V((t * .55, k * 7.3, 1.7)))
 def kf(o, p, fr, idx=-1): o.keyframe_insert(p, index=idx, frame=fr)
-def eye_e(k, t, u):
+def eye_e(k, t, u): return eye_raw(k, t, u) * (.34 if not (k == 'eyes' and t > ign) else .60)      # deep red slits, not lamps
+def eye_raw(k, t, u):
     if k == "hook": return .15 if t < twist else 5 * min(1, (t - twist) / .12)
     if k == "eyes": return .9 + (0 if t < ign else 8 * min(1, (t - ign) / .10) * (.8 + .2 * math.cos((t - ign) * 9)))
     if k == "stone": return 2.5

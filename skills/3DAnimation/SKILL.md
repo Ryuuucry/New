@@ -39,6 +39,9 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 ### RULE: ask the user for a reference picture FIRST
 Before designing or changing any character, ask: "Do you have a reference photo, and which version of the character do you want (comic era, film, game)?" The user's picture beats web refs and beats "canon". Only fall back to the web search below if they have none. Write the look into `references/character_dna.json` -> `user_look_ref`.
 
+### RULE: pass the likeness check before any full render
+Read `references/CHARACTER_ACCURACY.md`. Render the hero in **the same crop and angle as the user's picture**, compare the head part by part (skull, helmet line, eyes, brow, nose, mouth, chin, neck, light lines, emblem), and send the user the side-by-side. Matching armour does not count as a match. Fix every "off" row first: the render is 30 minutes, the check is one.
+
 ### RULE: check how names are pronounced
 Listen for / ASR-check every proper name in the narration. Put the phonetic spelling in the script line's `say` field and bump `take` (the cache key uses `text`, not `say`). Darkseid is said **"Dark-side"**, never "dark-sed". Test names with NO script hint: v2 passed because the ASR was prompted with the script and "heard" the right name. The video check now does this for every line with a `say`.
 

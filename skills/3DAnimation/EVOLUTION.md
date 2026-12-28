@@ -126,3 +126,6 @@ Bare grey thighs, over-the-knee boots, short ridged skirt, plain banded belt (le
 | Shards at the neck | Trap skin pushed through the armour | Hidden skin deleted, tunic tucked under the collar |
 
 Known limits: crossed arms clip the chest (pose not used), LRA is 4.8 (target 9; a 30 s dense narration cannot reach it without quiet gaps).
+
+### v3 likeness check (the user's side-by-side)
+The first New 52 render was stopped at frame 359: costume right, head wrong. Rebuilt: skull, brow, eyes, nose, mouth, chin, helmet shell and light lines, collar, shoulder blades, orb, plus a firestorm behind him. Cause: only full-body frames were compared with the picture, never the same face crop. Prevention: `references/CHARACTER_ACCURACY.md` and a new rule in SKILL.md.
