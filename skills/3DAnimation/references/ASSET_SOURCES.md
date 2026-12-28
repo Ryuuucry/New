@@ -47,3 +47,14 @@ Sketchfab files were downloaded through the Objaverse mirror (`allenai/objaverse
 **Fetched, looked at, rejected:** Cleveland Museum armour for man and horse, Saturn prop/globe (WirtualneMuzea), Morasko meteorite, NASA Mars, Poly Haven namaqualand_boulder_05, ambientCG Metal061B, OpenGameArt lava golem / golem knight / ogre head / foot, Wiz boots, Blender Studio base meshes (hero body already rigged and closer).
 
 **Built by hand because no close CC0 model exists:** roulette strip, rails, needle and card frames (`scripts/roulette_build.py`), cuffs, black yoke, Omega emblem.
+
+## Character candidates: classic blue Darkseid (2026-12-28, waiting for the user's choice)
+
+| # | Source | License | State | File |
+|---|---|---|---|---|
+| A | [Thingiverse 3438672 "Darksied"](https://www.thingiverse.com/thing:3438672), JoshSTLsharer, fetched from the [archive.org copy](https://archive.org/details/thingiverse-3438672) | CC BY (credit needed) | STL, 3.15 M faces, no rig, no UV, no colour; also split into 9 body parts + base | `assets/characters/candidates/thingiverse_3438672/` |
+| B | [Sketchfab 18d23b "Darkseid - Rigged (Ray Porter)"](https://sketchfab.com/3d-models/none-18d23b4e26d64c33826f3b277583799d), DavidA3D, fetched through the Objaverse mirror | CC BY-NC (no commercial use) | GLB, 3,958 faces, 102 bones, 1 action, UVs, no image textures | `assets/characters/candidates/sketchfab_18d23b_rigged.glb` |
+| - | [Sketchfab 15fc56 "Darkseid(Textured)(Rigged)"](https://sketchfab.com/3d-models/none-15fc568b5d364e289e2770991691afe1), 3dworldz | CC BY claimed by the uploader | NOT downloaded, Sketchfab login needed | - |
+| - | [Printables 1881793](https://www.printables.com/model/1881793-darkseid-the-lord-of-apokolips), Minus One | CC BY-NC | Fetched and viewed; dropped: fixed action pose on a rock base | - |
+
+Darkseid belongs to DC. The licence covers the uploader's mesh only, not the character, and uploader authorship was not verified.
