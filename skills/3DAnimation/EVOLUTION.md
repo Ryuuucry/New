@@ -129,3 +129,6 @@ Known limits: crossed arms clip the chest (pose not used), LRA is 4.8 (target 9;
 
 ### v3 likeness check (the user's side-by-side)
 The first New 52 render was stopped at frame 359: costume right, head wrong. Rebuilt: skull, brow, eyes, nose, mouth, chin, helmet shell and light lines, collar, shoulder blades, orb, plus a firestorm behind him. Cause: only full-body frames were compared with the picture, never the same face crop. Prevention: `references/CHARACTER_ACCURACY.md` and a new rule in SKILL.md.
+
+### v3 delivered
+Checker 17 PASS / 1 WARN / 0 FAIL. Render 810 frames in 31.2 min on a T4 (4 workers, scale 67). One fix pass: the roulette card used a side-on frame and cut off half the face; use a centred front frame (~478) for the portrait card. Open warning: bloom halo falloff 1.27 (target 1.35).
