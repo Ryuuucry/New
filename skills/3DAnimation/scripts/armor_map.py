@@ -13,6 +13,9 @@ g = Image.new("L", (W, H), 255); d = ImageDraw.Draw(g)
 for l in L:
     for s in (1, -1): d.line([S(s * x, z) for x, z in cr(l)], fill=0, width=13, joint="curve")
 import numpy as np; from scipy.ndimage import distance_transform_edt as distance_transform, gaussian_filter
-D = distance_transform(np.asarray(g) > 128); h = Image.fromarray((np.clip(gaussian_filter(1 - np.exp(-D / 26.0), 3), 0, 1) * 255).astype('uint8'))      # pillowed plates, not just grooves
+D = distance_transform(np.asarray(g) > 128); h = Image.fromarray((np.clip(gaussian_filter(1 - np.exp(-D / 8.0), 2), 0, 1) * 255).astype('uint8'))      # flat hard plates with a short bevel (comic plates are flat, not padded)
 wide = g.filter(ImageFilter.GaussianBlur(13)); edge = ImageChops.multiply(ImageChops.invert(wide).point(lambda v: min(255, int(v * 2.6))), g.filter(ImageFilter.GaussianBlur(3)).point(lambda v: 255 if v > 235 else 0).filter(ImageFilter.GaussianBlur(2)))
-Image.merge("RGB", (h, edge, h)).save(sys.argv[1])
+dk = Image.new('L', (W, H), 0); dd = ImageDraw.Draw(dk)      # B = black undersuit: upper yoke, flanks, inner thigh
+for s in (1, -1):
+    for q in ([(0, 1.478), (.10, 1.468), (.20, 1.492), (.28, 1.52), (.42, 1.62), (0, 1.62)], [(.21, 1.335), (.205, 1.20), (.185, 1.07), (.42, 1.07), (.42, 1.33), (.30, 1.36)], [(0, .97), (.055, .93), (.085, .78), (.10, .62), (0, .62)]): dd.polygon([S(s * x, z) for x, z in q], fill=255)
+Image.merge("RGB", (h, edge, dk.filter(ImageFilter.GaussianBlur(2)))).save(sys.argv[1])

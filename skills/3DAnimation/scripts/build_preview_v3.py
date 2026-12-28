@@ -230,8 +230,8 @@ order = list(B); ends = [B[k] for k in order[1:]] + [A.dur]; F = {k: (int(round(
 ez = lambda u: 1 - (1 - u) ** 1.7
 # cam pos0,pos1, look0,look1, lens0,lens1, f-stop, focus point | sky | lights key,rimB,rimC,under,fill | pose l,r + (yaw,pitch,torso,lean) start->end | ring(loc,scale) | visible
 SHOT = {
- "hook":   dict(c=((0, -4.5, 1.55), (0, -3.5, 1.72)), l=((0, 0, 1.42), (0, 0, 1.62)), z=(40, 42), f=5.6, sky=0, li=(26, 200, 40, 0, 10), p=("behind", "behind"), h=((0, 8, 0, 0), (0, -3, 0, -2)), ring=((0, 1.6, 1.75), 1), v=("WN",)),
- "title":  dict(c=((.62, -2.55, 1.28), (.10, -2.15, 1.52)), l=((0, 0, 1.52), (0, 0, 1.60)), z=(36, 39), f=4, sky=1, li=(520, 420, 260, 16, 60), p=("behind", "behind"), h=((-10, 5, -10, 0), (0, -2, 0, -4)), ring=((.05, 1.5, 1.95), .95), v=("WC","EMB",)),
+ "hook":   dict(c=((0, -3.7, 1.15), (0, -3.1, 1.20)), l=((0, 0, .81), (0, 0, .97)), z=(40, 42), f=5.6, sky=0, li=(26, 200, 40, 0, 10), p=("behind", "behind"), h=((0, 8, 0, 0), (0, -3, 0, -2)), ring=((0, 1.6, 1.75), 1), v=("WN",)),
+ "title":  dict(c=((.62, -2.55, 1.10), (.10, -2.15, 1.28)), l=((0, 0, 1.05), (0, 0, 1.25)), z=(36, 39), f=4, sky=1, li=(520, 420, 260, 16, 60), p=("behind", "behind"), h=((-10, 5, -10, 0), (0, -2, 0, -4)), ring=((.05, 1.5, 1.95), .95), v=("WC","EMB",)),
  "prince": dict(c=((.95, 2.7, 2.55), (.45, 3.4, 2.90)), l=((-.35, -8, -.6), (0, -8, -.3)), z=(30, 28), f=8, sky=1, li=(30, 330, 420, 90, 40), p=("behind", "behind"), h=((12, 0, 0, 0), (-6, -3, 0, -3)), ring=None, v=("CITY", "EMB"), foc=(0, 0, 1.7)),
  "fire":   dict(c=((-.75, -1.75, .95), (-.35, -1.50, 1.22)), l=((0, 0, 1.62), (0, 0, 1.76)), z=(32, 35), f=3.5, sky=1, li=(230, 420, 330, 170, 50), p=("fist", "stand"), h=((14, 6, 8, 0), (2, 0, 0, -3)), ring=None, v=("WC","EMB",)),
  "brother":dict(c=((-2.75, -1.55, 1.52), (-2.45, -1.25, 1.66)), l=((0, -.50, 1.66), (0, -.50, 1.72)), z=(33, 35), f=5.6, sky=1, li=(300, 420, 420, 40, 60), p=("stand", "reach"), h=((0, 2, 0, 0), (0, -2, 10, 2)), ring=None, v=("WC","BRO", "EMB")),
@@ -386,16 +386,20 @@ for bl in blocks:
         for kp in fcv.keyframe_points:
             if fcv.data_path.startswith("pose"): continue
             else: kp.interpolation = "CONSTANT" if (fcv.data_path in KF_CONST or fcv.data_path == "energy" or bl in (root, RING)) else "LINEAR"
-for fcv in sh.get_object_fcurves(root):      # hook: hero lives on the roulette card only (legs dangled under the strip in pass 1)
+for fcv in sh.get_object_fcurves(root):      
     if fcv.data_path == "location" and fcv.array_index == 2:
         for kp in fcv.keyframe_points:
-            if int(kp.co.x) == F["hook"][0]: kp.co.y = -60
+            if int(kp.co.x) == F["hook"][0]: kp.co.y = 0      # the reference keeps the hero standing BEHIND the strip as a dark silhouette; he lights up on the slip
 f0 = F["prince"][0]
 for fr, y in ((f0, .30), (f0 + 20, 0)): root.location = (0, y, 0); root.keyframe_insert("location", frame=fr)
 for fcv in sh.get_object_fcurves(root):
     if fcv.data_path == "location":
         for kp in fcv.keyframe_points: kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"; kp.interpolation = "BEZIER" if int(kp.co.x) == f0 else "CONSTANT"
 cam.data.dof.focus_object = tgt; S.camera = cam
+GLM = bpy.data.materials.get("Mat_Darkseid_Glow")      # suit lights stay almost off until the roulette slips, as the reference keeps its hero dark
+if GLM:
+    q = next(n for n in GLM.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Strength"]; full = q.default_value
+    for fr, v in ((1, full * .10), (int(twist * FPS) + 1, full * .10), (int(twist * FPS) + 5, full)): q.default_value = v; q.keyframe_insert("default_value", frame=fr)
 S.render.use_simplify = False
 S.frame_set(F["title"][0]); bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=A.out, compress=False)
 Path(A.out).with_suffix(".json").write_text(json.dumps(dict(markers=sorted(MARK, key=lambda m: m["t"]), shots={k: [B[k], e] for k, e in zip(order, ends)}, frames=F, twist=twist, ignite=ign, die=solve_die, impact=B["hit"] + .30, fps=FPS, duration=A.dur, look=look, backend=backend), indent=1))

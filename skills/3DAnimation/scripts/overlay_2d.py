@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """overlay_2d.py - ref-matched 2D layer + final assembly (roulette strip, serif title, flash cuts, grade, captions, audio).
   overlay_2d.py --frames DIR --scene scene.json --ass caps.ass --audio mix.wav --out preview.mp4 [--hero-card portrait.jpg] [--still t1,t2 out.jpg]"""
-import argparse, json, math, subprocess
+import argparse, json, math, os, subprocess
 from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -110,7 +110,13 @@ def over(f, L, a, sweep=None):
     if sweep is not None: c = np.clip(c * (1 + 1.1 * np.exp(-((np.arange(W) - sweep) / 60) ** 2))[None, :, None], 0, 255)
     A = al[s][..., None] * a; f[s] = np.clip(f[s] * (1 - A) + c * a, 0, 255).astype(np.uint8)
 
-def build(sc, hero): return Roulette(sc, hero), title_layers("LORD OF APOKOLIPS", "DARKSEID")
+class RouletteSeq:      # rendered from assets/props/roulette.blend (scripts/roulette_build.py --render): transparent PNGs r_0001.png ...
+    def __init__(s, d): s.d = d
+    def draw(s, f, t):
+        p = os.path.join(s.d, f"r_{int(round(t * 30)) + 1:04d}.png")
+        if not os.path.exists(p): return f
+        r = np.asarray(Image.open(p).convert("RGBA"), np.float32); a = r[..., 3:] / 255; return np.clip(f * (1 - a) + r[..., :3] * a, 0, 255).astype(np.uint8)
+def build(sc, hero): return RouletteSeq(hero) if os.path.isdir(hero or "") else Roulette(sc, hero), title_layers("LORD OF APOKOLIPS", "DARKSEID")
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = (1 - .34 * np.clip(np.hypot((xx - W / 2) / (W * .86), (yy - H * .46) / (H * .66)) - .38, 0, 1) ** 1.4); VIG *= 1 - .30 * np.clip((yy - H * .70) / (H * .30), 0, 1); VIG = np.repeat(VIG[..., None], 3, 2)
 q = (np.arange(256) / 255) ** .72; CURVE = (np.clip(q + .05 * np.sin((q - .5) * math.tau) * (q > 0) , 0, 1) * 255).astype(np.uint8)
 SAT = np.float32([[.88 + .12 * w if i == j else .12 * w for j, w in enumerate((.299, .587, .114))] for i in range(3)])      # lifted + desaturated to the refs' luma 56-60 / sat 170
@@ -119,7 +125,7 @@ def compose(f, t, sc, R, TL):
     k = np.clip((r - np.maximum(g, b) - 45) / 70, 0, 1) * np.clip((r - 165) / 55, 0, 1) * (np.abs(g - b) < 60)
     if k.any(): f = np.dstack([r, g * (1 - .62 * k), b * (1 - .74 * k)]).astype(np.uint8)
     f = cv2.transform(cv2.LUT(f, CURVE), SAT); f = cv2.multiply(f, VIG, dtype=cv2.CV_8U); S = sc["shots"]; t0, t1 = S["title"]
-    if t < t0 + .10: f = R.draw(f, t)
+    if t < t0 + (1.2 if isinstance(R, RouletteSeq) else .10): f = R.draw(f, t)
     if t0 <= t < t1:
         out = 1 - np.clip((t - t1 + .22) / .2, 0, 1); a = np.clip((t - t0 - .05) / .16, 0, 1) * out; b = np.clip((t - t0 - .20) / .14, 0, 1) * out
         if b > 0: over(f, TL[1], b, -200 + (t - t0) * 1150)

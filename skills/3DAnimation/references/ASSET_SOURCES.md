@@ -26,3 +26,24 @@ _Last updated: 2026-12-27 11:46 UTC_
 | polyhaven | dikhololo_night | hdri | hero | CC0 | [dikhololo_night](https://polyhaven.com/a/dikhololo_night) | `/tmp/wkflw_3DAnimation/asset_cache/polyhaven/hdri/dikhololo_night_2k/dikhololo_night_2k.exr` |
 | polyhaven | worn_corrugated_iron | material | fast | CC0 | [worn_corrugated_iron](https://polyhaven.com/a/worn_corrugated_iron) | `/tmp/wkflw_3DAnimation/asset_cache/polyhaven/material/worn_corrugated_iron_1k` |
 | smithsonian | statue | model | fast | CC0 (Smithsonian Open Access) | [statue](https://3d-api.si.edu/content/document/3d_package:789cf90a-4387-4ac1-9e96-c7d6a7b9d26f/george-washington-greenough-statue-(1840)-150k-1024-low.glb) | `/content/agy_workspace/assets/3DAnimation_cache/smithsonian/model/statue/statue.glb` |
+
+
+## Asset-first pass (2026-12-28)
+
+| Source | Asset | License | Used for | File |
+|---|---|---|---|---|
+| Sketchfab (Smithsonian) | Ski boots worn by Seba Johnson, `40f4bc1670064912b0fe82a19d979613` | CC0 | Hero boots (cut, reshaped, repainted) | `assets/models/cc0/boot_smithsonian_ski.blend` |
+| ambientCG | PaintedMetal004 | CC0 | Chipped paint on the armour plates | `assets/env/paintedmetal004_*.jpg` |
+| NASA 3D | Saturn_1_120536 | Public domain | Card SATURN (tinted warmer) | `assets/models/cc0/nasa_saturn.glb` |
+| NASA 3D | Earth_1_12756 | Public domain | Card EARTH | `assets/models/cc0/nasa_earth.glb` |
+| NASA 3D | Moon_1_3474 | Public domain | Card THE MOON | `assets/models/cc0/nasa_moon.glb` |
+| NASA 3D | Sun_1_1391000 | Public domain | Card THE SUN | `assets/models/cc0/nasa_sun.glb` |
+| Poly Haven | moon_rock_03 | CC0 | Card A PEBBLE (decoy) | `assets/models/cc0/polyhaven_moon_rock_03/` |
+| Sketchfab (WirtualneMuzeaMalopolski) | A royal crown, a prop, `fcd365eacab747d58b8a54ccd178bcb4` | CC0 | Card A KING | `assets/models/cc0/crown.glb` |
+| Sketchfab (DigitalAtlasOfAncientLife) | T. rex skull, `cf48487de55d454b8adc92dce2840a0d` | CC0 | Card A DINOSAUR | `assets/models/cc0/trex_skull.glb` |
+
+Sketchfab files were downloaded through the Objaverse mirror (`allenai/objaverse` on Hugging Face). The large GLBs are on Hugging Face only, not in git.
+
+**Fetched, looked at, rejected:** Cleveland Museum armour for man and horse, Saturn prop/globe (WirtualneMuzea), Morasko meteorite, NASA Mars, Poly Haven namaqualand_boulder_05, ambientCG Metal061B, OpenGameArt lava golem / golem knight / ogre head / foot, Wiz boots, Blender Studio base meshes (hero body already rigged and closer).
+
+**Built by hand because no close CC0 model exists:** roulette strip, rails, needle and card frames (`scripts/roulette_build.py`), cuffs, black yoke, Omega emblem.

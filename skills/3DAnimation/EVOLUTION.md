@@ -132,3 +132,11 @@ The first New 52 render was stopped at frame 359: costume right, head wrong. Reb
 
 ### v3 delivered
 Checker 17 PASS / 1 WARN / 0 FAIL. Render 810 frames in 31.2 min on a T4 (4 workers, scale 67). One fix pass: the roulette card used a side-on frame and cut off half the face; use a centred front frame (~478) for the portrait card. Open warning: bloom halo falloff 1.27 (target 1.35).
+
+### Asset-first pass + roulette fix
+| Problem | Cause | Fix |
+|---|---|---|
+| Roulette stopped on the pebble and cut away | Mechanic guessed, not measured | Reference stepped frame by frame; real animated prop `assets/props/roulette.blend` with decoy, slip, pull-back and lock |
+| Cards looked like flat clip art | Painted in 2D | Card art rendered from CC0 / public-domain 3D models |
+| Hero missing during the hook | Hidden because his legs showed under the strip | He now stands behind the strip as a dark silhouette and lights up on the slip |
+| Cone feet, skinny wrists, cup cuffs, quilted armour, no yoke, eyelash slash | Only the front was checked | Turnaround gate, one fix pass |

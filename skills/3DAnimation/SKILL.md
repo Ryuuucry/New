@@ -15,14 +15,16 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 |---|---|
 | 1 Pull | `python3 scripts/bootstrap.py` (HF -> local; needs `HF_TOKEN`, `FISH_API_KEY` in the environment, never on disk) |
 | 2 Voice + word stamps | `python3 scripts/audio_engine.py vo --script checkpoints/audio_v3/script.json --work checkpoints/audio_v3` |
-| 3 Hero polish + rig (only if the character changes) | `blender -b archive_v2/hero_char.blend --python scripts/character_new52.py -- assets/characters/hero_char.blend assets/characters/hero_char.glb` |
+| 3 Hero polish + rig (only if the character changes) | `blender -b archive_v3/hero_char.blend --python scripts/character_asset_pass.py -- assets/characters/hero_char.blend assets/characters/hero_char.glb` (`archive_v3` = output of `character_new52.py`) |
+| 3b Turnaround gate | `blender -b HERO --python scripts/turnaround.py -- OUT_DIR`, then compose beside the user's picture |
 | 4 Rig gate | `blender -b HERO --python scripts/rig_and_anim.py -- verify` **and look at** `scripts/rig_stress_test.py` (6 poses x 2 views) |
 | 5 Build scene | `blender -b --python scripts/build_preview_v3.py -- --timeline checkpoints/audio_v3/timeline.json --out S.blend` (prints `ANIM_JOINTS ALL_OK`) |
+| 5b Roulette | `blender -b --python scripts/roulette_build.py -- --cards assets/decals/roulette_v4 --out assets/props/roulette.blend --render RDIR --frames 1-117` (transparent PNGs; pass RDIR as `--hero-card` in step 10) |
 | 6 Captions + SFX markers (**re-run after EVERY scene build**) | `python3 scripts/timing_v3.py --work checkpoints/audio_v3 --scene S.json --ass checkpoints/audio_v3/caps.ass` |
 | 7 Mix | `python3 scripts/audio_engine.py mix3 --work checkpoints/audio_v3 --out checkpoints/mix_30s_v3.wav` |
 | 8 Gate (0 FAIL before any render) | `python3 scripts/checker.py --scene-check S.blend --out-dir checkpoints/check_v3` |
 | 9 Render | `python3 scripts/render_fast.py --blend S.blend --frames-dir checkpoints/frames_v3 --workers 4 --scale 67` (nothing else on the box: 2 cores) |
-| 10 Assemble | `python3 scripts/overlay_2d.py --frames checkpoints/frames_v3 --scene S.json --ass checkpoints/audio_v3/caps.ass --audio checkpoints/mix_30s_v3.wav --hero-card assets/decals/roulette_cards/hero_portrait_v3.jpg --out renders/preview_30s_v3.mp4` |
+| 10 Assemble | `python3 scripts/overlay_2d.py --frames checkpoints/frames_v3 --scene S.json --ass checkpoints/audio_v3/caps.ass --audio checkpoints/mix_30s_v3.wav --hero-card RDIR --out renders/preview_30s_v3.mp4` |
 | 11 Check | `python3 scripts/checker.py --v2 --video X.mp4 --ass .. --timeline .. --cues checkpoints/audio_v3/sfx_markers.json --scene S.json --out-dir checkpoints/check_v3 --label v3` |
 
 ### Rules learned in v3
@@ -35,6 +37,17 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 - **Close-up the hands** (`middle_01_*` at ~1 m) for every fist pose; the 12-up stress sheet is too small to show a loose thumb.
 - **Big arms rule out crossed-arm poses:** `cross` clips the chest on this body; use `stance`.
 - **SFX come from the animation:** `play()` in the builder calls `mark(kind, frame)`; `timing_v3.py` turns those marks into layered sounds.
+
+### RULE: ASSET-FIRST (never build from scratch by default)
+1. Before writing ANY custom mesh code for a character, prop, or world piece, search for an existing CC0 / public-domain model, material or HDRI: Poly Haven, Sketchfab (`license=cc0`), Quaternius, ambientCG, NASA 3D, Smithsonian, OpenGameArt, Blender Studio.
+2. Fetch the closest match, look at it, then reshape or retexture it. Build custom parts only where nothing close exists, and write down what was searched and why it was rejected.
+3. Log every fetched model in `references/ASSET_SOURCES.md` (source, id, licence, where it is used). Check the licence on the asset's own page: fan models of known characters are often marked CC0 without the right to do so, so do not use them.
+
+### RULE: 360 turnaround gate
+Before any full render: Front, 3/4, Side, Back and Face (`scripts/turnaround.py`) beside the user's picture. List every mismatch, do one targeted fix pass, render it again, and send it to the user. STOP until they approve.
+
+### RULE: how the roulette works (measured on the reference `pDLYkPK_T3A`)
+Fast spin that eases out -> runs PAST the hero card and stops on the decoy -> decoy card pops, needle behind it -> needle turns orange and leans, strip sags and tilts -> strip is dragged BACK one card -> hero card pops, title fades in under the strip while it is still on screen. The hero stands behind the strip as a dark silhouette from frame 1 and lights up on the slip. Cards are pictures of real 3D models; the rails stay still.
 
 ### RULE: ask the user for a reference picture FIRST
 Before designing or changing any character, ask: "Do you have a reference photo, and which version of the character do you want (comic era, film, game)?" The user's picture beats web refs and beats "canon". Only fall back to the web search below if they have none. Write the look into `references/character_dna.json` -> `user_look_ref`.

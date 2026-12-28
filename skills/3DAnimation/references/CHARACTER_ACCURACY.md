@@ -34,3 +34,10 @@
 Build script: `scripts/character_new52.py`. Tall cracked dome, bare crown; thin dark helmet rim; orange-white lines from temple to jaw; small red eyes; huge frown; dark collar; bold angled shoulder blades; large Omega around a dark-red orb; Omega belt frame; charcoal segmented plates; bare rock arms, banded gauntlets and boots.
 
 **Accepted differences:** the user's picture is inked comic art, this is a 3D render; forehead cracks are longer and finer than the drawn plates; no rain or lightning on the body; feet are plain because the picture hides them.
+
+## 360 turnaround lessons (asset-first pass, `scripts/character_asset_pass.py`)
+- Check the BACK and SIDE too: cone feet, open boot tops and a floating collar were invisible from the front.
+- A stray part? Render an object-ID pass to find its owner before deleting anything. The "floating collar" was the tunic's own neck rim; the dark slash over the eyes was leftover eyelash strips from the base model.
+- Fists, wrists and cuffs are one proportion: enlarge the hand and its finger bones together, then fit a straight cuff over it.
+- Shape edits use REST coordinates (world height / 1.155), or they silently miss.
+- Still different from the picture: his arms are bare stone where the comic draws them almost black; mouth is closed where the comic shows a wider open snarl; boots are a guess (the picture hides them) and still show ski-boot buckles.
