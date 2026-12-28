@@ -1,0 +1,83 @@
+{
+  "videos": {
+    "lucifer": {
+      "present": true,
+      "duration_sec": 78.07,
+      "lufs": -14.0,
+      "lra_lu": 2.9,
+      "true_peak_dbtp": -1.6,
+      "pause_floor_full_dbfs": -29.2,
+      "pause_floor_gt2khz_dbfs": -51.6,
+      "median_gt2khz_dbfs": -31.7,
+      "stereo_width_side_mid": 0.306,
+      "stereo_correlation": 0.828,
+      "transient_hits_per_10s": 8.58,
+      "total_transients": 67,
+      "spectral_bands": {
+        "sub_20_100Hz_pct": 4.7,
+        "bass_100_300Hz_pct": 37.6,
+        "low_mid_300_1000Hz_pct": 41.0,
+        "high_mid_1000_3500Hz_pct": 11.3,
+        "presence_3500_8000Hz_pct": 3.4,
+        "air_8000_20000Hz_pct": 2.0
+      },
+      "music_bed_detected": true
+    },
+    "beyonder": {
+      "present": true,
+      "duration_sec": 151.07,
+      "lufs": -14.0,
+      "lra_lu": 4.3,
+      "true_peak_dbtp": -0.6,
+      "pause_floor_full_dbfs": -38.5,
+      "pause_floor_gt2khz_dbfs": -54.9,
+      "median_gt2khz_dbfs": -32.7,
+      "stereo_width_side_mid": 0.143,
+      "stereo_correlation": 0.96,
+      "transient_hits_per_10s": 10.46,
+      "total_transients": 158,
+      "spectral_bands": {
+        "sub_20_100Hz_pct": 1.5,
+        "bass_100_300Hz_pct": 37.8,
+        "low_mid_300_1000Hz_pct": 45.7,
+        "high_mid_1000_3500Hz_pct": 10.3,
+        "presence_3500_8000Hz_pct": 2.7,
+        "air_8000_20000Hz_pct": 2.1
+      },
+      "music_bed_detected": true
+    }
+  },
+  "combined_targets": {
+    "lufs": -14.0,
+    "lra_lu": 3.6,
+    "true_peak_dbtp": -0.6,
+    "pause_floor_gt2khz_dbfs": -53.2,
+    "stereo_width_side_mid": 0.224,
+    "transient_hits_per_10s": 9.52,
+    "music_bed_detected": true
+  },
+  "v2": {
+    "ref1": {
+      "lufs": -14.2,
+      "dbtp": -1.0,
+      "speech_wpm": 175,
+      "gap_rms": -17.2
+    },
+    "ref2": {
+      "lufs": -14.3,
+      "dbtp": -1.1,
+      "speech_wpm": 169,
+      "gap_rms": -20.0
+    },
+    "finding": "pauses sit 4-7 dB below speech and never go silent: both use a continuous tonal bed",
+    "target": {
+      "lufs": -15,
+      "dbtp": -1.2,
+      "pause_gt2k": -55,
+      "sfx_every_s": [
+        1.5,
+        3
+      ]
+    }
+  }
+}

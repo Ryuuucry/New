@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0",
+  "analyzed_refs": [
+    "ref_lucifer.mp4",
+    "ref_beyonder.mp4"
+  ],
+  "visual_proof": "checkpoints/sheets/caption_crops.jpg",
+  "classification": "hybrid",
+  "classification_notes": "2D screen-space burn-in subtitles for spoken narration (74% Y lower-third) PLUS separate 3D extruded metallic hero title cards (3.6-5.8s) and world-space architectural signage routed through elements_3d.py.",
+  "screen_space_2d": {
+    "play_res_x": 720,
+    "play_res_y": 1280,
+    "position_x_pct": 50.0,
+    "position_y_pct": 74.5,
+    "alt_top_y_pct": 14.0,
+    "safe_zone": {
+      "left_margin_pct": 8.0,
+      "right_margin_pct": 8.0,
+      "bottom_clear_pct": 18.0,
+      "top_clear_pct": 10.0
+    },
+    "layout": {
+      "words_per_line_target": [
+        2,
+        4
+      ],
+      "max_lines_body": 1,
+      "max_lines_hook": 2,
+      "wrap_style": 2,
+      "avoid_orphan_words": true
+    },
+    "timing": {
+      "lead_in_ms": 40,
+      "linger_ms": 80,
+      "max_cut_sync_drift_ms": 80,
+      "target_cps_range": [
+        10.0,
+        22.0
+      ]
+    },
+    "typography": {
+      "font_file_body": "fonts/Montserrat-ExtraBold.ttf",
+      "font_internal_family_body": "Montserrat ExtraBold",
+      "font_file_hook": "fonts/Montserrat-Black.ttf",
+      "font_internal_family_hook": "Montserrat Black",
+      "license": "SIL OFL 1.1",
+      "case_body": "sentence_case",
+      "case_hook": "uppercase",
+      "size_pct_height_body": 5.0,
+      "size_px_body_1280": 64,
+      "size_pct_height_hook": 5.95,
+      "size_px_hook_1280": 76,
+      "letter_spacing_px": 0.5
+    },
+    "colors_sampled_hex": {
+      "base_fill": "#FFFFFF",
+      "emphasis_gold": "#FFD54F",
+      "danger_crimson": "#FF6B6B",
+      "outline": "#000000",
+      "shadow": "#000000",
+      "scrim_bg_optional": "#0A0B16"
+    },
+    "ass_colors_aabbggrr": {
+      "base_fill": "&H00FFFFFF",
+      "emphasis_gold": "&H004FD5FF",
+      "danger_crimson": "&H006B6BFF",
+      "outline": "&H00000000",
+      "shadow": "&H48000000",
+      "scrim_box": "&H88160B0A"
+    },
+    "stroke_and_shadow": {
+      "outline_px": 5.2,
+      "shadow_px": 2.6,
+      "blur_px": 0.8
+    },
+    "animation": {
+      "style": "phrase_pop_scale_with_emphasis",
+      "enter_ms": 140,
+      "overshoot_scale_pct": 105,
+      "start_scale_pct": 90,
+      "easing": "back_out_overshoot",
+      "emphasis_trigger": "power_or_twist_phrases_in_gold"
+    }
+  },
+  "world_space_3d_text_route": {
+    "handled_by": "scripts/elements_3d.py",
+    "font_file_title": "fonts/Cinzel-Bold.ttf",
+    "font_internal_family_title": "Cinzel",
+    "instances_observed": [
+      "LUCIFER MORNINGSTAR (3.6-5.8s metallic gold serif hero title)",
+      "THE PRE-RETCON BEYONDER (6.2-8.9s metallic blue-silver slab title)",
+      "LUX neon sign / METROPOLITAN architectural letters"
+    ]
+  },
+  "measured_upgrades_for_upgrade_plan": [
+    "C1: Guaranteed WCAG >= 7:1 contrast via thick crisp 5.2px black outline + subtle translucent dark drop-scrim on bright cosmic flashes (fixes Beyonder whiteout readability drop).",
+    "C2: Balanced zero-orphan phrase wrapping (WrapStyle 2, max 1-2 lines, 2-4 words/beat, >=18% bottom Reels/Shorts safe zone).",
+    "C3: Smooth 2-stage overshoot pop animation (90% -> 105% -> 100% in 140ms) + gold/crimson thematic emphasis sync locked within <= 60ms of audio beats."
+  ],
+  "analyzed_refs_v2": [
+    "youtube:pDLYkPK_T3A",
+    "youtube:6LRA2ibyIlM"
+  ],
+  "screen_space_2d_v2": {
+    "font_file": "fonts/ArchivoBlack-Regular.ttf",
+    "font_internal_family": "Archivo Black",
+    "license": "SIL OFL 1.1",
+    "play_res": [
+      1080,
+      1920
+    ],
+    "position_y_pct": 76.2,
+    "size_body": 88,
+    "size_hook1": 95,
+    "size_hook2": 138,
+    "max_chars": 19,
+    "case": "sentence case body, UPPERCASE hook",
+    "colors": {
+      "setup": "#FFFFFF",
+      "payoff": "#FFDC59"
+    },
+    "outline_px": 6.5,
+    "shadow_px": 4,
+    "scrim": false,
+    "rule": "last phrase of a sentence turns yellow; hook = white line + larger yellow line",
+    "v1_mismatch": [
+      "Montserrat (geometric) instead of Arial-Black-class grotesque",
+      "grey scrim boxes",
+      "crimson third colour",
+      "timed to a dummy beat list, not speech"
+    ]
+  }
+}

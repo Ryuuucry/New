@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "character_name": "Darkseid (Original Mythic Cosmic Tyrant)",
+  "reference_sheet": "checkpoints/sheets/character_ref_sheet.jpg",
+  "comparison_sheet": "checkpoints/sheets/character_compare.jpg",
+  "locked_assets": {
+    "blend": "assets/characters/hero_char.blend",
+    "glb": "assets/characters/hero_char.glb",
+    "decals": [
+      "assets/decals/darkseid_face_detail_decal.png",
+      "assets/decals/omega_crest_decal.png"
+    ]
+  },
+  "strategy_comparison": {
+    "option_A": {
+      "method": "Downloaded CC0 Quaternius Superhero Male base mesh + tyrant anatomical reshape + topology-derived fitted armor/cowl + custom high-res PIL decals + 2K multi-source PBR",
+      "pros": "Clean 12.5k-poly stylized comic-heroic anatomy matching Lucifer/Beyonder face & body craft, 65-bone full humanoid+finger rig preserved automatically, armor pieces inherit exact bone weights with zero clipping, crisp face/Omega decals.",
+      "cons": "Requires careful vertex/armature proportion tuning and cowl cutout shaping."
+    },
+    "option_B": {
+      "method": "Modular kitbash + bevel/subdiv + decal sheets",
+      "pros": "Fast silhouette iteration for pure robots.",
+      "cons": "Produces boxy segmented mannequin look (the exact failure of earlier v1 scratch darkseid_v1.blend)."
+    },
+    "option_C": {
+      "method": "Custom scratch sculpting/modeling from primitives",
+      "pros": "Total shape freedom in GUI sculpt sessions.",
+      "cons": "High failure rate in headless Python; no clean topology/UVs/finger rig; violates strict no-scratch-rebuild rule."
+    },
+    "selected": "option_A",
+    "reason": "Closest silhouette, stylized comic-heroic facial anatomy, articulated hands for palm-artifact shots, clean 65-bone rig, and decisive upgrade over v1 scratch render."
+  },
+  "base_mesh_source": {
+    "file": "assets/models/quaternius_superhero_male.glb",
+    "source": "Quaternius Ultimate Stylized Base Meshes (CC0)",
+    "rig_bones": 65,
+    "submeshes": [
+      "SuperHero_Male",
+      "Eyes",
+      "Eyebrows"
+    ]
+  },
+  "proportions": {
+    "target_height_m": 2.12,
+    "head_to_body_ratio": 7.6,
+    "shoulder_width_scale": 1.16,
+    "torso_depth_scale": 1.12,
+    "limb_mass_scale": 1.14,
+    "jaw_width_boost": 1.12,
+    "silhouette_notes": "Towering V-tapered New God warlord: broad armored shoulders, exposed muscular craggy stone biceps/hands, angular geometric cowl framing heavy furrowed brow, knee-length royal battle tassets, heavy beveled boots."
+  },
+  "face_design": {
+    "base_geometry": "Reshaped Quaternius stylized superhero head (squared jaw, deeper brow ridge, sharper cheekbones, recessed eye sockets)",
+    "eyes": "Dedicated Eyes submesh with animateable molten Omega crimson-amber emission (#FF220A core -> #FF8A1E corona)",
+    "eyebrows": "Dedicated Eyebrows submesh sculpted & angled inward (-16 deg) into heavy stone scowl ridges",
+    "decal_layer": "Dedicated orthographic front-projected UV layer (FaceDecalUV) driving 1024x1024 darkseid_face_detail_decal.png (angular stone cracks, deep eye-socket darkening, furrowed frown creases, lip shadow line)"
+  },
+  "costume_layers": [
+    "Darkseid_Cowl: Geometric navy-gunmetal armored helmet wrapping cranium/temples/side-jaw/chin with sharp angular brow peak and clean face cutout",
+    "Darkseid_Tunic: Sleeveless dark royal navy battle tunic (Fabric030 PBR) + flared front/back battle tassets",
+    "Darkseid_ChestArmor: Beveled metallic sternum cuirass + collar frame + layered angular shoulder pauldrons",
+    "Darkseid_OmegaCrest: 3D beveled metallic Omega emblem + offset glowing crimson-gold backing + crisp omega_crest_decal.png (>=0.006m clearance, zero Z-fighting)",
+    "Darkseid_Belt: Heavy gunmetal waist belt with brushed-gold beveled geometric buckle (Metal034)",
+    "Darkseid_Gauntlets: Heavy forearm vambraces + wrist plates leaving craggy stone biceps & articulated hands visible",
+    "Darkseid_Boots: Heavy beveled shin greaves, knee guards, and thick armored boot soles grounded at Z=0.0"
+  ],
+  "palette_hex": {
+    "stone_skin_base": "#535B69",
+    "stone_skin_crevice": "#252933",
+    "cowl_armor_gunmetal": "#1A253A",
+    "armor_edge_steel": "#4A5E80",
+    "tunic_royal_navy": "#121B2E",
+    "belt_gold_trim": "#C89B54",
+    "omega_eye_core": "#FF240C",
+    "omega_eye_glow": "#FF801C"
+  },
+  "materials_pbr": {
+    "Mat_Darkseid_StoneSkin": "ambientcg:Rock058 (2K) + darkseid_face_detail_decal.png + Pointiness cavity AO, roughness 0.62-0.84",
+    "Mat_Darkseid_ArmorNavy": "ambientcg:Metal064 (2K) tinted #1A253A, metallic 0.88, roughness 0.24-0.36, coat 0.25",
+    "Mat_Darkseid_TunicFabric": "ambientcg:Fabric030 (1K) tinted #121B2E, metallic 0.05, roughness 0.58-0.78",
+    "Mat_Darkseid_GoldTrim": "ambientcg:Metal034 (1K) tinted #D4A45A, metallic 0.94, roughness 0.20-0.32",
+    "Mat_Darkseid_OmegaGlow": "Incandescent crimson-amber emission (strength 14.0, animateable for eye ignition)",
+    "Mat_Darkseid_OmegaDecal": "omega_crest_decal.png (sRGB alpha-blended onto beveled chest badge)"
+  },
+  "rigging_and_poses": {
+    "armature_name": "Hero_Armature",
+    "root_empty_name": "Hero_Darkseid_Root",
+    "default_pose": "Commanding heroic standing stance (arms lowered 68 deg from T-pose, slight elbow bend, fists relaxed/semi-clenched, grounded Z=0.0)",
+    "supported_poses": [
+      "commanding_stand",
+      "hands_behind_back",
+      "palm_artifact_raise",
+      "power_unleash",
+      "ecu_glare"
+    ]
+  },
+  "v3": {
+    "asset": "hero_char_v3_locked",
+    "method": "in-place edit of v2 mesh (character_refine_v2.py)",
+    "changes": [
+      "rim relaxation on 7 armour shells",
+      "sealed boots",
+      "navy PBR",
+      "cracked slate skin on stored rest coordinates",
+      "crest emits only on red strokes",
+      "pauldrons removed (not in target design)",
+      "stray crown block removed"
+    ]
+  },
+  "web_look_refs": {
+    "character": "Darkseid (Uxas)",
+    "version_picked": "classic Kirby/New Earth costume + modern red Omega crest",
+    "silhouette": "very broad square torso, thick neck, short skirt, tall boots",
+    "face": "grey rock-like skin, heavy brow, square jaw, solid red eyes",
+    "costume": [
+      "blue open-face cowl with chin strap",
+      "blue sleeveless tunic",
+      "bare grey arms",
+      "blue wrist cuffs/gloves",
+      "banded belt",
+      "short blue skirt",
+      "thigh-high blue boots"
+    ],
+    "signature": [
+      "red Omega beams that turn at angles",
+      "red Omega symbol (modern versions)"
+    ],
+    "v2_match": [
+      "cowl + chin strap",
+      "blue sleeveless suit",
+      "bare cracked grey arms",
+      "wrist cuffs",
+      "skirt",
+      "tall boots",
+      "red eyes",
+      "Omega crest",
+      "angled beams"
+    ],
+    "accepted_gaps_next_pass": [
+      "thighs are blue cloth, canon shows bare grey skin between skirt and boots",
+      "gold belt buckle, canon belt is a plain band",
+      "torso could be ~10% wider"
+    ],
+    "sources": [
+      {
+        "n": 0,
+        "title": "File:Darkseid (Earth-12).png",
+        "url": "https://upload.wikimedia.org/wikipedia/en/5/5a/Darkseid_%28Earth-12%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      {
+        "n": 1,
+        "title": "File:Darkseid (circa 1971).png",
+        "url": "https://upload.wikimedia.org/wikipedia/en/1/10/Darkseid_%28circa_1971%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      {
+        "n": 2,
+        "title": "File:Darkseid (circa 2026).png",
+        "url": "https://upload.wikimedia.org/wikipedia/en/7/7b/Darkseid_%28circa_2026%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      {
+        "n": 3,
+        "title": "File:Darkseid Snyder Cut.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/en/5/5b/Darkseid_Snyder_Cut.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      {
+        "n": 4,
+        "title": "Uxas (New Earth)",
+        "url": "https://static.wikia.nocookie.net/marvel_dc/images/b/b6/Darkseid_0007.jpg/revision/latest?cb=20140901003141"
+      },
+      {
+        "n": 5,
+        "title": "File:Darkseid 0001.jpg",
+        "url": "https://static.wikia.nocookie.net/marvel_dc/images/1/17/Darkseid_0001.jpg/revision/latest?cb=20140616180922"
+      },
+      {
+        "n": 6,
+        "title": "File:Death of Darkseid 01.jpg",
+        "url": "https://static.wikia.nocookie.net/marvel_dc/images/2/22/Death_of_Darkseid_01.jpg/revision/latest?cb=20080630041115"
+      },
+      {
+        "n": 7,
+        "title": "Uxas (Prime Earth)",
+        "url": "https://static.wikia.nocookie.net/marvel_dc/images/c/c3/DC_All_In_Saga_Darkseid_vs._the_World_Vol_1_1_Textless_Fern%C3%A1ndez_Variant.jpg/revision/latest?cb=20261030040517"
+      }
+    ]
+  }
+}

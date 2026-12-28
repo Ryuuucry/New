@@ -1,0 +1,100 @@
+{
+  "skill_name": "3DAnimation",
+  "hf_repo": "Ryuuxxz/colab-mcp-storage",
+  "hf_prefix": "skills/3DAnimation",
+  "updated_utc": "2026-12-28T03:06:51Z",
+  "last_hf_sync_utc": "2026-12-28T03:06:51Z",
+  "recovered_from": "hf://datasets/Ryuuxxz/colab-mcp-storage/agy_cache/agy_workspace_backup.tar.gz",
+  "ref_videos_hf": {
+    "lucifer": "What If You Were Born as Lucifer Morningstar-.mp4",
+    "beyonder": "What If You Were Born as the Pre-Retcon Beyonder-.MP4"
+  },
+  "preview_concept": "What If You Were Born as Darkseid (original mythic 30s cosmic tyrant preview)",
+  "phase_status": {
+    "phase_0_env_sync": "DONE",
+    "phase_1_ref_dna": "DONE",
+    "phase_2_captions_3d": "DONE",
+    "phase_3_character_lock": "DONE",
+    "phase_4_engines_checker": "DONE",
+    "phase_5_preview_30s": "DONE",
+    "preview_30s_v2": "READY_FOR_REVIEW"
+  },
+  "character_status": "LOCKED",
+  "character_notes": "hero_char_v3: v1 mesh + 65-bone rig refined (navy cowl/suit, cracked slate skin, sabatons, Omega crest). Checked against web refs, see references/character_dna.json web_look_refs.",
+  "rendered_frame_range": {
+    "done": 900,
+    "total": 900,
+    "min_frame": 1,
+    "max_frame": 900,
+    "chunks_synced": 15,
+    "dir": "checkpoints/frames_v2"
+  },
+  "completed_artifacts": {
+    "references/REFERENCE_DNA.md": "RECOVERED_VALID",
+    "references/shot_map.json": "RECOVERED_VALID",
+    "references/audio_dna.json": "RECOVERED_VALID",
+    "references/story_examples.md": "RECOVERED_VALID",
+    "references/ASSET_SOURCES.md": "RECOVERED_VALID",
+    "references/UPGRADE_PLAN.md": "VERIFIED_14_UPGRADES",
+    "scripts/analyze_ref.py": "RECOVERED_VALID",
+    "scripts/asset_fetcher.py": "RECOVERED_VALID",
+    "scripts/scene_helpers.py": "VERIFIED_CHAR_LOADER",
+    "scripts/checker.py": "VERIFIED_FULL_QA",
+    "scripts/sync_hf.py": "CREATED",
+    "checkpoints/sheets/camera_sheet.jpg": "VERIFIED",
+    "checkpoints/sheets/camera_sheet_p2.jpg": "VERIFIED",
+    "checkpoints/sheets/camera_sheet_beyonder_p1.jpg": "VERIFIED",
+    "checkpoints/sheets/hook_strip.jpg": "VERIFIED",
+    "checkpoints/sheets/style_crops.jpg": "VERIFIED",
+    "checkpoints/sheets/caption_crops.jpg": "VERIFIED",
+    "checkpoints/sheets/elements_3d_crops.jpg": "VERIFIED",
+    "checkpoints/sheets/character_ref_sheet.jpg": "VERIFIED",
+    "references/caption_dna.json": "VERIFIED",
+    "references/elements_3d_dna.json": "VERIFIED",
+    "fonts/Montserrat-ExtraBold.ttf": "VERIFIED_SIL_OFL",
+    "fonts/Montserrat-Black.ttf": "VERIFIED_SIL_OFL",
+    "fonts/Cinzel-Bold.ttf": "VERIFIED_SIL_OFL",
+    "references/character_dna.json": "VERIFIED",
+    "scripts/character_builder.py": "VERIFIED",
+    "assets/characters/hero_char.blend": "LOCKED_37MB",
+    "assets/characters/hero_char.glb": "LOCKED_30MB",
+    "assets/decals/darkseid_face_detail_decal.png": "VERIFIED",
+    "assets/decals/omega_crest_decal.png": "VERIFIED",
+    "assets/decals/roulette_cards/": "VERIFIED_7_CARDS",
+    "checkpoints/sheets/character_turnaround.jpg": "VERIFIED",
+    "checkpoints/sheets/character_compare.jpg": "VERIFIED",
+    "scripts/caption_engine.py": "VERIFIED",
+    "scripts/elements_3d.py": "VERIFIED",
+    "SKILL.md": "UPDATED_V2.1",
+    "EVOLUTION.md": "UPDATED_V1.2",
+    "bootstrap.py": "UPDATED_V2",
+    "preview_30s.mp4": "READY_FOR_REVIEW_9_OF_9_PASS",
+    "checkpoints/sheets/preview_sheet.jpg": "VERIFIED_V1.2",
+    "checkpoints/sheets/compare_vs_ref.jpg": "VERIFIED_V1.2",
+    "checkpoints/sheets/caption_compare.jpg": "VERIFIED_V1.2",
+    "checkpoints/sheets/elements_3d_compare.jpg": "VERIFIED_V1.2",
+    "checkpoints/sheets/check_report.md": "9_PASS_0_WARN_0_FAIL"
+  },
+  "last_error": null,
+  "preview_30s": "READY_FOR_REVIEW",
+  "preview_30s_v2": "READY_FOR_REVIEW",
+  "v2_check": {
+    "v1": {
+      "PASS": 5,
+      "WARN": 2,
+      "FAIL": 6
+    },
+    "v2_pass1": {
+      "PASS": 15,
+      "WARN": 0,
+      "FAIL": 1
+    },
+    "v2_final": {
+      "PASS": 15,
+      "WARN": 1,
+      "FAIL": 0
+    }
+  },
+  "preview_v2_path": "renders/preview_30s_v2.mp4",
+  "next_step": "HARD STOP: wait for the user's review of preview_30s_v2.mp4. Do not render a full-length video."
+}

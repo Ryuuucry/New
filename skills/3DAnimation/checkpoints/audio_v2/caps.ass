@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Body,Archivo Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,6.5,4,5,60,60,0,1
+Style: Gold,Archivo Black,88,&H0059DCFF,&H0059DCFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,6.5,4,5,60,60,0,1
+Style: Hook,Archivo Black,95,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,8,4,5,60,60,0,1
+Style: HookGold,Archivo Black,138,&H0059DCFF,&H0059DCFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,9,4,5,60,60,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:01.93,Hook,,0,0,0,,{\pos(540,1392)\blur0.8\fscx96\fscy96\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}WHAT IF YOU WERE
+Dialogue: 0,0:00:00.78,0:00:01.93,HookGold,,0,0,0,,{\pos(540,1518)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}BORN AS...
+Dialogue: 0,0:00:01.92,0:00:02.94,HookGold,,0,0,0,,{\pos(540,1470)\blur0.8\fscx80\fscy80\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}A PEBBLE?
+Dialogue: 0,0:00:04.60,0:00:05.58,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}You're a prince of
+Dialogue: 0,0:00:05.58,0:00:06.60,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}Apokolips.
+Dialogue: 0,0:00:06.61,0:00:07.64,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}No sun.
+Dialogue: 0,0:00:07.65,0:00:08.80,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}Only fire.
+Dialogue: 0,0:00:08.83,0:00:09.76,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}Then you murder
+Dialogue: 0,0:00:09.77,0:00:11.06,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}your own brother
+Dialogue: 0,0:00:11.07,0:00:11.92,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}and steal the
+Dialogue: 0,0:00:11.93,0:00:13.06,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}Omega Force.
+Dialogue: 0,0:00:13.13,0:00:14.18,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}It turns your skin
+Dialogue: 0,0:00:14.19,0:00:15.24,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}to stone.
+Dialogue: 0,0:00:15.31,0:00:15.98,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}And your eyes
+Dialogue: 0,0:00:15.99,0:00:17.02,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}into weapons.
+Dialogue: 0,0:00:17.11,0:00:18.38,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}Two beams that bend
+Dialogue: 0,0:00:18.39,0:00:19.44,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}around corners and
+Dialogue: 0,0:00:19.45,0:00:20.49,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}never miss.
+Dialogue: 0,0:00:20.50,0:00:21.63,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}But you don't want
+Dialogue: 0,0:00:21.64,0:00:22.55,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}a throne.
+Dialogue: 0,0:00:22.66,0:00:23.37,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}You want the
+Dialogue: 0,0:00:23.38,0:00:24.94,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}Anti-Life Equation.
+Dialogue: 0,0:00:24.95,0:00:25.84,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}Solve it,
+Dialogue: 0,0:00:25.85,0:00:27.28,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}and free will dies.
+Dialogue: 0,0:00:27.42,0:00:28.36,Body,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}Who should you be
+Dialogue: 0,0:00:28.38,0:00:29.67,Gold,,0,0,0,,{\pos(540,1463)\blur0.8\fscx88\fscy88\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)}born as next?
