@@ -1,0 +1,66 @@
+{
+ "key": "Tesla T4|v2|462eb54d",
+ "gpu": "Tesla T4",
+ "driver": "580.82.07",
+ "vram_mb": 15360.0,
+ "ram_avail_mb": 11789,
+ "cores": 2,
+ "caps": {
+  "vram": 6,
+  "ram": 8
+ },
+ "bench": [
+  {
+   "workers": 1,
+   "peak_vram_mb": 1801,
+   "peak_ram_mb": 1048,
+   "gpu_util": 27,
+   "sec_per_frame": 3.73,
+   "frames_per_min": 16.1,
+   "failed": []
+  },
+  {
+   "workers": 2,
+   "peak_vram_mb": 3599,
+   "peak_ram_mb": 2049,
+   "gpu_util": 28,
+   "sec_per_frame": 3.78,
+   "frames_per_min": 15.9,
+   "failed": []
+  },
+  {
+   "workers": 4,
+   "peak_vram_mb": 7131,
+   "peak_ram_mb": 4049,
+   "gpu_util": 28,
+   "sec_per_frame": 3.39,
+   "frames_per_min": 17.7,
+   "failed": []
+  }
+ ],
+ "workers": 4,
+ "nvenc": true,
+ "last_run": {
+  "workers": 4,
+  "frames": 900,
+  "minutes": 21.72,
+  "frames_per_min": 41.4,
+  "sec_per_frame": 1.45,
+  "peak_vram_mb": 6215.0,
+  "peak_ram_mb": 3644,
+  "gpu_util": 44,
+  "missing": []
+ },
+ "scale": 67,
+ "fix_pass": {
+  "workers": 4,
+  "frames": 217,
+  "minutes": 6.76,
+  "frames_per_min": 32.1,
+  "sec_per_frame": 1.87,
+  "peak_vram_mb": 5628.0,
+  "peak_ram_mb": 3548,
+  "gpu_util": 34,
+  "missing": []
+ }
+}

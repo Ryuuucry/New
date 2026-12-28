@@ -1,0 +1,26 @@
+{
+ "lufs": -14.78,
+ "dbtp": -1.44,
+ "lra": 4.8,
+ "norm": "linear",
+ "pause_floor_gt2k": -80.3,
+ "pause_windows": 18,
+ "sfx_layers": 104,
+ "sfx_events": 61,
+ "layers_per_s": 3.47,
+ "dips": 4,
+ "dip_contrast_db": [
+  51.9,
+  5.0,
+  19.1,
+  3.2
+ ],
+ "stereo_corr": 0.99,
+ "duck_db": -7.0,
+ "music": "drone + pulse arc",
+ "fish_model": [
+  "s2-pro"
+ ],
+ "words": 73,
+ "wpm": 158.7
+}

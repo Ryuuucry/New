@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "analyzed_refs": [
+    "ref_lucifer.mp4",
+    "ref_beyonder.mp4"
+  ],
+  "visual_proof": "checkpoints/sheets/elements_3d_crops.jpg",
+  "summary": "Both references rely on 5 recurring focal 3D elements beyond the background architecture: (1) Intro Fake-Out Roulette Card Carousel, (2) Extruded Metallic 3D Hero Title Card, (3) Floating Palm Hero Energy Artifact, (4) Monumental Sacred-Geometry Portal Ring, and (5) World-Anchored Shatter/Energy Arcs.",
+  "elements": [
+    {
+      "id": "E1_intro_roulette_carousel",
+      "name": "Intro Fake-Out Roulette Card Carousel",
+      "narrative_role": "0.0-3.8s pattern-interrupt hook: spins through decoy cards, stops on a fake-out card ('A STAR?' / 'GOLD BAR'), then glitch-snaps 1 slot right onto the true hero card.",
+      "frequency": "1x per video (opening hook 0.0-3.8s)",
+      "space_attachment": "camera_locked_3d_hud",
+      "screen_y_band_pct": [
+        42,
+        62
+      ],
+      "geometry": {
+        "cards": "Beveled 3D metallic frame boxes (aspect 0.72) with high-res recessed image/decal planes and emissive gold border strips",
+        "rails": "Top and bottom dark-obsidian metallic track rails with geometric tick inlays",
+        "needle": "Central vertical glowing gold/crimson laser selector rod with beveled end caps"
+      },
+      "materials": {
+        "frame": "Brushed metallic gold/gunmetal PBR (metallic 0.92, roughness 0.24)",
+        "card_face": "High-res PNG decal on Principled BSDF (sRGB, slight clearcoat 0.35, subtle emission 0.25 so cards stay luminous in dark scenes)",
+        "highlight_card": "Warm emissive gold border (strength 6.0-10.0) triggering Compositor Bloom"
+      },
+      "animation": {
+        "enter": "0.0-1.9s rapid horizontal slide decelerating (Cubic-Out) to center fake-out card",
+        "hold_fakeout": "1.9-2.6s tension hold on fake-out card with needle glow pulse",
+        "twist_snap": "2.6-3.1s crisp Back-Out overshoot snap 1 card-width right onto Hero card",
+        "exit": "3.2-3.6s rapid scale-pop + fly-past camera exit into hero reveal"
+      },
+      "sfx_cue": "Rapid mechanical click ticks (0-1.9s, 800-1600Hz) -> low thud on fake-out (1.9s) -> metallic snap + brass braaam on hero lock (2.7s)"
+    },
+    {
+      "id": "E2_hero_3d_title_card",
+      "name": "3D Extruded Beveled Metallic Hero Title Card",
+      "narrative_role": "Hero identity drop right after roulette twist (3.4-5.4s).",
+      "frequency": "1x per video (end of hook)",
+      "space_attachment": "camera_locked_3d_mesh",
+      "screen_y_band_pct": [
+        58,
+        76
+      ],
+      "geometry": {
+        "font": "fonts/Cinzel-Bold.ttf",
+        "extrude_m": 0.038,
+        "bevel_depth_m": 0.008,
+        "bevel_resolution": 3,
+        "subline": "Tracked uppercase subtitle beneath main hero name"
+      },
+      "materials": {
+        "face": "Polished metallic gold/crimson-rimmed PBR (metallic 0.95, roughness 0.18) with subtle self-illuminated rim edge for instant readability over dark backdrops"
+      },
+      "animation": {
+        "enter": "0.24s overshoot scale slam (0.78 -> 1.06 -> 1.00) + slight Z push toward camera",
+        "hold": "1.6s slow majestic drift forward while a moving rim light sweeps a metallic glint across bevels",
+        "exit": "0.25s clean Z fly-past / dissolve before Shot 2 cut"
+      },
+      "sfx_cue": "Monolithic 45Hz sub-drop + metallic chime transient at exact frame of title impact"
+    },
+    {
+      "id": "E3_floating_palm_artifact",
+      "name": "Floating World-Anchored Hero Artifact (Star Orb / Mother Box)",
+      "narrative_role": "Macro power proof shot breaking talking-head rhythm.",
+      "frequency": "1-2x per video",
+      "space_attachment": "world_anchored_with_light_casting",
+      "geometry": {
+        "core": "Beveled metallic/emissive geometric cube or faceted energy orb with glowing recessed circuit/rune channels",
+        "rings": "Dual counter-rotating beveled orbit rings + floating GeoNodes energy shards"
+      },
+      "materials": {
+        "shell": "Dark hammered PBR metal (ambientCG Metal064) + glowing emissive gold/amber/crimson inlays (strength 12.0)"
+      },
+      "animation": {
+        "idle": "Sinusoidal Z levitation (+/- 0.035m), multi-axis slow spin, counter-rotating rings, rhythmic emissive pulse synced to rack focus"
+      },
+      "sfx_cue": "Crystalline harmonic shimmer (440/660Hz, band-limited <1.85kHz) + subtle sub pulse"
+    },
+    {
+      "id": "E4_sacred_portal_ring",
+      "name": "Monumental Sacred-Geometry / Omega Portal Ring",
+      "narrative_role": "Symmetrical backdrop halo & bookend finale gateway.",
+      "frequency": "2x per video (opening + bookend finale)",
+      "space_attachment": "world_anchored_monumental",
+      "geometry": {
+        "rings": "Concentric beveled torus/annulus rings (R=2.6m-4.2m) + radial sunburst/tick array built via Geometry Nodes or clean bmesh",
+        "emblem": "Optional central beveled cosmic/Omega crest"
+      },
+      "materials": {
+        "body": "Obsidian-gold metallic PBR paired with incandescent inner rim emission (strength 10-18)"
+      },
+      "animation": {
+        "idle": "Slow counter-rotation of concentric rings (6-14 deg/s) + emissive surge on climax beats"
+      },
+      "sfx_cue": "Deep resonant sub-drone + cathedral swell"
+    },
+    {
+      "id": "E5_energy_beams_and_debris",
+      "name": "World-Anchored 3D Energy Beams & Shattered Cosmic Debris",
+      "narrative_role": "Dynamic climax action demonstration.",
+      "frequency": "1-2x per video (action/climax act)",
+      "space_attachment": "world_anchored_3d_path",
+      "geometry": {
+        "beams": "Multi-segment sharp-angled 3D curve tubes (inner bright core + translucent outer plasma sheath) with animated bevel_factor_end travel",
+        "debris": "Real NASA 3D asteroid + tumbling beveled shard field"
+      },
+      "materials": {
+        "beam_core": "High-intensity crimson/cyan emission (strength 22.0) triggering Compositor Bloom",
+        "debris": "Real PBR stone/asteroid textures + glowing scorch highlight on impact"
+      },
+      "animation": {
+        "enter": "0.45s progressive beam extension from eyes/hands along 3D zigzag waypoints to target",
+        "impact": "Flash burst + tumbling angular acceleration of struck asteroid/debris"
+      },
+      "sfx_cue": "FM resonant beam tear + low-end impact boom at contact frame"
+    }
+  ],
+  "measured_upgrades_for_upgrade_plan": [
+    "3D-U1: Upgrade 2D flat roulette overlay into a true 3D lit Blender carousel with real metallic beveled frames, glossy reflections, and physical bloom.",
+    "3D-U2: Replace flat untextured 3D text with deeply beveled metallic Cinzel 3D titles swept by real specular key/rim lights and Back-Out overshoot curves.",
+    "3D-U3: Ground every world-anchored 3D element (Mother Box, Omega Portal, Omega Beams) into the scene's actual Cycles lighting so they cast real colored light & shadows onto the hero and environment with zero clipping."
+  ],
+  "v2": {
+    "refs": [
+      "pDLYkPK_T3A",
+      "6LRA2ibyIlM"
+    ],
+    "roulette": {
+      "space": "2D strip",
+      "band_y_pct": [
+        34,
+        59
+      ],
+      "cards_visible": 3,
+      "selected_scale": 1.14,
+      "needle": "gold, turns cyan before the twist",
+      "hold_s": 1.0
+    },
+    "title": {
+      "font": "Gelasio (Georgia-metric, OFL)",
+      "y_pct": [
+        66,
+        82
+      ],
+      "order": "small line first, name +0.15 s, then rule + star"
+    },
+    "astrolabe": {
+      "rings": 5,
+      "ticks": 144,
+      "nodes": 12,
+      "needles": 12,
+      "material": "thin gold, low emission"
+    },
+    "added": [
+      "equation halo",
+      "world that goes dark",
+      "Apokolips vista",
+      "omega core"
+    ]
+  }
+}
