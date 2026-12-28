@@ -9,28 +9,35 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 
 ---
 
-## 0. CURRENT PIPELINE (v2 - use this; sections below are v1 background, v2 wins on conflict)
-| Step | Command (from the skill dir) |
+## 0. CURRENT PIPELINE (v3, IN PROGRESS: no v3 video yet, see STATE.json next_step; sections below are v1 background, v3 wins on conflict)
+
+| Step | Command |
 |---|---|
-| 1 Session start | `python3 scripts/bootstrap.py` |
-| 1b Character look | `python3 scripts/char_refs.py --name NAME --fandom WIKI --page "PAGE"` (rule below) |
-| 2 Voice + word stamps | `python3 scripts/audio_engine.py vo --script checkpoints/audio_v2/script.json --work checkpoints/audio_v2` |
-| 3 Build scene | `blender -b --python scripts/build_preview_v2.py -- --timeline checkpoints/audio_v2/timeline.json --hero assets/characters/hero_char.blend --out S.blend` |
-| 4 Captions + cues (**re-run after EVERY scene build**) | `python3 scripts/timing_v2.py --work checkpoints/audio_v2 --scene S.json --ass checkpoints/audio_v2/caps.ass` |
-| 5 Mix | `python3 scripts/audio_engine.py mix --work checkpoints/audio_v2 --out checkpoints/mix_30s.wav` |
-| 6 Gate (0 FAIL before any render) | `python3 scripts/checker.py --scene-check S.blend --out-dir checkpoints/check_v2` |
-| 7 Render | `python3 scripts/render_fast.py --blend S.blend [--scale 67] [--frames 1-90 --force]` |
-| 8 Assemble | `python3 scripts/overlay_2d.py --frames checkpoints/frames_v2 --scene S.json --ass checkpoints/audio_v2/caps.ass --audio checkpoints/mix_30s.wav --hero-card portrait.jpg --out renders/preview_30s_v2.mp4` |
-| 9 Check vs refs | `python3 scripts/checker.py --v2 --video X.mp4 --ass .. --timeline .. --cues .. --scene S.json --out-dir checkpoints/check_v2 --label v2` |
+| 1 Pull | `python3 scripts/bootstrap.py` (HF -> local; needs `HF_TOKEN`, `FISH_API_KEY` in the environment, never on disk) |
+| 2 Voice + word stamps | `python3 scripts/audio_engine.py vo --script checkpoints/audio_v2/script.json --work checkpoints/audio_v3` |
+| 3 Hero polish + rig (only if the character changes) | `blender -b archive_v2/hero_char.blend --python scripts/character_polish_v3.py -- assets/characters/hero_char.blend assets/characters/hero_char.glb` |
+| 4 Rig gate | `blender -b HERO --python scripts/rig_and_anim.py -- verify` **and look at** `scripts/rig_stress_test.py` (6 poses x 2 views) |
+| 5 Build scene | `blender -b --python scripts/build_preview_v3.py -- --timeline checkpoints/audio_v3/timeline.json --out S.blend` (prints `ANIM_JOINTS ALL_OK`) |
+| 6 Captions + SFX markers (**re-run after EVERY scene build**) | `python3 scripts/timing_v3.py --work checkpoints/audio_v3 --scene S.json --ass checkpoints/audio_v3/caps.ass` |
+| 7 Mix | `python3 scripts/audio_engine.py mix3 --work checkpoints/audio_v3 --out checkpoints/mix_30s_v3.wav` |
+| 8 Gate (0 FAIL before any render) | `python3 scripts/checker.py --scene-check S.blend --out-dir checkpoints/check_v3` |
+| 9 Render | `python3 scripts/render_fast.py --blend S.blend --frames-dir checkpoints/frames_v3 --workers 4 --scale 67` (nothing else on the box: 2 cores) |
+| 10 Assemble | `python3 scripts/overlay_2d.py --frames checkpoints/frames_v3 --scene S.json --ass checkpoints/audio_v3/caps.ass --audio checkpoints/mix_30s_v3.wav --hero-card assets/decals/roulette_cards/hero_portrait_v3.jpg --out renders/preview_30s_v3.mp4` |
+| 11 Check | `python3 scripts/checker.py --v2 --video X.mp4 --ass .. --timeline .. --cues checkpoints/audio_v3/sfx_markers.json --scene S.json --out-dir checkpoints/check_v3 --label v3` |
 
-- **Format:** 1080x1920, 30 fps, H.264/AAC, -14 to -16 LUFS. **Look:** AgX Punchy, exposure .25, Bloom .85/.85/.60 sat 1.45, hue-pure red emission at 3-9 (never 14+), navy or crimson painted sky, thin gold astrolabe rings.
-- **Captions:** Archivo Black, white -> `#FFDC59`, black stroke, no box, 76% down, real word stamps. **Every VO line needs a real voice: no dummy timelines.**
-- **Speed (Tesla T4 Colab, 2 cores, `checkpoints/hw_profile.json`):** at 1080p 16 spp the box is CPU-bound (GPU ~28%): 1/2/4 workers = 16.1/15.9/17.7 f/min. Extra workers do not help; `--scale 67` + 4 workers = 41.4 f/min (2.3x, 900 frames in 21.7 min), Lanczos-upscaled in `overlay_2d.py`; captions/title/roulette stay native 1080p. Above 2 cores, run at `--scale 100` and let the benchmark choose workers.
-- Look at one frame per shot AS SOON AS its chunk lands (`overlay_2d.py --still t1,t2 --out x.jpg`), queue fixes while the rest renders, then do one `--frames a-b --force` pass.
-- Never animate a world node (importance map rebuild, +2 s/frame): use `scene["sky_by_frame"]`. GPU compositor fails headless (EGL): keep it on CPU.
-- To stop a render, kill the `render_fast.py` PID (it terminates its workers).
+### Rules learned in v3
+- **Fit bones to the mesh before posing.** `rig_and_anim.fit_joints()` puts each joint where the parent and child weights cross. If a hand looks broken, measure this first; constraints cannot hide a misplaced pivot.
+- **Never aim bones one by one.** Pose with `rg.solve(arm, left, right, ...)` (IK + pole + limits + three forearm twist bones) and animate with `rg.act(...)` (anticipation, overshoot, settle, 4 % drift). Add poses to `rg.ARM` as direction vectors.
+- **A numeric rig pass is not enough:** v3's first pass was `RIG_VERIFY PASS` with visibly broken fingers. Always open the stress sheet.
+- **Every shot has three layers** from `world_kit.py`: `foreground()` debris at the frame edge, `dais()` + `terrain()`, `skyline()` + `ridge()` + `mist()`. Environment meshes are named `ENV_*` and must carry colour + normal + roughness maps.
+- **Stone is planes, not pebbles:** skin bump <= .20, sparse stretched fissures, cavity darkening. The scene gate fails above .45.
+- **SFX come from the animation:** `play()` in the builder calls `mark(kind, frame)`; `timing_v3.py` turns those marks into layered sounds.
 
----
+### RULE: ask the user for a reference picture FIRST
+Before designing or changing any character, ask: "Do you have a reference photo, and which version of the character do you want (comic era, film, game)?" The user's picture beats web refs and beats "canon". Only fall back to the web search below if they have none. Write the look into `references/character_dna.json` -> `user_look_ref`.
+
+### RULE: check how names are pronounced
+Listen for / ASR-check every proper name in the narration. Put the phonetic spelling in the script line's `say` field and bump `take` (the cache key uses `text`, not `say`). Darkseid is said **"Dark-side"**, never "dark-sed".
 
 ### RULE: search the web for how a character looks BEFORE building or refining it
 1. Run `python3 scripts/char_refs.py --name NAME --fandom WIKI --page "PAGE"` and also do a web image/text search (front, side, face, costume, colours). Never model a known character from memory.

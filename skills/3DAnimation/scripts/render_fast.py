@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """render_fast.py - auto-calibrated multi-worker GPU renderer (Colab T4 -> rented RTX).
 
-  render_fast.py --blend S.blend [--frames-dir checkpoints/frames_v2] [--frames 1-900|10,20,30-40] [--workers N] [--force]
+  render_fast.py --blend S.blend [--frames-dir checkpoints/frames_v3] [--frames 1-900|10,20,30-40] [--workers N] [--force]
                  [--bench-only] [--no-sync] [--sync-every 90]
 
 manager: probe HW -> 1-worker preflight (VRAM/RSS/s-per-frame) -> safe worker cap -> 1 vs N benchmark -> persistent workers
@@ -100,7 +100,7 @@ def bench(blend, frames, nw, tmp, threads, size):
 
 def main():
     import signal; signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
-    a = argparse.ArgumentParser(); a.add_argument("--blend", required=True); a.add_argument("--frames-dir", default=str(SK / "checkpoints/frames_v2")); a.add_argument("--frames", default="1-900"); a.add_argument("--workers", type=int, default=0)
+    a = argparse.ArgumentParser(); a.add_argument("--blend", required=True); a.add_argument("--frames-dir", default=str(SK / "checkpoints/frames_v3")); a.add_argument("--frames", default="1-900"); a.add_argument("--workers", type=int, default=0)
     a.add_argument("--force", action="store_true"); a.add_argument("--bench-only", action="store_true"); a.add_argument("--no-sync", action="store_true"); a.add_argument("--sync-every", type=int, default=90); a.add_argument("--max-workers", type=int, default=4); a.add_argument("--scale", type=int, default=100, help="internal resolution %% (overlay_2d upscales to 1080x1920)"); A = a.parse_args(); os.environ["RF_SCALE"] = str(A.scale)
     out = Path(A.frames_dir); out.mkdir(parents=True, exist_ok=True); tmp = Path("/tmp/audit_3d_anim/rf"); tmp.mkdir(parents=True, exist_ok=True); prof_p = SK / "checkpoints/hw_profile.json"
     frames = sorted({f for part in A.frames.split(",") for f in (range(int(part.split("-")[0]), int(part.split("-")[1]) + 1) if "-" in part else [int(part)])})
@@ -132,7 +132,7 @@ def main():
         P.poll(); done = sum((out / f"frame_{f:04d}.png").exists() for f in todo)
         if done - mark >= 15: print(f"PROGRESS {done}/{len(todo)} {60 * done / (time.time() - t0):.1f} f/min vram={P.vram:.0f} ram={P.rss:.0f}", flush=True); mark = done
         if not A.no_sync and (syn is None or not syn.is_alive()) and done and done // A.sync_every > getattr(P, "sy", 0):
-            P.sy = done // A.sync_every; syn = threading.Thread(target=lambda: subprocess.run([sys.executable, str(SK / "scripts/sync_hf.py"), "--skill-dir", str(SK), "--push-frames", "--frames-subdir", "checkpoints/frames_v2", "--total-frames", str(len(frames))], stdout=open(logs / "sync.log", "a"), stderr=subprocess.STDOUT)); syn.start()
+            P.sy = done // A.sync_every; syn = threading.Thread(target=lambda: subprocess.run([sys.executable, str(SK / "scripts/sync_hf.py"), "--skill-dir", str(SK), "--push-frames", "--frames-subdir", "checkpoints/frames_v3", "--total-frames", str(len(frames))], stdout=open(logs / "sync.log", "a"), stderr=subprocess.STDOUT)); syn.start()
         for i, p in list(P.ps.items()):
             if p.poll() is None: continue
             del P.ps[i]

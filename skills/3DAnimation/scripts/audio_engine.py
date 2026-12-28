@@ -198,8 +198,62 @@ def cmd_mix(a):
     (W / "mix_report.json").write_text(json.dumps(rep, indent=1)); print(json.dumps(rep))
 
 
+# ---------------------------------------------------------------- v3: layered, keyframe-locked sound design
+def shape(x, a, b): return fade(x, a, b)
+def L_sub(d=.9, hi=90, lo=45, k=5): return thump(d, hi, lo, k)
+def L_mid(d=.35, k=16): t = tt(d); return fade(np.tanh(2.5 * bp(rng.standard_normal(len(t)), 200, 1200) * np.exp(-t * k)), .001, .05)
+def L_tick(d=.05, k=120): t = tt(d); return fade(lp(bp(rng.standard_normal(len(t)), 2000, 5200), 6000) * np.exp(-t * k), .0006, .02)
+def L_tail(d=1.6, k=2.6): t = tt(d); return fade(lp(rng.standard_normal(len(t)), 260) * np.exp(-t * k), .02, .4)
+def L_gravel(d=.32): return rock(d)
+def L_cloth(d=.30): t = tt(d); return fade(bp(rng.standard_normal(len(t)), 350, 2300) * np.sin(np.pi * t / d) ** 2 * (.6 + .4 * np.sin(2 * np.pi * 17 * t)), .02, .05)
+def L_armor(f=640, d=.38): t = tt(d); return fade(sum(a * np.sin(2 * np.pi * f * r * t + r) * np.exp(-t * k) for r, a, k in ((1, 1, 16), (1.71, .6, 22), (2.43, .45, 30), (3.9, .2, 42))), .001, .05)
+def L_creak(d=.28): t = tt(d); f = 130 + 60 * t / d; return fade(lp(signal.sawtooth(2 * np.pi * np.cumsum(f) / SR), 1100) * (np.sin(2 * np.pi * 31 * t) > .1) * np.sin(np.pi * t / d), .01, .05)
+def L_swellup(d=.9, f=73.4): t = tt(d); u = t / d; return fade((sum(np.sin(2 * np.pi * f * r * t * (1 + .02 * u)) for r in (1, 1.5, 2, 3)) / 4 + .30 * bp(rng.standard_normal(len(t)), 300, 2400)) * u ** 2.6, .02, .012)
+LAY = dict(sub=(L_sub, .62), mid=(L_mid, .34), tick=(L_tick, .20), tail=(L_tail, .22), gravel=(L_gravel, .22), cloth=(L_cloth, .10), armor=(L_armor, .07), creak=(L_creak, .08), swellup=(L_swellup, .30), **SYN)
+
+
+def cmd_mix3(a):
+    """VO | SFX layers with moving pan | drone + pulse arc | pre-impact dips | two-pass linear loudnorm"""
+    W = Path(a.work); T = json.loads((W / "timeline.json").read_text()); C = json.loads((W / "sfx_markers.json").read_text()); D = C["duration"]; N = int(D * SR); vo = np.zeros(N); fx = np.zeros((N, 2)); n15 = int(.015 * SR); t = np.arange(N) / SR
+    for L in T["lines"]:
+        x = load(L["wav"]); x[:n15] *= np.linspace(0, 1, n15); x[-n15:] *= np.linspace(1, 0, n15); i = int(L["start"] * SR); x = x[:N - i]; vo[i:i + len(x)] += x * 10 ** (C.get("vo_arc", {}).get(L["id"], 0) / 20)
+    vo *= .16 / np.sqrt(np.mean(vo[np.abs(vo) > .01] ** 2)); peak_ev = np.zeros(N)
+    for c in C["layers"]:
+        f, g = LAY[c["layer"]]; x = f(*c.get("a", [])); x = x / (np.max(np.abs(x)) + 1e-9) * g * c.get("g", 1); i = int(c["t"] * SR)
+        if i < 0: x = x[-i:]; i = 0
+        x = x[:max(0, N - i)]; p0 = c.get("pan", 0); p = np.linspace(p0, c.get("pan_to", p0), len(x)); fx[i:i + len(x), 0] += x * np.cos((p + 1) * np.pi / 4) * 1.3; fx[i:i + len(x), 1] += x * np.sin((p + 1) * np.pi / 4) * 1.3
+    env = np.sqrt(np.maximum(signal.sosfiltfilt(signal.butter(2, 5, "low", fs=SR, output="sos"), vo ** 2), 0)); sp = np.clip(env / .07, 0, 1)
+    arc = np.interp(t, *zip(*C["arc"])); ph = 2 * np.pi * np.cumsum(np.interp(t, *zip(*C["bpm"])) / 60) / SR; beat = np.exp(-((ph % (2 * np.pi)) / (2 * np.pi)) * 6.5) + .55 * np.exp(-(((ph - .55 * np.pi) % (2 * np.pi)) / (2 * np.pi)) * 8) * (((ph - .55 * np.pi) % (2 * np.pi)) < np.pi)
+    beat = signal.sosfiltfilt(signal.butter(2, 40, "low", fs=SR, output="sos"), beat); root = np.interp(t, *zip(*C["root"])); pr = 2 * np.pi * np.cumsum(root) / SR; bed = np.zeros((N, 2))
+    for ch, dt in ((0, .9985), (1, 1.0015)):
+        drone = np.sin(pr * dt) + .55 * np.sin(1.5 * pr * dt + 1 + 1.4 * ch) * (1 + .3 * np.sin(2 * np.pi * .13 * t)) + .30 * np.sin(2 * pr * dt) + .16 * arc * np.sin(3 * pr * dt); pulse = np.sin(pr) * beat + .35 * np.sin(2 * pr) * beat; bed[:, ch] = arc * (.022 * drone + .070 * pulse)
+    if C.get("music"):
+        pad = np.zeros((N, 2))
+        for t0, t1, fs_ in C["music"]:
+            i, j = int(t0 * SR), min(N, int(t1 * SR)); u = np.arange(j - i) / SR; d = u[-1]; e = np.minimum(1, u / .8) * np.minimum(1, (d - u) / .8)
+            for k, f in enumerate(fs_):
+                for ch in (0, 1): q = f * (1 + (.002 if ch else -.002) * (k + 1)); pad[i:j, ch] += e * (np.sin(2 * np.pi * q * u + ch * 1.7 * k) + .35 * np.sin(4 * np.pi * q * u) + .12 * np.sin(6 * np.pi * q * u)) / (k + 1.5)
+        pad = signal.sosfilt(signal.butter(2, 1400, "low", fs=SR, output="sos"), pad, axis=0); bed += pad * (.026 / (np.sqrt(np.mean(pad ** 2)) + 1e-9)) * (.35 + .65 * arc)[:, None]
+    duck = 10 ** (-7.0 / 20); bed *= (1 - (1 - duck) * sp)[:, None]; fx *= (1.5 - .75 * sp)[:, None]
+    g = np.ones(N)
+    for t0, t1 in C["dips"]: g[int(max(0, t0) * SR):int(t1 * SR)] = .03
+    k = int(.012 * SR); g = np.convolve(np.pad(g, k, mode="edge"), np.hanning(2 * k + 1) / np.hanning(2 * k + 1).sum(), "valid")[:N]
+    for t0, t1 in C["dips"]: g[int(t1 * SR):int((t1 + .02) * SR)] = 1
+    mix = vo[:, None] + (fx + bed) * g[:, None]; e = int(.30 * SR); mix[-e:] *= np.linspace(1, 0, e)[:, None]; mix = np.tanh(mix * 1.05) / 1.05; raw = W / "raw.wav"; wavfile.write(raw, SR, mix.astype(np.float32))
+    pre = "alimiter=limit=0.93:attack=2:release=60:level=false"; LN = "loudnorm=I=-15.0:TP=-1.2:LRA=9"; m = json.loads(re.findall(r"\{[^{}]+\}", sh(["ffmpeg", "-hide_banner", "-i", str(raw), "-af", f"{pre},{LN}:print_format=json", "-f", "null", "-"]))[-1])
+    o = sh(["ffmpeg", "-y", "-hide_banner", "-i", str(raw), "-af", f"{pre},{LN}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true:print_format=json", "-ar", str(SR), "-c:a", "pcm_s24le", a.out]); r = json.loads(re.findall(r"\{[^{}]+\}", o)[-1])
+    st = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", a.out, "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2); x = st.mean(1); hf = signal.sosfilt(signal.butter(4, 2000, "high", fs=SR, output="sos"), x); w = int(.05 * SR); busy = env > .004
+    for c in C["layers"]: i = int(max(0, c["t"]) * SR); busy[i:i + int(.6 * SR)] = True
+    db = lambda q: 20 * np.log10(np.sqrt(np.mean(q ** 2)) + 1e-9); n = min(len(hf), N); ps = [db(hf[i:i + w]) for i in range(0, n - w, w) if not busy[i:i + w].any()]; q = np.sort([db(hf[i:i + w]) for i in range(0, n - w, w)]); fl = np.median(ps) if len(ps) > 3 else np.median(q[:max(3, len(q) // 20)])
+    dips = [round(float(db(x[int((t1 + .005) * SR):int((t1 + .12) * SR)]) - db(x[int((t0 + .03) * SR):int((t1 - .02) * SR)])), 1) for t0, t1 in C["dips"]]
+    corr = float(np.corrcoef(st[:, 0], st[:, 1])[0, 1]); secs = [db(x[int(q0 * SR):int((q0 + 1) * SR)]) for q0 in range(int(D))]
+    rep = dict(lufs=float(r["output_i"]), dbtp=float(r["output_tp"]), lra=float(r["output_lra"]), norm=r["normalization_type"], pause_floor_gt2k=round(float(fl), 1), pause_windows=len(ps), sfx_layers=len(C["layers"]), sfx_events=len({c["event"] for c in C["layers"]}), layers_per_s=round(len(C["layers"]) / D, 2), dips=len(C["dips"]), dip_contrast_db=dips, stereo_corr=round(corr, 3), duck_db=-7.0, music="drone + pulse arc", fish_model=T["fish_model"], words=T["words"], wpm=T["wpm"])
+    (W / "mix_report.json").write_text(json.dumps(rep, indent=1)); print(json.dumps(rep))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); s = p.add_subparsers(dest="c", required=True)
     v = s.add_parser("vo"); v.add_argument("--script", required=True); v.add_argument("--work", required=True); v.set_defaults(f=cmd_vo)
     m = s.add_parser("mix"); m.add_argument("--work", required=True); m.add_argument("--out", required=True); m.set_defaults(f=cmd_mix)
+    m = s.add_parser("mix3"); m.add_argument("--work", required=True); m.add_argument("--out", required=True); m.set_defaults(f=cmd_mix3)
     a = p.parse_args(); a.f(a)

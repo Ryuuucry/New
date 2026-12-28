@@ -90,3 +90,34 @@ Full audit: `references/AGY_AUDIT.md`. v1 is preserved in `archive_agy_v1/`.
 - Bloom WARN: raise Glare strength ~20% in the render instead of relying on the grade.
 - Prince shot (137-197): flat ground slab and hard horizon.
 - Performance is simple: no lip or face animation.
+
+---
+
+## `v3.0` - Rig refit, canon costume, three-layer worlds, layered SFX (2026-12-28)
+Starting point: `preview_30s_v2.mp4` (archived in `archive_v2/`). Kept: v2 cameras, cuts, skies, AgX + bloom, captions, narration, `render_fast.py`, `sync_hf.py`.
+
+### Why the arms and hands looked bent (measured, not guessed)
+1. **The skeleton did not fit the mesh (main cause, present since v1).** `character_builder.py` lengthened the arm mesh about 15 % but left the bones. Weight cross-over vs bone head: shoulder 20 mm, elbow 43 mm, **wrist 96 mm, knuckles and finger joints 90-124 mm, thumb 97-104 mm** too far in. Hands hinged inside the forearm and fingers folded inside the palm.
+2. **`aim()` pointed every bone separately** by shortest arc from the T-pose, so forearm roll ignored the upper arm and the elbow bent off its hinge axis.
+3. **Twist was dumped on the wrist:** up to 180 deg on the hand and 50 % on the forearm, with no twist bones.
+4. **No IK, poles or limits**, and only two linear keys per shot.
+
+Bone rolls themselves were consistent and mirrored; weights were normalised but had about 900 stray influences, now removed.
+
+**Fix:** `scripts/rig_and_anim.py`: joints refitted to the weights, 2-bone IK + pole targets on arms and legs, local `LIMIT_ROTATION` on clavicles, shoulders, elbows (1 axis), wrists, fingers, thumbs, spine, neck, head, knees; three driven forearm twist bones per arm; 16-pose arm library; bezier actions with anticipation, overshoot and settle.
+
+### Dead ends (do not repeat)
+- First rig pass verified numerically while the fingers still folded past the wrist: the audit measured bones, not mesh. The scene gate now measures wrist-bone-to-mesh distance (limit 25 mm).
+- Smoothing the lips to remove a crease opened a hole in the mouth. Fixed with a stone strip behind the lips.
+- `pkill -f render_fast` from a shell whose own command line contains that text kills the shell. Match on the exact PID.
+- A second Blender next to four render workers stalls on 2 cores. Render extras before or after.
+
+### Character
+Bare grey thighs, over-the-knee boots, short ridged skirt, plain banded belt (leggings and gold buckle removed), wrist cuffs, smooth helmet and one-piece tunic. Heavier brow, cheekbones and jaw. Skin bump .60 -> .20 with sparse fissures.
+
+### v3 status when the Colab was restarted (no v3 video exists yet)
+- Done and checked: rig refit + stress sheet, worlds, scene gate 11/0/0, mix v3 (-14.8 LUFS, LRA 4.8, -1.5 dBTP, floor -80 dBFS).
+- The user then sent a New 52 picture as the wanted look. The classic-costume hero above is superseded; its render was stopped.
+- `scripts/character_new52.py` is written but **has never completed a run**. Render the stress sheet and look at it before using it.
+- The user heard "Darkseid" as "dark-sed". `checkpoints/audio_v3/script.json` has the phonetic fix; it has not been synthesised yet, and `mix_30s_v3.wav` still has the old line.
+

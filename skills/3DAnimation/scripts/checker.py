@@ -165,6 +165,27 @@ res = {
     "grounding_issues": grounding_issues,
     "compositor_active": comp_active,
 }
+# 9. rig: IK + poles + limits on every hero-type armature;  10. surface: skin bump and real image maps on ENV_* meshes
+res["rig"] = []
+for o in bpy.data.objects:
+    if o.type != "ARMATURE" or len(o.data.bones) < 50: continue
+    pb = o.pose.bones; miss = []
+    for b in ("lowerarm_l", "lowerarm_r", "calf_l", "calf_r"):
+        if not any(c.type == "IK" and c.target and c.pole_target and not c.mute for c in pb[b].constraints): miss.append("IK+pole:" + b)
+    for b in ["clavicle_l", "clavicle_r", "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r", "index_01_l", "index_01_r", "thumb_01_l", "thumb_01_r", "spine_01", "spine_03", "Head"]:
+        if not any(c.type == "LIMIT_ROTATION" and c.owner_space == "LOCAL" and not c.mute for c in pb[b].constraints): miss.append("LIMIT:" + b)
+    body = next((m for m in o.children_recursive if m.type == "MESH" and "Body" in m.name), None); gap = 0
+    if body:      # wrist bone must sit where the mesh bends
+        N = {g.index: g.name for g in body.vertex_groups}; q = [(v.co.x, min(sum(g.weight for g in v.groups if N[g.group].startswith("lowerarm") and N[g.group].endswith("_l")), sum(g.weight for g in v.groups if N[g.group] == "hand_l"))) for v in body.data.vertices]; q = [(x, w) for x, w in q if w > .12]
+        if q: gap = abs(sum(x * w for x, w in q) / sum(w for _, w in q) - o.data.bones["hand_l"].head_local.x) * 1000
+    res["rig"].append(dict(name=o.name, missing=miss, wrist_fit_mm=round(gap)))
+res["surface"] = dict(skin_bump=0, env_total=0, env_bad=[])
+for m in bpy.data.materials:
+    if "Skin" in m.name and m.node_tree: res["surface"]["skin_bump"] = max([res["surface"]["skin_bump"]] + [n.inputs["Strength"].default_value for n in m.node_tree.nodes if n.type == "BUMP"])
+for o in bpy.data.objects:
+    if o.type == "MESH" and o.name.startswith("ENV_"):
+        res["surface"]["env_total"] += 1; m = o.data.materials[0] if o.data.materials else None; im = [n for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image] if m and m.node_tree else []
+        if len({n.image.name for n in im}) < 3 or not any(n.type == "NORMAL_MAP" for n in m.node_tree.nodes) or not o.data.uv_layers: res["surface"]["env_bad"].append(o.name)
 Path(out_json).write_text(json.dumps(res, indent=2), encoding="utf-8")
 """
 
@@ -236,6 +257,11 @@ def run_scene_check(blend_path: Path, out_dir: Path):
     ok_lit = (s["lights_count"] >= 2 and s["has_hdri_or_world"] and s["compositor_active"])
     add("Lighting, Dual World & Bloom", ">=2 lights + World + Comp", f"{s['lights_count']} lights, world={s['has_hdri_or_world']}, comp={s['compositor_active']}",
         "PASS" if ok_lit else "FAIL", "-" if ok_lit else "Configure setup_mythic_lighting_rig, setup_dual_world & setup_compositor_bloom")
+
+    rg_bad = [f"{r['name']}: {r['missing'][:3]}" for r in s["rig"] if r["missing"]] + [f"{r['name']}: wrist bone {r['wrist_fit_mm']} mm off the mesh" for r in s["rig"] if r["wrist_fit_mm"] > 25]
+    add("Rig: IK + Poles + LIMIT_ROTATION", "all arms/legs/wrists, wrist fit <=25 mm", f"{len(s['rig'])} rigs, fit {[r['wrist_fit_mm'] for r in s['rig']]} mm, {len(rg_bad)} issues", "PASS" if s["rig"] and not rg_bad else "FAIL", "-" if not rg_bad else f"Run rig_and_anim.py upgrade ({rg_bad[0]})")
+    su = s["surface"]; ok_su = su["skin_bump"] <= .45 and not su["env_bad"] and su["env_total"] > 0
+    add("Surface: Skin Bump / Env PBR Maps", "skin <=0.45, env = colour+normal+roughness", f"skin {su['skin_bump']:.2f}, env {su['env_total'] - len(su['env_bad'])}/{su['env_total']} textured", "PASS" if ok_su else "FAIL", "-" if ok_su else f"Fix {su['env_bad'][:3] or 'skin bump'}")
 
     tp = s["total_polys"]
     st_poly = "PASS" if tp <= 1_200_000 else ("WARN" if tp <= 2_000_000 else "FAIL")

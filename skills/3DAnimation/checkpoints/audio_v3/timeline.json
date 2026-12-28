@@ -1,0 +1,516 @@
+{
+ "fish_model": [
+  "s2-pro"
+ ],
+ "voice": "b0204e37cbc94a16954c78697b844af2",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What if you were born as...",
+   "wav": "checkpoints/audio_v2/4bd67b61b2a3.wav",
+   "start": 0.08,
+   "end": 1.903,
+   "words": [
+    [
+     "What",
+     0.08,
+     0.32
+    ],
+    [
+     "if",
+     0.32,
+     0.5
+    ],
+    [
+     "you",
+     0.5,
+     0.68
+    ],
+    [
+     "were",
+     0.68,
+     0.82
+    ],
+    [
+     "born",
+     0.82,
+     1.18
+    ],
+    [
+     "as...",
+     1.18,
+     1.903
+    ]
+   ],
+   "heard": "[1.00] What if you were born as..."
+  },
+  {
+   "id": "fake",
+   "text": "a pebble?",
+   "wav": "checkpoints/audio_v2/cdbb31fafc74.wav",
+   "start": 1.963,
+   "end": 2.64,
+   "words": [
+    [
+     "a",
+     1.963,
+     2.123
+    ],
+    [
+     "pebble?",
+     2.123,
+     2.443
+    ]
+   ],
+   "heard": "[1.00] A pebble?"
+  },
+  {
+   "id": "name",
+   "text": "Darkseid.",
+   "wav": "checkpoints/audio_v2/2e3a5b16859c.wav",
+   "start": 3.1,
+   "end": 3.985,
+   "words": [
+    [
+     "Darkseid.",
+     3.1,
+     3.9
+    ]
+   ],
+   "heard": "[1.00] Darkseid."
+  },
+  {
+   "id": "prince",
+   "text": "You're a prince of Apokolips.",
+   "wav": "checkpoints/audio_v2/87286be9f0dd.wav",
+   "start": 4.645,
+   "end": 6.596,
+   "words": [
+    [
+     "You're",
+     4.645,
+     5.005
+    ],
+    [
+     "a",
+     5.005,
+     5.085
+    ],
+    [
+     "prince",
+     5.085,
+     5.385
+    ],
+    [
+     "of",
+     5.385,
+     5.625
+    ],
+    [
+     "Apokolips.",
+     5.625,
+     6.285
+    ]
+   ],
+   "heard": "[1.00] You're a prince of Apokolips."
+  },
+  {
+   "id": "fire",
+   "text": "No sun. Only fire.",
+   "wav": "checkpoints/audio_v2/2eacabd58acb.wav",
+   "start": 6.646,
+   "end": 8.787,
+   "words": [
+    [
+     "No",
+     6.646,
+     6.886
+    ],
+    [
+     "sun.",
+     6.886,
+     7.286
+    ],
+    [
+     "Only",
+     7.686,
+     8.066
+    ],
+    [
+     "fire.",
+     8.066,
+     8.446
+    ]
+   ],
+   "heard": "[1.00] No sun. Only fire."
+  },
+  {
+   "id": "brother",
+   "text": "Then you murder your own brother",
+   "wav": "checkpoints/audio_v2/67f0b9108970.wav",
+   "start": 8.867,
+   "end": 11.061,
+   "words": [
+    [
+     "Then",
+     8.867,
+     9.207
+    ],
+    [
+     "you",
+     9.207,
+     9.407
+    ],
+    [
+     "murder",
+     9.407,
+     9.807
+    ],
+    [
+     "your",
+     9.807,
+     10.107
+    ],
+    [
+     "own",
+     10.107,
+     10.347
+    ],
+    [
+     "brother",
+     10.347,
+     10.727
+    ]
+   ],
+   "heard": "[1.00] Then you murder your own brother"
+  },
+  {
+   "id": "steal",
+   "text": "and steal the Omega Force.",
+   "wav": "checkpoints/audio_v2/4e25b3457513.wav",
+   "start": 11.111,
+   "end": 13.088,
+   "words": [
+    [
+     "and",
+     11.111,
+     11.331
+    ],
+    [
+     "steal",
+     11.331,
+     11.691
+    ],
+    [
+     "the",
+     11.691,
+     11.971
+    ],
+    [
+     "Omega",
+     11.971,
+     12.331
+    ],
+    [
+     "Force.",
+     12.331,
+     12.711
+    ]
+   ],
+   "heard": "[0.98] nd steal the Omega Force."
+  },
+  {
+   "id": "stone",
+   "text": "It turns your skin to stone.",
+   "wav": "checkpoints/audio_v2/50cd68610712.wav",
+   "start": 13.168,
+   "end": 15.293,
+   "words": [
+    [
+     "It",
+     13.168,
+     13.368
+    ],
+    [
+     "turns",
+     13.368,
+     13.788
+    ],
+    [
+     "your",
+     13.788,
+     13.888
+    ],
+    [
+     "skin",
+     13.888,
+     14.228
+    ],
+    [
+     "to",
+     14.228,
+     14.508
+    ],
+    [
+     "stone.",
+     14.508,
+     14.888
+    ]
+   ],
+   "heard": "[1.00] It turns your skin to stone."
+  },
+  {
+   "id": "eyes",
+   "text": "And your eyes into weapons.",
+   "wav": "checkpoints/audio_v2/597e2f5f17e1.wav",
+   "start": 15.353,
+   "end": 17.051,
+   "words": [
+    [
+     "And",
+     15.353,
+     15.533
+    ],
+    [
+     "your",
+     15.533,
+     15.653
+    ],
+    [
+     "eyes",
+     15.653,
+     16.033
+    ],
+    [
+     "into",
+     16.033,
+     16.293
+    ],
+    [
+     "weapons.",
+     16.293,
+     16.673
+    ]
+   ],
+   "heard": "[1.00] And your eyes into weapons."
+  },
+  {
+   "id": "beams",
+   "text": "Two beams that bend around corners and never miss.",
+   "wav": "checkpoints/audio_v2/1441c2353967.wav",
+   "start": 17.151,
+   "end": 20.442,
+   "words": [
+    [
+     "Two",
+     17.151,
+     17.411
+    ],
+    [
+     "beams",
+     17.411,
+     17.791
+    ],
+    [
+     "that",
+     17.791,
+     18.191
+    ],
+    [
+     "bend",
+     18.191,
+     18.431
+    ],
+    [
+     "around",
+     18.431,
+     18.631
+    ],
+    [
+     "corners",
+     18.631,
+     19.171
+    ],
+    [
+     "and",
+     19.171,
+     19.491
+    ],
+    [
+     "never",
+     19.491,
+     19.751
+    ],
+    [
+     "miss.",
+     19.751,
+     20.151
+    ]
+   ],
+   "heard": "[1.00] Two beams that bend around corners and never miss."
+  },
+  {
+   "id": "throne",
+   "text": "But you don't want a throne.",
+   "wav": "checkpoints/audio_v2/62e4818e2665.wav",
+   "start": 20.542,
+   "end": 22.657,
+   "words": [
+    [
+     "But",
+     20.542,
+     20.722
+    ],
+    [
+     "you",
+     20.722,
+     20.942
+    ],
+    [
+     "don't",
+     20.942,
+     21.422
+    ],
+    [
+     "want",
+     21.422,
+     21.682
+    ],
+    [
+     "a",
+     21.682,
+     21.902
+    ],
+    [
+     "throne.",
+     21.902,
+     22.202
+    ]
+   ],
+   "heard": "[1.00] But you don't want a throne."
+  },
+  {
+   "id": "anti",
+   "text": "You want the Anti-Life Equation.",
+   "wav": "checkpoints/audio_v2/8931e2b0ac46.wav",
+   "start": 22.697,
+   "end": 24.942,
+   "words": [
+    [
+     "You",
+     22.697,
+     22.957
+    ],
+    [
+     "want",
+     22.957,
+     23.217
+    ],
+    [
+     "the",
+     23.217,
+     23.417
+    ],
+    [
+     "Anti-Life",
+     23.417,
+     24.057
+    ],
+    [
+     "Equation.",
+     24.057,
+     24.717
+    ]
+   ],
+   "heard": "[1.00] You want the Anti-Life Equation."
+  },
+  {
+   "id": "solve",
+   "text": "Solve it, and free will dies.",
+   "wav": "checkpoints/audio_v2/0452fd30eaab.wav",
+   "start": 24.992,
+   "end": 27.315,
+   "words": [
+    [
+     "Solve",
+     24.992,
+     25.512
+    ],
+    [
+     "it,",
+     25.512,
+     25.652
+    ],
+    [
+     "and",
+     25.892,
+     25.972
+    ],
+    [
+     "free",
+     25.972,
+     26.312
+    ],
+    [
+     "will",
+     26.312,
+     26.572
+    ],
+    [
+     "dies.",
+     26.572,
+     26.932
+    ]
+   ],
+   "heard": "[1.00] Solve it, and free will dies."
+  },
+  {
+   "id": "cta",
+   "text": "Who should you be born as next?",
+   "wav": "checkpoints/audio_v2/e0aad94bbea5.wav",
+   "start": 27.455,
+   "end": 29.595,
+   "words": [
+    [
+     "Who",
+     27.455,
+     27.735
+    ],
+    [
+     "should",
+     27.735,
+     27.975
+    ],
+    [
+     "you",
+     27.975,
+     28.195
+    ],
+    [
+     "be",
+     28.195,
+     28.415
+    ],
+    [
+     "born",
+     28.415,
+     28.695
+    ],
+    [
+     "as",
+     28.695,
+     28.975
+    ],
+    [
+     "next?",
+     28.975,
+     29.315
+    ]
+   ],
+   "heard": "[1.00] Who should you be born as next?"
+  }
+ ],
+ "words": 73,
+ "wpm": 158.8,
+ "vo_end": 29.595
+}

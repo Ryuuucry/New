@@ -1,0 +1,2060 @@
+{
+ "duration": 30.0,
+ "vo_arc": {
+  "hook": 0,
+  "fake": -1,
+  "name": 1.5,
+  "prince": -3,
+  "fire": -2,
+  "brother": 0,
+  "steal": -1,
+  "stone": -4,
+  "eyes": -1,
+  "beams": 2,
+  "throne": -3.5,
+  "anti": 0,
+  "solve": 2,
+  "cta": -2.5
+ },
+ "layers": [
+  {
+   "event": "01_roulette_tick",
+   "layer": "click",
+   "t": 0.03,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "02_roulette_tick",
+   "layer": "click",
+   "t": 0.115,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "03_roulette_tick",
+   "layer": "click",
+   "t": 0.214,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "04_roulette_tick",
+   "layer": "click",
+   "t": 0.328,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "05_roulette_tick",
+   "layer": "click",
+   "t": 0.461,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "06_roulette_tick",
+   "layer": "click",
+   "t": 0.615,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "07_roulette_tick",
+   "layer": "click",
+   "t": 0.793,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "08_roulette_tick",
+   "layer": "click",
+   "t": 1.0,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "09_roulette_tick",
+   "layer": "click",
+   "t": 1.24,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "10_roulette_tick",
+   "layer": "click",
+   "t": 1.519,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "11_roulette_tick",
+   "layer": "click",
+   "t": 1.842,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "12_fake_out",
+   "layer": "sub",
+   "t": 1.933,
+   "g": 0.6
+  },
+  {
+   "event": "12_fake_out",
+   "layer": "chime",
+   "t": 1.963,
+   "a": [
+    740
+   ],
+   "g": 0.7
+  },
+  {
+   "event": "14_tension_swell",
+   "layer": "swellup",
+   "t": 2.43,
+   "a": [
+    0.42,
+    73.4
+   ],
+   "g": 1.0,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "13_snap",
+   "layer": "click",
+   "t": 2.92,
+   "a": [
+    1200
+   ],
+   "g": 1.6
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "sub",
+   "t": 3.0,
+   "g": 1.0
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "mid",
+   "t": 3.0,
+   "g": 0.9,
+   "pan": 0
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "tick",
+   "t": 3.0,
+   "g": 0.8,
+   "pan": 0
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "boom",
+   "t": 3.0,
+   "g": 0.6
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "tail",
+   "t": 3.02,
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "42_armor_shift",
+   "layer": "cloth",
+   "t": 3.27,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": 0
+  },
+  {
+   "event": "42_armor_shift",
+   "layer": "armor",
+   "t": 3.3,
+   "a": [
+    745
+   ],
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "chime",
+   "t": 3.42,
+   "a": [
+    988
+   ],
+   "g": 0.4,
+   "pan": 0.2
+  },
+  {
+   "event": "43_armor_shift",
+   "layer": "cloth",
+   "t": 3.437,
+   "a": [
+    0.18
+   ],
+   "g": 0.4,
+   "pan": 0.2
+  },
+  {
+   "event": "43_armor_shift",
+   "layer": "armor",
+   "t": 3.467,
+   "a": [
+    782
+   ],
+   "g": 0.8,
+   "pan": 0.2
+  },
+  {
+   "event": "16_whoosh_in",
+   "layer": "whoosh",
+   "t": 4.405,
+   "pan": -0.35,
+   "pan_to": 0.2
+  },
+  {
+   "event": "44_cloth",
+   "layer": "cloth",
+   "t": 4.733,
+   "g": 1.0,
+   "pan": 0.15,
+   "pan_to": -0.15
+  },
+  {
+   "event": "45_footstep",
+   "layer": "sub",
+   "t": 5.167,
+   "a": [
+    0.45,
+    75,
+    45,
+    9
+   ],
+   "g": 0.75,
+   "pan": -0.15
+  },
+  {
+   "event": "45_footstep",
+   "layer": "tick",
+   "t": 5.167,
+   "g": 0.35,
+   "pan": -0.15
+  },
+  {
+   "event": "45_footstep",
+   "layer": "gravel",
+   "t": 5.177,
+   "a": [
+    0.25
+   ],
+   "g": 0.7,
+   "pan": -0.15
+  },
+  {
+   "event": "46_armor_shift",
+   "layer": "cloth",
+   "t": 5.237,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": 0.1
+  },
+  {
+   "event": "46_armor_shift",
+   "layer": "armor",
+   "t": 5.267,
+   "a": [
+    671
+   ],
+   "g": 1.0,
+   "pan": 0.1
+  },
+  {
+   "event": "17_whoosh_in",
+   "layer": "whoosh",
+   "t": 6.466,
+   "pan": 0.35,
+   "pan_to": -0.2
+  },
+  {
+   "event": "47_armor_shift",
+   "layer": "cloth",
+   "t": 7.537,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": -0.2
+  },
+  {
+   "event": "47_armor_shift",
+   "layer": "armor",
+   "t": 7.567,
+   "a": [
+    745
+   ],
+   "g": 1.0,
+   "pan": -0.2
+  },
+  {
+   "event": "48_fist_clench",
+   "layer": "creak",
+   "t": 7.64,
+   "g": 1.0,
+   "pan": -0.15
+  },
+  {
+   "event": "18_fire_flare",
+   "layer": "ignite",
+   "t": 7.686,
+   "g": 0.7,
+   "pan": -0.2
+  },
+  {
+   "event": "48_fist_clench",
+   "layer": "mid",
+   "t": 7.7,
+   "a": [
+    0.16,
+    30
+   ],
+   "g": 0.35,
+   "pan": -0.15
+  },
+  {
+   "event": "19_whoosh_in",
+   "layer": "whoosh",
+   "t": 8.667,
+   "pan": -0.3,
+   "pan_to": 0.3
+  },
+  {
+   "event": "49_cloth",
+   "layer": "cloth",
+   "t": 9.2,
+   "g": 1.0,
+   "pan": -0.2,
+   "pan_to": 0.2
+  },
+  {
+   "event": "50_grab_hit",
+   "layer": "sub",
+   "t": 9.4,
+   "g": 0.6
+  },
+  {
+   "event": "50_grab_hit",
+   "layer": "mid",
+   "t": 9.4,
+   "g": 0.54,
+   "pan": 0.1
+  },
+  {
+   "event": "50_grab_hit",
+   "layer": "tick",
+   "t": 9.4,
+   "g": 0.48,
+   "pan": 0.1
+  },
+  {
+   "event": "20_omega_core",
+   "layer": "chime",
+   "t": 11.101,
+   "a": [
+    523
+   ],
+   "g": 0.7,
+   "pan": -0.2
+  },
+  {
+   "event": "51_armor_shift",
+   "layer": "cloth",
+   "t": 11.27,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": -0.2
+  },
+  {
+   "event": "51_armor_shift",
+   "layer": "armor",
+   "t": 11.3,
+   "a": [
+    597
+   ],
+   "g": 1.0,
+   "pan": -0.2
+  },
+  {
+   "event": "21_omega_force",
+   "layer": "ignite",
+   "t": 11.971,
+   "g": 0.8,
+   "pan": -0.2
+  },
+  {
+   "event": "52_stone_neck",
+   "layer": "creak",
+   "t": 13.833,
+   "g": 0.7
+  },
+  {
+   "event": "22_skin_to_stone",
+   "layer": "gravel",
+   "t": 13.888,
+   "g": 1.1,
+   "pan": -0.15
+  },
+  {
+   "event": "22_skin_to_stone",
+   "layer": "creak",
+   "t": 14.228,
+   "g": 0.8
+  },
+  {
+   "event": "22_skin_to_stone",
+   "layer": "gravel",
+   "t": 14.508,
+   "g": 1.0,
+   "pan": 0.3
+  },
+  {
+   "event": "23_tension_swell",
+   "layer": "swellup",
+   "t": 15.413,
+   "a": [
+    0.7,
+    82.4
+   ],
+   "g": 0.9,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "24_eyes_ignite",
+   "layer": "sub",
+   "t": 16.293,
+   "g": 0.75
+  },
+  {
+   "event": "24_eyes_ignite",
+   "layer": "mid",
+   "t": 16.293,
+   "g": 0.675,
+   "pan": 0
+  },
+  {
+   "event": "24_eyes_ignite",
+   "layer": "tick",
+   "t": 16.293,
+   "g": 0.6000000000000001,
+   "pan": 0
+  },
+  {
+   "event": "24_eyes_ignite",
+   "layer": "ignite",
+   "t": 16.293,
+   "g": 1.2
+  },
+  {
+   "event": "25_tension_swell",
+   "layer": "swellup",
+   "t": 16.601,
+   "a": [
+    0.42,
+    98
+   ],
+   "g": 0.6,
+   "pan": 0.2,
+   "pan_to": -0.2
+  },
+  {
+   "event": "53_armor_shift",
+   "layer": "cloth",
+   "t": 17.137,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": 0
+  },
+  {
+   "event": "53_armor_shift",
+   "layer": "armor",
+   "t": 17.167,
+   "a": [
+    671
+   ],
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "26_omega_beams",
+   "layer": "beam",
+   "t": 17.271,
+   "a": [
+    1.45
+   ],
+   "pan": -0.2,
+   "pan_to": 0.2
+  },
+  {
+   "event": "26_omega_beams",
+   "layer": "tick",
+   "t": 17.271,
+   "g": 1.0
+  },
+  {
+   "event": "54_footstep",
+   "layer": "sub",
+   "t": 17.3,
+   "a": [
+    0.45,
+    75,
+    45,
+    9
+   ],
+   "g": 0.5249999999999999,
+   "pan": 0.1
+  },
+  {
+   "event": "54_footstep",
+   "layer": "tick",
+   "t": 17.3,
+   "g": 0.24499999999999997,
+   "pan": 0.1
+  },
+  {
+   "event": "54_footstep",
+   "layer": "gravel",
+   "t": 17.31,
+   "a": [
+    0.25
+   ],
+   "g": 0.48999999999999994,
+   "pan": 0.1
+  },
+  {
+   "event": "27_beam_corner",
+   "layer": "click",
+   "t": 17.501,
+   "a": [
+    900
+   ],
+   "g": 0.9,
+   "pan": 0.35
+  },
+  {
+   "event": "28_beam_corner",
+   "layer": "click",
+   "t": 17.661,
+   "a": [
+    840
+   ],
+   "g": 0.9,
+   "pan": -0.35
+  },
+  {
+   "event": "29_beam_corner",
+   "layer": "click",
+   "t": 17.821,
+   "a": [
+    780
+   ],
+   "g": 0.9,
+   "pan": 0.35
+  },
+  {
+   "event": "30_beam_corner",
+   "layer": "click",
+   "t": 17.981,
+   "a": [
+    720
+   ],
+   "g": 0.9,
+   "pan": -0.35
+  },
+  {
+   "event": "32_tension_swell",
+   "layer": "swellup",
+   "t": 18.871,
+   "a": [
+    0.4,
+    110
+   ],
+   "g": 0.8,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "31_whoosh_in",
+   "layer": "whoosh",
+   "t": 19.041,
+   "pan": 0.3,
+   "pan_to": -0.3
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "sub",
+   "t": 19.421,
+   "g": 1.25
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "mid",
+   "t": 19.421,
+   "g": 1.125,
+   "pan": 0.1
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "tick",
+   "t": 19.421,
+   "g": 1.0,
+   "pan": 0.1
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "boom",
+   "t": 19.421,
+   "g": 1.0
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "tail",
+   "t": 19.441,
+   "g": 1.25,
+   "pan": -0.1
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "rock",
+   "t": 19.471,
+   "a": [
+    0.9
+   ],
+   "g": 1.1,
+   "pan": -0.3
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "rock",
+   "t": 19.641,
+   "a": [
+    0.7
+   ],
+   "g": 0.7,
+   "pan": 0.35
+  },
+  {
+   "event": "34_whoosh_in",
+   "layer": "whoosh",
+   "t": 20.322,
+   "pan": -0.3,
+   "pan_to": 0.2
+  },
+  {
+   "event": "55_cloth",
+   "layer": "cloth",
+   "t": 21.7,
+   "g": 1.0,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "56_armor_shift",
+   "layer": "cloth",
+   "t": 21.87,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": -0.15
+  },
+  {
+   "event": "56_armor_shift",
+   "layer": "armor",
+   "t": 21.9,
+   "a": [
+    634
+   ],
+   "g": 1.0,
+   "pan": -0.15
+  },
+  {
+   "event": "35_point_command",
+   "layer": "sub",
+   "t": 21.902,
+   "g": 0.55
+  },
+  {
+   "event": "35_point_command",
+   "layer": "mid",
+   "t": 21.902,
+   "g": 0.49500000000000005,
+   "pan": -0.15
+  },
+  {
+   "event": "35_point_command",
+   "layer": "tick",
+   "t": 21.902,
+   "g": 0.44000000000000006,
+   "pan": -0.15
+  },
+  {
+   "event": "36_equation_rise",
+   "layer": "swell",
+   "t": 22.617,
+   "a": [
+    2.0
+   ],
+   "g": 1.1,
+   "pan": -0.2,
+   "pan_to": 0.2
+  },
+  {
+   "event": "57_cloth",
+   "layer": "cloth",
+   "t": 22.9,
+   "g": 1.0,
+   "pan": 0.2,
+   "pan_to": -0.2
+  },
+  {
+   "event": "58_armor_shift",
+   "layer": "cloth",
+   "t": 23.07,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": -0.2
+  },
+  {
+   "event": "58_armor_shift",
+   "layer": "armor",
+   "t": 23.1,
+   "a": [
+    560
+   ],
+   "g": 1.0,
+   "pan": -0.2
+  },
+  {
+   "event": "36_equation_rise",
+   "layer": "chime",
+   "t": 23.417,
+   "a": [
+    659
+   ],
+   "g": 0.7,
+   "pan": 0.25
+  },
+  {
+   "event": "36_equation_rise",
+   "layer": "chime",
+   "t": 23.577,
+   "a": [
+    988
+   ],
+   "g": 0.5,
+   "pan": -0.25
+  },
+  {
+   "event": "37_whoosh_in",
+   "layer": "whoosh",
+   "t": 24.792,
+   "pan": 0.3,
+   "pan_to": -0.2
+  },
+  {
+   "event": "38_tension_swell",
+   "layer": "swellup",
+   "t": 25.312,
+   "a": [
+    1.0,
+    65.4
+   ],
+   "g": 1.0,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "59_fist_clench",
+   "layer": "creak",
+   "t": 26.507,
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "59_fist_clench",
+   "layer": "mid",
+   "t": 26.567,
+   "a": [
+    0.16,
+    30
+   ],
+   "g": 0.35,
+   "pan": 0
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "sub",
+   "t": 26.572,
+   "g": 1.15
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "mid",
+   "t": 26.572,
+   "g": 1.035,
+   "pan": 0
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "tick",
+   "t": 26.572,
+   "g": 0.9199999999999999,
+   "pan": 0
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "tail",
+   "t": 26.592,
+   "g": 1.15,
+   "pan": 0
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "rock",
+   "t": 26.612,
+   "a": [
+    0.8
+   ],
+   "g": 0.9,
+   "pan": 0.2
+  },
+  {
+   "event": "40_whoosh_in",
+   "layer": "whoosh",
+   "t": 27.195,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "60_cloth",
+   "layer": "cloth",
+   "t": 27.6,
+   "g": 1.0,
+   "pan": 0.15,
+   "pan_to": -0.15
+  },
+  {
+   "event": "61_armor_shift",
+   "layer": "cloth",
+   "t": 27.837,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": 0
+  },
+  {
+   "event": "61_armor_shift",
+   "layer": "armor",
+   "t": 27.867,
+   "a": [
+    745
+   ],
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "41_cta_chime",
+   "layer": "chime",
+   "t": 28.975,
+   "a": [
+    784
+   ],
+   "g": 0.7
+  }
+ ],
+ "dips": [
+  [
+   2.85,
+   3.0
+  ],
+  [
+   16.113,
+   16.293
+  ],
+  [
+   19.271,
+   19.421
+  ],
+  [
+   26.312,
+   26.572
+  ]
+ ],
+ "arc": [
+  [
+   0,
+   0.3
+  ],
+  [
+   3.0,
+   0.45
+  ],
+  [
+   6.566,
+   0.55
+  ],
+  [
+   11.051,
+   0.62
+  ],
+  [
+   15.273,
+   0.8
+  ],
+  [
+   19.221,
+   1.25
+  ],
+  [
+   20.021,
+   0.7
+  ],
+  [
+   22.617,
+   0.72
+  ],
+  [
+   26.272,
+   1.3
+  ],
+  [
+   27.072,
+   0.6
+  ],
+  [
+   28.294999999999998,
+   0.38
+  ],
+  [
+   30.0,
+   0.1
+  ]
+ ],
+ "bpm": [
+  [
+   0,
+   62
+  ],
+  [
+   6.566,
+   68
+  ],
+  [
+   15.273,
+   84
+  ],
+  [
+   19.421,
+   100
+  ],
+  [
+   20.422,
+   76
+  ],
+  [
+   26.572,
+   98
+  ],
+  [
+   27.294999999999998,
+   60
+  ],
+  [
+   30.0,
+   56
+  ]
+ ],
+ "root": [
+  [
+   0,
+   55
+  ],
+  [
+   6.266,
+   55
+  ],
+  [
+   6.566,
+   43.65
+  ],
+  [
+   10.751,
+   43.65
+  ],
+  [
+   11.051,
+   55
+  ],
+  [
+   16.750999999999998,
+   55
+  ],
+  [
+   17.051,
+   43.65
+  ],
+  [
+   20.422,
+   49
+  ],
+  [
+   24.592,
+   49
+  ],
+  [
+   24.892,
+   41.2
+  ],
+  [
+   26.994999999999997,
+   41.2
+  ],
+  [
+   27.294999999999998,
+   55
+  ],
+  [
+   30.0,
+   55
+  ]
+ ],
+ "music": [
+  [
+   3.0,
+   7.066,
+   [
+    110,
+    164.8,
+    220,
+    261.6
+   ]
+  ],
+  [
+   6.1659999999999995,
+   11.451,
+   [
+    87.3,
+    174.6,
+    220,
+    261.6
+   ]
+  ],
+  [
+   10.651,
+   17.450999999999997,
+   [
+    110,
+    164.8,
+    220,
+    261.6
+   ]
+  ],
+  [
+   16.651,
+   20.822,
+   [
+    87.3,
+    174.6,
+    220,
+    261.6
+   ]
+  ],
+  [
+   20.022000000000002,
+   25.291999999999998,
+   [
+    98,
+    146.8,
+    196,
+    246.9
+   ]
+  ],
+  [
+   24.492,
+   27.694999999999997,
+   [
+    82.4,
+    164.8,
+    207.7,
+    246.9
+   ]
+  ],
+  [
+   26.895,
+   30.0,
+   [
+    110,
+    164.8,
+    220,
+    261.6
+   ]
+  ]
+ ],
+ "source": "animation keyframes: scene.json markers + VO word stamps",
+ "cues": [
+  {
+   "event": "01_roulette_tick",
+   "layer": "click",
+   "t": 0.03,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "02_roulette_tick",
+   "layer": "click",
+   "t": 0.115,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "03_roulette_tick",
+   "layer": "click",
+   "t": 0.214,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "04_roulette_tick",
+   "layer": "click",
+   "t": 0.328,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "05_roulette_tick",
+   "layer": "click",
+   "t": 0.461,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "06_roulette_tick",
+   "layer": "click",
+   "t": 0.615,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "07_roulette_tick",
+   "layer": "click",
+   "t": 0.793,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "08_roulette_tick",
+   "layer": "click",
+   "t": 1.0,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "09_roulette_tick",
+   "layer": "click",
+   "t": 1.24,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "10_roulette_tick",
+   "layer": "click",
+   "t": 1.519,
+   "a": [
+    1500
+   ],
+   "g": 0.8,
+   "pan": 0.25
+  },
+  {
+   "event": "11_roulette_tick",
+   "layer": "click",
+   "t": 1.842,
+   "a": [
+    1750
+   ],
+   "g": 0.8,
+   "pan": -0.25
+  },
+  {
+   "event": "12_fake_out",
+   "layer": "sub",
+   "t": 1.933,
+   "g": 0.6
+  },
+  {
+   "event": "12_fake_out",
+   "layer": "chime",
+   "t": 1.963,
+   "a": [
+    740
+   ],
+   "g": 0.7
+  },
+  {
+   "event": "14_tension_swell",
+   "layer": "swellup",
+   "t": 2.43,
+   "a": [
+    0.42,
+    73.4
+   ],
+   "g": 1.0,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "13_snap",
+   "layer": "click",
+   "t": 2.92,
+   "a": [
+    1200
+   ],
+   "g": 1.6
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "sub",
+   "t": 3.0,
+   "g": 1.0
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "mid",
+   "t": 3.0,
+   "g": 0.9,
+   "pan": 0
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "tick",
+   "t": 3.0,
+   "g": 0.8,
+   "pan": 0
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "boom",
+   "t": 3.0,
+   "g": 0.6
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "tail",
+   "t": 3.02,
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "42_armor_shift",
+   "layer": "cloth",
+   "t": 3.27,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": 0
+  },
+  {
+   "event": "42_armor_shift",
+   "layer": "armor",
+   "t": 3.3,
+   "a": [
+    745
+   ],
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "15_title_hit",
+   "layer": "chime",
+   "t": 3.42,
+   "a": [
+    988
+   ],
+   "g": 0.4,
+   "pan": 0.2
+  },
+  {
+   "event": "43_armor_shift",
+   "layer": "cloth",
+   "t": 3.437,
+   "a": [
+    0.18
+   ],
+   "g": 0.4,
+   "pan": 0.2
+  },
+  {
+   "event": "43_armor_shift",
+   "layer": "armor",
+   "t": 3.467,
+   "a": [
+    782
+   ],
+   "g": 0.8,
+   "pan": 0.2
+  },
+  {
+   "event": "16_whoosh_in",
+   "layer": "whoosh",
+   "t": 4.405,
+   "pan": -0.35,
+   "pan_to": 0.2
+  },
+  {
+   "event": "44_cloth",
+   "layer": "cloth",
+   "t": 4.733,
+   "g": 1.0,
+   "pan": 0.15,
+   "pan_to": -0.15
+  },
+  {
+   "event": "45_footstep",
+   "layer": "sub",
+   "t": 5.167,
+   "a": [
+    0.45,
+    75,
+    45,
+    9
+   ],
+   "g": 0.75,
+   "pan": -0.15
+  },
+  {
+   "event": "45_footstep",
+   "layer": "tick",
+   "t": 5.167,
+   "g": 0.35,
+   "pan": -0.15
+  },
+  {
+   "event": "45_footstep",
+   "layer": "gravel",
+   "t": 5.177,
+   "a": [
+    0.25
+   ],
+   "g": 0.7,
+   "pan": -0.15
+  },
+  {
+   "event": "46_armor_shift",
+   "layer": "cloth",
+   "t": 5.237,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": 0.1
+  },
+  {
+   "event": "46_armor_shift",
+   "layer": "armor",
+   "t": 5.267,
+   "a": [
+    671
+   ],
+   "g": 1.0,
+   "pan": 0.1
+  },
+  {
+   "event": "17_whoosh_in",
+   "layer": "whoosh",
+   "t": 6.466,
+   "pan": 0.35,
+   "pan_to": -0.2
+  },
+  {
+   "event": "47_armor_shift",
+   "layer": "cloth",
+   "t": 7.537,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": -0.2
+  },
+  {
+   "event": "47_armor_shift",
+   "layer": "armor",
+   "t": 7.567,
+   "a": [
+    745
+   ],
+   "g": 1.0,
+   "pan": -0.2
+  },
+  {
+   "event": "48_fist_clench",
+   "layer": "creak",
+   "t": 7.64,
+   "g": 1.0,
+   "pan": -0.15
+  },
+  {
+   "event": "18_fire_flare",
+   "layer": "ignite",
+   "t": 7.686,
+   "g": 0.7,
+   "pan": -0.2
+  },
+  {
+   "event": "48_fist_clench",
+   "layer": "mid",
+   "t": 7.7,
+   "a": [
+    0.16,
+    30
+   ],
+   "g": 0.35,
+   "pan": -0.15
+  },
+  {
+   "event": "19_whoosh_in",
+   "layer": "whoosh",
+   "t": 8.667,
+   "pan": -0.3,
+   "pan_to": 0.3
+  },
+  {
+   "event": "49_cloth",
+   "layer": "cloth",
+   "t": 9.2,
+   "g": 1.0,
+   "pan": -0.2,
+   "pan_to": 0.2
+  },
+  {
+   "event": "50_grab_hit",
+   "layer": "sub",
+   "t": 9.4,
+   "g": 0.6
+  },
+  {
+   "event": "50_grab_hit",
+   "layer": "mid",
+   "t": 9.4,
+   "g": 0.54,
+   "pan": 0.1
+  },
+  {
+   "event": "50_grab_hit",
+   "layer": "tick",
+   "t": 9.4,
+   "g": 0.48,
+   "pan": 0.1
+  },
+  {
+   "event": "20_omega_core",
+   "layer": "chime",
+   "t": 11.101,
+   "a": [
+    523
+   ],
+   "g": 0.7,
+   "pan": -0.2
+  },
+  {
+   "event": "51_armor_shift",
+   "layer": "cloth",
+   "t": 11.27,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": -0.2
+  },
+  {
+   "event": "51_armor_shift",
+   "layer": "armor",
+   "t": 11.3,
+   "a": [
+    597
+   ],
+   "g": 1.0,
+   "pan": -0.2
+  },
+  {
+   "event": "21_omega_force",
+   "layer": "ignite",
+   "t": 11.971,
+   "g": 0.8,
+   "pan": -0.2
+  },
+  {
+   "event": "52_stone_neck",
+   "layer": "creak",
+   "t": 13.833,
+   "g": 0.7
+  },
+  {
+   "event": "22_skin_to_stone",
+   "layer": "gravel",
+   "t": 13.888,
+   "g": 1.1,
+   "pan": -0.15
+  },
+  {
+   "event": "22_skin_to_stone",
+   "layer": "creak",
+   "t": 14.228,
+   "g": 0.8
+  },
+  {
+   "event": "22_skin_to_stone",
+   "layer": "gravel",
+   "t": 14.508,
+   "g": 1.0,
+   "pan": 0.3
+  },
+  {
+   "event": "23_tension_swell",
+   "layer": "swellup",
+   "t": 15.413,
+   "a": [
+    0.7,
+    82.4
+   ],
+   "g": 0.9,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "24_eyes_ignite",
+   "layer": "sub",
+   "t": 16.293,
+   "g": 0.75
+  },
+  {
+   "event": "24_eyes_ignite",
+   "layer": "mid",
+   "t": 16.293,
+   "g": 0.675,
+   "pan": 0
+  },
+  {
+   "event": "24_eyes_ignite",
+   "layer": "tick",
+   "t": 16.293,
+   "g": 0.6000000000000001,
+   "pan": 0
+  },
+  {
+   "event": "24_eyes_ignite",
+   "layer": "ignite",
+   "t": 16.293,
+   "g": 1.2
+  },
+  {
+   "event": "25_tension_swell",
+   "layer": "swellup",
+   "t": 16.601,
+   "a": [
+    0.42,
+    98
+   ],
+   "g": 0.6,
+   "pan": 0.2,
+   "pan_to": -0.2
+  },
+  {
+   "event": "53_armor_shift",
+   "layer": "cloth",
+   "t": 17.137,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": 0
+  },
+  {
+   "event": "53_armor_shift",
+   "layer": "armor",
+   "t": 17.167,
+   "a": [
+    671
+   ],
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "26_omega_beams",
+   "layer": "beam",
+   "t": 17.271,
+   "a": [
+    1.45
+   ],
+   "pan": -0.2,
+   "pan_to": 0.2
+  },
+  {
+   "event": "26_omega_beams",
+   "layer": "tick",
+   "t": 17.271,
+   "g": 1.0
+  },
+  {
+   "event": "54_footstep",
+   "layer": "sub",
+   "t": 17.3,
+   "a": [
+    0.45,
+    75,
+    45,
+    9
+   ],
+   "g": 0.5249999999999999,
+   "pan": 0.1
+  },
+  {
+   "event": "54_footstep",
+   "layer": "tick",
+   "t": 17.3,
+   "g": 0.24499999999999997,
+   "pan": 0.1
+  },
+  {
+   "event": "54_footstep",
+   "layer": "gravel",
+   "t": 17.31,
+   "a": [
+    0.25
+   ],
+   "g": 0.48999999999999994,
+   "pan": 0.1
+  },
+  {
+   "event": "27_beam_corner",
+   "layer": "click",
+   "t": 17.501,
+   "a": [
+    900
+   ],
+   "g": 0.9,
+   "pan": 0.35
+  },
+  {
+   "event": "28_beam_corner",
+   "layer": "click",
+   "t": 17.661,
+   "a": [
+    840
+   ],
+   "g": 0.9,
+   "pan": -0.35
+  },
+  {
+   "event": "29_beam_corner",
+   "layer": "click",
+   "t": 17.821,
+   "a": [
+    780
+   ],
+   "g": 0.9,
+   "pan": 0.35
+  },
+  {
+   "event": "30_beam_corner",
+   "layer": "click",
+   "t": 17.981,
+   "a": [
+    720
+   ],
+   "g": 0.9,
+   "pan": -0.35
+  },
+  {
+   "event": "32_tension_swell",
+   "layer": "swellup",
+   "t": 18.871,
+   "a": [
+    0.4,
+    110
+   ],
+   "g": 0.8,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "31_whoosh_in",
+   "layer": "whoosh",
+   "t": 19.041,
+   "pan": 0.3,
+   "pan_to": -0.3
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "sub",
+   "t": 19.421,
+   "g": 1.25
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "mid",
+   "t": 19.421,
+   "g": 1.125,
+   "pan": 0.1
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "tick",
+   "t": 19.421,
+   "g": 1.0,
+   "pan": 0.1
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "boom",
+   "t": 19.421,
+   "g": 1.0
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "tail",
+   "t": 19.441,
+   "g": 1.25,
+   "pan": -0.1
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "rock",
+   "t": 19.471,
+   "a": [
+    0.9
+   ],
+   "g": 1.1,
+   "pan": -0.3
+  },
+  {
+   "event": "33_moon_impact",
+   "layer": "rock",
+   "t": 19.641,
+   "a": [
+    0.7
+   ],
+   "g": 0.7,
+   "pan": 0.35
+  },
+  {
+   "event": "34_whoosh_in",
+   "layer": "whoosh",
+   "t": 20.322,
+   "pan": -0.3,
+   "pan_to": 0.2
+  },
+  {
+   "event": "55_cloth",
+   "layer": "cloth",
+   "t": 21.7,
+   "g": 1.0,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "56_armor_shift",
+   "layer": "cloth",
+   "t": 21.87,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": -0.15
+  },
+  {
+   "event": "56_armor_shift",
+   "layer": "armor",
+   "t": 21.9,
+   "a": [
+    634
+   ],
+   "g": 1.0,
+   "pan": -0.15
+  },
+  {
+   "event": "35_point_command",
+   "layer": "sub",
+   "t": 21.902,
+   "g": 0.55
+  },
+  {
+   "event": "35_point_command",
+   "layer": "mid",
+   "t": 21.902,
+   "g": 0.49500000000000005,
+   "pan": -0.15
+  },
+  {
+   "event": "35_point_command",
+   "layer": "tick",
+   "t": 21.902,
+   "g": 0.44000000000000006,
+   "pan": -0.15
+  },
+  {
+   "event": "36_equation_rise",
+   "layer": "swell",
+   "t": 22.617,
+   "a": [
+    2.0
+   ],
+   "g": 1.1,
+   "pan": -0.2,
+   "pan_to": 0.2
+  },
+  {
+   "event": "57_cloth",
+   "layer": "cloth",
+   "t": 22.9,
+   "g": 1.0,
+   "pan": 0.2,
+   "pan_to": -0.2
+  },
+  {
+   "event": "58_armor_shift",
+   "layer": "cloth",
+   "t": 23.07,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": -0.2
+  },
+  {
+   "event": "58_armor_shift",
+   "layer": "armor",
+   "t": 23.1,
+   "a": [
+    560
+   ],
+   "g": 1.0,
+   "pan": -0.2
+  },
+  {
+   "event": "36_equation_rise",
+   "layer": "chime",
+   "t": 23.417,
+   "a": [
+    659
+   ],
+   "g": 0.7,
+   "pan": 0.25
+  },
+  {
+   "event": "36_equation_rise",
+   "layer": "chime",
+   "t": 23.577,
+   "a": [
+    988
+   ],
+   "g": 0.5,
+   "pan": -0.25
+  },
+  {
+   "event": "37_whoosh_in",
+   "layer": "whoosh",
+   "t": 24.792,
+   "pan": 0.3,
+   "pan_to": -0.2
+  },
+  {
+   "event": "38_tension_swell",
+   "layer": "swellup",
+   "t": 25.312,
+   "a": [
+    1.0,
+    65.4
+   ],
+   "g": 1.0,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "59_fist_clench",
+   "layer": "creak",
+   "t": 26.507,
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "59_fist_clench",
+   "layer": "mid",
+   "t": 26.567,
+   "a": [
+    0.16,
+    30
+   ],
+   "g": 0.35,
+   "pan": 0
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "sub",
+   "t": 26.572,
+   "g": 1.15
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "mid",
+   "t": 26.572,
+   "g": 1.035,
+   "pan": 0
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "tick",
+   "t": 26.572,
+   "g": 0.9199999999999999,
+   "pan": 0
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "tail",
+   "t": 26.592,
+   "g": 1.15,
+   "pan": 0
+  },
+  {
+   "event": "39_free_will_dies",
+   "layer": "rock",
+   "t": 26.612,
+   "a": [
+    0.8
+   ],
+   "g": 0.9,
+   "pan": 0.2
+  },
+  {
+   "event": "40_whoosh_in",
+   "layer": "whoosh",
+   "t": 27.195,
+   "pan": -0.25,
+   "pan_to": 0.25
+  },
+  {
+   "event": "60_cloth",
+   "layer": "cloth",
+   "t": 27.6,
+   "g": 1.0,
+   "pan": 0.15,
+   "pan_to": -0.15
+  },
+  {
+   "event": "61_armor_shift",
+   "layer": "cloth",
+   "t": 27.837,
+   "a": [
+    0.18
+   ],
+   "g": 0.5,
+   "pan": 0
+  },
+  {
+   "event": "61_armor_shift",
+   "layer": "armor",
+   "t": 27.867,
+   "a": [
+    745
+   ],
+   "g": 1.0,
+   "pan": 0
+  },
+  {
+   "event": "41_cta_chime",
+   "layer": "chime",
+   "t": 28.975,
+   "a": [
+    784
+   ],
+   "g": 0.7
+  }
+ ]
+}
