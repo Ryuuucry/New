@@ -2,8 +2,8 @@
   "skill_name": "3DAnimation",
   "hf_repo": "Ryuuxxz/colab-mcp-storage",
   "hf_prefix": "skills/3DAnimation",
-  "updated_utc": "2026-12-28T07:50:11Z",
-  "last_hf_sync_utc": "2026-12-28T07:32:03Z",
+  "updated_utc": "2026-12-28T10:29:31Z",
+  "last_hf_sync_utc": "2026-12-28T10:29:31Z",
   "recovered_from": "hf://datasets/Ryuuxxz/colab-mcp-storage/agy_cache/agy_workspace_backup.tar.gz",
   "ref_videos_hf": {
     "lucifer": "What If You Were Born as Lucifer Morningstar-.mp4",
@@ -20,10 +20,11 @@
     "preview_30s_v2": "READY_FOR_REVIEW",
     "preview_30s_v3": "READY_FOR_REVIEW",
     "asset_first_turnaround_gate": "READY_FOR_REVIEW",
-    "character_mesh_candidates": "READY_FOR_REVIEW"
+    "character_mesh_candidates": "DONE_USER_CHOSE_THINGIVERSE_3438672",
+    "classic_hero_rigged": "READY_FOR_REVIEW"
   },
-  "character_status": "LOCKED_ASSET_PASS_V4",
-  "character_notes": "hero_char.blend = archive_v3/hero_char.blend + scripts/character_asset_pass.py (CC0 boots, painted plates, fists, cuffs, yoke, frown). Turnaround: checkpoints/sheets/char_turnaround_v4.jpg",
+  "character_status": "CLASSIC_BLUE_READY_FOR_REVIEW",
+  "character_notes": "hero_char.blend = Thingiverse 3438672 (CC BY, credit JoshSTLsharer) via scripts/character_classic.py: cape removed, coloured, rigged on the same skeleton. Previous New 52 hero: archive_new52/hero_char.blend. Turnaround: checkpoints/sheets/classic_turnaround.jpg, poses: checkpoints/sheets/classic_poses.jpg",
   "rendered_frame_range": {
     "done": 0,
     "total": 900,
@@ -98,7 +99,7 @@
     }
   },
   "preview_v2_path": "renders/preview_30s_v2.mp4",
-  "next_step": "HARD STOP: wait for the user to pick a candidate mesh (sheet: character_candidates.sheet). No editing, rigging or rendering before that. hero_char.blend is still the New 52 version.",
+  "next_step": "HARD STOP: wait for the user to approve the classic hero. Then, before any 30s render: re-render the roulette hero card (assets/decals/roulette_v4/a_hero.png still shows the New 52 hero), rebuild the scene with the new hero and run the gate on a GPU runtime.",
   "v3_metrics": {
     "checker": "17 PASS / 1 WARN (bloom halo 1.27 vs 1.35) / 0 FAIL",
     "render": "4 workers, 810 frames, 31.2 min, 2.31 s/frame, peak VRAM 5535 MB, peak RAM 4740 MB, GPU 50% average",

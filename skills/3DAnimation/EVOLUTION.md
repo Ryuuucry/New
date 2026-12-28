@@ -140,3 +140,11 @@ Checker 17 PASS / 1 WARN / 0 FAIL. Render 810 frames in 31.2 min on a T4 (4 work
 | Cards looked like flat clip art | Painted in 2D | Card art rendered from CC0 / public-domain 3D models |
 | Hero missing during the hook | Hidden because his legs showed under the strip | He now stands behind the strip as a dark silhouette and lights up on the slip |
 | Cone feet, skinny wrists, cup cuffs, quilted armour, no yoke, eyelash slash | Only the front was checked | Turnaround gate, one fix pass |
+
+### Classic blue hero from the CC BY sculpt
+| Problem | Cause | Fix |
+|---|---|---|
+| Ledge and stretching on the upper arm | Sculpt sliced flat where the arm met the torso | Slice replaced by a smooth bulge that grows from its rim |
+| Fin at the back of the arm | Lower triceps weighted to the collarbone | Collarbone weight limited to the crown |
+| Hole on top of a raised shoulder | Shoulder crown rotated out of the armhole | Half-way helper bone, crown anchored |
+| Elbow IK had no fold direction | Dead straight rest arm | 8 degree pre-bend |

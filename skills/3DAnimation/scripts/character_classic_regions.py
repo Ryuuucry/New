@@ -64,4 +64,12 @@ def close_arm(c, f, log=print):
     for _ in range(25): c = c + np.maximum(a, b) * .5 * (P @ c - c)
     return c.astype(np.float32), m
 OUT["co_left_arm"], _ = close_arm(np.load(f"{W}/geo.npz")["co_left_arm"], np.load(f"{W}/geo.npz")["f_left_arm"])
+def soften_slices(c, f, log=print):
+    """torso side of the same slices: iron out the ragged border under the armpits (belt, chest and armhole ring stay untouched)"""
+    c = c.astype(float); n = len(c); e = np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); W = sp.coo_matrix((np.ones(len(e) * 2), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr(); W.data[:] = 1; P = sp.diags(1 / np.asarray(W.sum(1)).ravel()) @ W
+    a = np.clip((c[:, 2] - 1.42) / .03, 0, 1) * np.clip((1.60 - c[:, 2]) / .04, 0, 1) * np.clip((np.abs(c[:, 0]) - .175) / .02, 0, 1) * (np.abs(c[:, 1] - .07) < .11); a = a[:, None]
+    for _ in range(15): a = P @ a
+    for _ in range(160): c = c + a * .6 * (P @ c - c)
+    log("BODY_SOFTEN", int((a > .3).sum())); return c.astype(np.float32)
+OUT["co_body"] = soften_slices(np.load(f"{W}/geo.npz")["co_body"], np.load(f"{W}/geo.npz")["f_body"])
 np.savez_compressed(f"{W}/regions.npz", **OUT)

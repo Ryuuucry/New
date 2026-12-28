@@ -15,7 +15,8 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 |---|---|
 | 1 Pull | `python3 scripts/bootstrap.py` (HF -> local; needs `HF_TOKEN`, `FISH_API_KEY` in the environment, never on disk) |
 | 2 Voice + word stamps | `python3 scripts/audio_engine.py vo --script checkpoints/audio_v3/script.json --work checkpoints/audio_v3` |
-| 3 Hero polish + rig (only if the character changes) | `blender -b archive_v3/hero_char.blend --python scripts/character_asset_pass.py -- assets/characters/hero_char.blend assets/characters/hero_char.glb` (`archive_v3` = output of `character_new52.py`) |
+| 3 Hero in use: classic blue (only if the character changes) | `blender -b --python scripts/character_classic.py -- prep assets/characters/candidates/thingiverse_3438672 WORK`, `python3 scripts/character_classic_regions.py WORK`, `blender -b archive_new52/hero_char.blend --python scripts/character_classic.py -- build WORK assets/characters/hero_char.blend assets/characters/hero_char.glb`. CC BY: credit JoshSTLsharer in the video description |
+| 3a Earlier New 52 hero (kept in `archive_new52/`) | `blender -b archive_v3/hero_char.blend --python scripts/character_asset_pass.py -- assets/characters/hero_char.blend assets/characters/hero_char.glb` (`archive_v3` = output of `character_new52.py`) |
 | 3b Turnaround gate | `blender -b HERO --python scripts/turnaround.py -- OUT_DIR`, then compose beside the user's picture |
 | 4 Rig gate | `blender -b HERO --python scripts/rig_and_anim.py -- verify` **and look at** `scripts/rig_stress_test.py` (6 poses x 2 views) |
 | 5 Build scene | `blender -b --python scripts/build_preview_v3.py -- --timeline checkpoints/audio_v3/timeline.json --out S.blend` (prints `ANIM_JOINTS ALL_OK`) |

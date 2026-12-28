@@ -34,7 +34,7 @@ def rigid(Fs, Fr, ps, pr): M = np.eye(4); M[:3, :3] = Fr @ Fs.T; M[:3, 3] = pr -
 # X2: 8 deg elbow pre-bend in the rest pose, IK needs to know which way to fold
 h = np.cross(el - sh, wr - el); X, X2, DN, FW = (1, 0, 0), (.9903, -.1392, 0), (0, 0, -1), np.array((0, -1, 0)); r_sh = sh.copy(); r_el = r_sh + np.array((LU, 0, 0)); r_wr = r_el + np.array(X2) * LF; r_an = np.array((.133, .102, .135)); r_kn = r_an + U((0, -.060, .528)) * LC; r_hip = r_kn + np.array((0, 0, LT)); fw2 = U(FW + toe)
 TL = {"upperarm": rigid(frame(el - sh, h), frame(X, DN), sh, r_sh), "lowerarm": rigid(frame(wr - el, h), frame(X2, DN), el, r_el), "thigh": rigid(frame(kn - hip, fw2), frame(DN, FW), hip, r_hip), "calf": rigid(frame(an - kn, fw2), frame(r_an - r_kn, FW), kn, r_kn), "foot": rigid(frame((0, 0, 1), toe), frame((0, 0, 1), FW), an, r_an)}
-TL["ball"] = TL["foot"]; TL["upperarm_swing"] = np.eye(4); q_ = np.array(V(U(el - sh)).rotation_difference(V(X)).to_matrix()); TL["upperarm_swing"][:3, :3] = q_; TL["upperarm_swing"][:3, 3] = r_sh - q_ @ sh; MIR = np.diag((-1, 1, 1, 1)).astype(float); TR = {k: MIR @ m @ MIR for k, m in TL.items()}
+TL["ball"] = TL["foot"]; TL["upperarm_swing"] = np.eye(4); q_ = np.array(V(U(el - sh)).rotation_difference(V(X)).to_matrix()); TL["upperarm_swing"][:3, :3] = q_; TL["upperarm_swing"][:3, 3] = r_sh - q_ @ sh; q_ = np.array(V(U(el - sh)).rotation_difference(V(X)).slerp(Matrix.Identity(3).to_quaternion(), .5).to_matrix()); TL["upperarm_half"] = np.eye(4); TL["upperarm_half"][:3, :3] = q_; TL["upperarm_half"][:3, 3] = r_sh - q_ @ sh; MIR = np.diag((-1, 1, 1, 1)).astype(float); TR = {k: MIR @ m @ MIR for k, m in TL.items()}
 def unpose(co, w):      # exact inverse skinning: posing the rig back into the sculpt pose returns the sculpt
     B = np.zeros((len(co), 4, 4)); t = np.zeros(len(co))
     for n, x in w.items(): B += x[:, None, None] * np.linalg.inv((TL if n.endswith("_l") else TR).get(n[:-2], np.eye(4)) if n[-2:] in ("_l", "_r") else np.eye(4)); t += x
@@ -52,11 +52,11 @@ for s, g in (("l", 1), ("r", -1)):
         for end, p in zip(("head", "tail"), a0[n]): q = (p - (hand0[0] * g, hand0[1], hand0[2])) * HS + (hand1[0] * g, hand1[1], hand1[2]); setattr(eb[n], end, V(q))
         eb[n].roll = ro
     for n in ("upperarm", "lowerarm", "hand"): eb[f"{n}_{s}"].align_roll(V((0, -1, 0)))
-for s in "lr":      # shoulder helper: follows where the upper arm points but not its twist, so the deltoid stays in the armhole
-    b = eb.new("upperarm_swing_" + s); u_ = eb["upperarm_" + s]; b.head, b.tail, b.roll, b.parent, b.use_connect, b.use_deform = u_.head, u_.tail, u_.roll, u_.parent, False, True
+for s, hn in [(s, hn) for s in "lr" for hn in ("upperarm_swing_", "upperarm_half_")]:      # shoulder helpers: follow where the upper arm points (fully / half way) but not its twist, so the deltoid stays in the armhole
+    b = eb.new(hn + s); u_ = eb["upperarm_" + s]; b.head, b.tail, b.roll, b.parent, b.use_connect, b.use_deform = u_.head, u_.tail, u_.roll, u_.parent, False, True
 for n, p, q in (("neck_01", (0, .060, 1.800), (0, .035, 1.885)), ("Head", (0, .035, 1.885), (0, .035, 1.985))): eb[n].head, eb[n].tail = V(L(p)), V(L(q))
 bpy.ops.object.mode_set(mode="OBJECT"); arm["fit_v3"] = 1
-for s in "lr": k_ = arm.pose.bones["upperarm_swing_" + s].constraints.new("DAMPED_TRACK"); k_.name = "Swing"; k_.target = arm; k_.subtarget = "lowerarm_" + s; k_.track_axis = "TRACK_Y"
+for s, hn in [(s, hn) for s in "lr" for hn in ("upperarm_swing_", "upperarm_half_")]: k_ = arm.pose.bones[hn + s].constraints.new("DAMPED_TRACK"); k_.influence = .5 if "half" in hn else 1.; k_.name = "Swing"; k_.target = arm; k_.subtarget = "lowerarm_" + s; k_.track_axis = "TRACK_Y"
 # ---------------------------------------------------------------- material: painted vertex colour + procedural stone / cloth detail on a rest-pose coordinate
 STONE, BLUE, HELM, TRIM, BOOT, SOLE, NECK = (.150, .160, .155), (.013, .066, .150), (.012, .058, .135), (.27, .35, .47), (.012, .058, .130), (.018, .022, .030), (.045, .045, .048)
 FACE = (.151, .161, .156); PROP = {FACE: (0, .70, .55), STONE: (0, .72, 1), BLUE: (0, .62, 0), HELM: (.55, .36, 0), TRIM: (.55, .38, 0), BOOT: (.10, .46, 0), SOLE: (0, .7, 0), NECK: (0, .8, .6)}      # metal, roughness, stone mask
@@ -103,11 +103,11 @@ KEEP = {"Darkseid_Eyes": None}; handsrc = old
 # ---------------------------------------------------------------- head, torso
 c, f, r = G["co_head"], G["f_head"], R["head"]; sock = 1 - .72 * np.maximum(*[(1 - ss(np.hypot((c[:, 0] - x) / .034, (c[:, 2] - z_) / .0185), .40, 1.)) * (c[:, 1] < -.05) * (r == 1) for x, z_ in ((-.037, 1.9665), (.040, 1.9665))])      # shadowed eye sockets
 add("Darkseid_Head", c, f, {"Head": one(len(c))}, [(HELM, r == 0), (FACE, r == 1), (TRIM, r == 2)], tint=sock); headT = BVHTree.FromPolygons(c.tolist(), f.tolist())
-c, f, r = G["co_body"], G["f_body"], R["body"]; z = c[:, 2]; n3, n2_, n1_ = ss(z, 1.50, 1.62), ss(z, 1.40, 1.49), ss(z, 1.33, 1.41); nk = ss(z, 1.835, 1.90) * (1 - ss(np.hypot(c[:, 0], c[:, 1] - .06), .10, .16)); n1_ = np.where(r == 1, 0, n1_); cl = ss(np.abs(c[:, 0]), .13, .27) * ss(z, 1.62, 1.72) * .45 * (1 - nk)
+c, f, r = R["co_body"], G["f_body"], R["body"]; z = c[:, 2]; n3, n2_, n1_ = ss(z, 1.50, 1.62), ss(z, 1.40, 1.49), ss(z, 1.33, 1.41); nk = ss(z, 1.835, 1.90) * (1 - ss(np.hypot(c[:, 0], c[:, 1] - .06), .10, .16)); n1_ = np.where(r == 1, 0, n1_); cl = ss(np.abs(c[:, 0]), .13, .27) * ss(z, 1.62, 1.72) * .45 * (1 - nk)
 w = {"pelvis": 1 - n1_, "spine_01": n1_ * (1 - n2_), "spine_02": n1_ * n2_ * (1 - n3), "spine_03": n1_ * n2_ * n3 * (1 - nk - cl).clip(0), "neck_01": n1_ * n2_ * n3 * nk, "clavicle_l": n1_ * n2_ * n3 * cl * (c[:, 0] > 0), "clavicle_r": n1_ * n2_ * n3 * cl * (c[:, 0] < 0)}
 neck = (z > 1.83) & (np.hypot(c[:, 0], c[:, 1] - .045) < .088) & (c[:, 1] < .05); add("Darkseid_Torso", c, f, w, [(BLUE, every(c)), (NECK, neck), (TRIM, r == 1)])
 # ---------------------------------------------------------------- arms and gauntlets: the right side is the left one mirrored (the sculpt's right hand is fused to the cape)
-c, f = R["co_left_arm"], G["f_left_arm"]; t = (c - el) @ U(U(el - sh) + U(wr - el)); lo = ss(t, -.055, .055); cl = .92 * (1 - ss(c[:, 0], .245, .335)) * ss(c[:, 2], 1.50, 1.56); tw = ss((c - sh) @ U(el - sh), .03, .20); w = {"upperarm_l": (1 - lo) * (1 - cl) * tw, "upperarm_swing_l": (1 - lo) * (1 - cl) * (1 - tw), "lowerarm_l": lo, "clavicle_l": (1 - lo) * cl}
+c, f = R["co_left_arm"], G["f_left_arm"]; t = (c - el) @ U(U(el - sh) + U(wr - el)); lo = ss(t, -.055, .055); cl = .92 * (1 - ss(c[:, 0], .245, .335)) * ss(c[:, 2], 1.57, 1.68); cl = np.maximum(cl, .96 * (1 - ss((c - sh) @ U(el - sh), -.125, .035))); tw = ss((c - sh) @ U(el - sh), .03, .20); ar_ = (1 - lo) * (1 - cl) ** 2; w = {"upperarm_l": ar_ * tw, "upperarm_swing_l": ar_ * (1 - tw), "upperarm_half_l": (1 - lo) * 2 * cl * (1 - cl), "clavicle_l": (1 - lo) * cl ** 2, "lowerarm_l": lo}
 e_ = np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); e_ = np.vstack([e_, e_[:, ::-1]]); dg = np.bincount(e_[:, 0], minlength=len(c))
 for _ in range(50): w = {k: .5 * x + .5 * np.bincount(e_[:, 0], x[e_[:, 1]], len(c)) / dg for k, x in w.items()}      # soft skin around the shoulder and elbow
 for m, s in ((False, "l"), (True, "r")): add(f"Darkseid_Arm_{s}", c, f, w, [(STONE, every(c))], m)
@@ -151,6 +151,8 @@ for o in [o for o in bpy.data.objects if o.type == "MESH"]:      # everything of
     bpy.data.objects.remove(o)
 for o in [o for o in bpy.data.objects if o.type == "MESH"]: o.name = o.name.split(".")[0]; o.data.name = o.name
 assert {o.name for o in bpy.data.objects if o.type == "MESH"} == NEW, {o.name for o in bpy.data.objects if o.type == "MESH"} ^ NEW
+for x in "lr":      # irons out skinning folds at shoulder and elbow in extreme poses, leaves the rest shape alone
+    md = bpy.data.objects["Darkseid_Arm_" + x].modifiers.new("FoldSmooth", "CORRECTIVE_SMOOTH"); md.factor = .5; md.iterations = 40; md.smooth_type = "LENGTH_WEIGHTED"; md.rest_source = "ORCO"
 print("RIG", rg.upgrade(arm, bpy.data.objects["Darkseid_Hands"])); arm["hero_look"] = "classic_blue"; bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A[2]), compress=True); print("CLASSIC_OK polys", sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"))
 if len(A) > 3:      # GLB: painted colours travel as vertex colours
     LK(att("Col").outputs["Color"], bs.inputs["Base Color"]); q = N.new("ShaderNodeVertexColor"); q.layer_name = "Col"; LK(q.outputs[0], bs.inputs["Base Color"]); [bs.inputs[k].links and mt.node_tree.links.remove(bs.inputs[k].links[0]) for k in ("Metallic", "Roughness", "Normal")]; bs.inputs["Metallic"].default_value = 0; bs.inputs["Roughness"].default_value = .55

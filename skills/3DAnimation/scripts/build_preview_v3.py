@@ -92,7 +92,7 @@ BSK = pbr("Mat_Brother", (.030, .060, .15), .55, 0, .25, 14); BCL = pbr("Mat_Bro
 for o in new:
     if o.type != "MESH": continue
     if any(k in o.name for k in ("Cowl", "Omega", "Trim", "Glow")): bpy.data.objects.remove(o); continue
-    o.data.materials.clear(); o.data.materials.append(BEY if "Eyes" in o.name else BSK if "Body" in o.name or "brow" in o.name else BCL)
+    o.data.materials.clear(); o.data.materials.append(BEY if "Eyes" in o.name else BSK if any(k in o.name for k in ("Body", "brow", "Arm_", "Hands")) else BCL)
 brother = [root2] + [c for c in root2.children_recursive]
 
 def bone_at(ar, name, fr, tail=False):

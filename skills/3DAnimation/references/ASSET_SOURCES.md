@@ -48,7 +48,7 @@ Sketchfab files were downloaded through the Objaverse mirror (`allenai/objaverse
 
 **Built by hand because no close CC0 model exists:** roulette strip, rails, needle and card frames (`scripts/roulette_build.py`), cuffs, black yoke, Omega emblem.
 
-## Character candidates: classic blue Darkseid (2026-12-28, waiting for the user's choice)
+## Character candidates: classic blue Darkseid (2026-12-28, user chose A)
 
 | # | Source | License | State | File |
 |---|---|---|---|---|
@@ -58,3 +58,5 @@ Sketchfab files were downloaded through the Objaverse mirror (`allenai/objaverse
 | - | [Printables 1881793](https://www.printables.com/model/1881793-darkseid-the-lord-of-apokolips), Minus One | CC BY-NC | Fetched and viewed; dropped: fixed action pose on a rock base | - |
 
 Darkseid belongs to DC. The licence covers the uploader's mesh only, not the character, and uploader authorship was not verified.
+
+**In use:** candidate A is now `assets/characters/hero_char.blend` (built by `scripts/character_classic.py`). **Every video with him must credit in the description:** `Darkseid model based on "Darksied" by JoshSTLsharer, thingiverse.com/thing:3438672, CC BY, modified`. Hands come from the earlier hero (CC0 Quaternius base). Candidate B is not used.

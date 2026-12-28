@@ -41,3 +41,11 @@ Build script: `scripts/character_new52.py`. Tall cracked dome, bare crown; thin 
 - Fists, wrists and cuffs are one proportion: enlarge the hand and its finger bones together, then fit a straight cuff over it.
 - Shape edits use REST coordinates (world height / 1.155), or they silently miss.
 - Still different from the picture: his arms are bare stone where the comic draws them almost black; mouth is closed where the comic shows a wider open snarl; boots are a guess (the picture hides them) and still show ski-boot buckles.
+
+## Classic blue Darkseid from a sculpt (`scripts/character_classic.py`)
+- A sculpt cut into print parts has flat slices and peg holes where parts touched. They show as ledges and fins as soon as a limb moves: close them (`close_arm`, `soften_slices` in `character_classic_regions.py`) before rigging.
+- Check raised, crossed and standing arms from the SIDE and BACK. The front view hid every arm fault.
+- A fin at the back of a turned arm means a wrong bone holds it: print the weights of the farthest vertices instead of guessing.
+- Shoulders need two helpers that follow the arm's direction without its twist (full and half way); the crown of the shoulder stays with the collarbone.
+- Bake a small elbow bend into the rest pose, or IK does not know which way to fold.
+- **Accepted differences:** sculpt had short boots, so the tall part is painted and raised on its legs; right arm, gauntlet and left boot are mirrored; hands are our own because the sculpted fists cannot open; small skin crease on the shoulder at full raise.
