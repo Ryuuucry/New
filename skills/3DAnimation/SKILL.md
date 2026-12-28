@@ -5,6 +5,8 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 
 # `3DAnimation` — Self-Improving Mythic/Cosmic 3D Animation Skill
 
+> **Resuming? Read `HANDOFF.md` first:** current state, open question, next steps and the user's rules.
+
 > **Strict Isolation Rule:** This skill is completely standalone. Do NOT load or mix rules from legacy Shorts/stickman/Remotion/Three.js skills when working in `3DAnimation`.
 
 ---

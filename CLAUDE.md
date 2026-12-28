@@ -19,4 +19,5 @@
 - `~/tools/vo_words_to_checker.py`
 
 ## Workflow
+- For the 3D animation / Darkseid video, read `skills/3DAnimation/HANDOFF.md` first.
 - Keep replies short and commit + push when done.

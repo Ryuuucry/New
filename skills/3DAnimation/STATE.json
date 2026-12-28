@@ -122,5 +122,6 @@
     "B": "assets/characters/candidates/sketchfab_18d23b_rigged.glb",
     "sheet": "checkpoints/sheets/candidate_review_v5.jpg",
     "recommended": "A"
-  }
+  },
+  "handoff": "HANDOFF.md"
 }
