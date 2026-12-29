@@ -1,0 +1,147 @@
+{
+ "label": "final",
+ "rows": [
+  {
+   "check": "Format",
+   "target": "1080x1920 30fps h264",
+   "measured": "1080x1920 30fps h264",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Duration",
+   "target": "30s +/-0.5",
+   "measured": "30.00s",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Luma mean / median",
+   "target": "35-75 / 18-62",
+   "measured": "59 / 50",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Luma span p5-p95",
+   "target": "p5<=22, p95>=112",
+   "measured": "13-144",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Saturation",
+   "target": ">=145 (refs 169-174)",
+   "measured": "165",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Clipped white / black",
+   "target": "<=2.5% / <=20%",
+   "measured": "0.31% / 5.4%",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Bloom halo (falloff, hue)",
+   "target": "ratio>=1.35, sat>=90",
+   "measured": "1.11, 157",
+   "status": "FAIL",
+   "fix": "check Glare Bloom strength/saturation"
+  },
+  {
+   "check": "Freeze",
+   "target": "0 holds >0.7s",
+   "measured": "0",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Pacing (ASL)",
+   "target": "1.8-3.2s",
+   "measured": "14 shots, 2.14s",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Narration (ASR of final mix)",
+   "target": ">=85% of script heard",
+   "measured": "75 words, match 97%",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Loudness / peak",
+   "target": "-15 +/-1 LUFS, <=-1.0 dBTP",
+   "measured": "-14.8 / -1.5",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": ">2kHz pause floor",
+   "target": "<=-55 dBFS",
+   "measured": "-80.3",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "SFX density",
+   "target": "max gap <=3.0s",
+   "measured": "104 cues, max gap 1.9s",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Audio dynamics",
+   "target": ">=2.5 layers/s, LRA>=4, >=3 dips",
+   "measured": "3.47/s, LRA 4.8, 4 dips",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Name spoken: Darkseid.",
+   "target": "sounds like 'Dark side.'",
+   "measured": "heard 'Dark Side'",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Word-sync drift",
+   "target": "median<=90ms, p90<=220ms",
+   "measured": "21 / 132 ms",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Caption font (libass)",
+   "target": "Archivo Black",
+   "measured": "['ArchivoBlack-Regular']",
+   "status": "PASS",
+   "fix": "-"
+  },
+  {
+   "check": "Caption safe zone / overlap",
+   "target": "<=980px, y<=82%, 0 overlap",
+   "measured": "950px, y 79%, 0",
+   "status": "PASS",
+   "fix": "-"
+  }
+ ],
+ "lookdev": {
+  "luma": 59.25875478395059,
+  "p5": 13.44,
+  "p50": 49.873333333333335,
+  "p95": 143.92,
+  "sat": 164.9260482510289,
+  "hi": 0.3099537037037036,
+  "lo": 5.4031738683127575,
+  "halo_ratio": 1.1100802421569824,
+  "halo_sat": 156.7261451726568
+ },
+ "counts": {
+  "PASS": 17,
+  "WARN": 0,
+  "FAIL": 1
+ }
+}

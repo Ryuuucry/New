@@ -1,0 +1,79 @@
+{
+ "voice": "b0204e37cbc94a16954c78697b844af2",
+ "speed": 1.14,
+ "lead": 0.08,
+ "gap": 0.05,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What if you were born as...",
+   "gap": 0.06
+  },
+  {
+   "id": "fake",
+   "text": "a pebble?",
+   "say": "A pebble?",
+   "gap": 0.46
+  },
+  {
+   "id": "name",
+   "text": "Darkseid.",
+   "gap": 0.66
+  },
+  {
+   "id": "prince",
+   "text": "You're a prince of Apokolips.",
+   "gap": 0.05
+  },
+  {
+   "id": "fire",
+   "text": "No sun. Only fire.",
+   "gap": 0.08
+  },
+  {
+   "id": "brother",
+   "text": "Then you murder your own brother",
+   "gap": 0.05
+  },
+  {
+   "id": "steal",
+   "text": "and steal the Omega Force.",
+   "gap": 0.08
+  },
+  {
+   "id": "stone",
+   "text": "It turns your skin to stone.",
+   "gap": 0.06
+  },
+  {
+   "id": "eyes",
+   "text": "And your eyes into weapons.",
+   "gap": 0.1
+  },
+  {
+   "id": "beams",
+   "text": "Two beams that bend around corners and never miss.",
+   "gap": 0.1
+  },
+  {
+   "id": "throne",
+   "text": "But you don't want a throne.",
+   "gap": 0.04
+  },
+  {
+   "id": "anti",
+   "text": "You want the Anti-Life Equation.",
+   "gap": 0.05
+  },
+  {
+   "id": "solve",
+   "text": "Solve it, and free will dies.",
+   "gap": 0.14
+  },
+  {
+   "id": "cta",
+   "text": "Who should you be born as next?",
+   "gap": 0.05
+  }
+ ]
+}

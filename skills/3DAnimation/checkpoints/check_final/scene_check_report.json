@@ -1,0 +1,174 @@
+{
+  "scene": {
+    "engine": "CYCLES",
+    "cycles_device": "GPU",
+    "denoiser": "OPENIMAGEDENOISE",
+    "samples": 16,
+    "lights_count": 7,
+    "has_hdri_or_world": true,
+    "locked_heroes": [
+      "Brother_Root",
+      "Hero_Darkseid_Root"
+    ],
+    "hero_bones": 83,
+    "elements_3d": [
+      {
+        "id": "E7_apokolips_vista",
+        "name": "Apokolips",
+        "hold_frames": 60,
+        "hold_sec": 2.0
+      },
+      {
+        "id": "E3_palm_omega_core",
+        "name": "E3_OmegaCore",
+        "hold_frames": 60,
+        "hold_sec": 2.0
+      },
+      {
+        "id": "E4_astrolabe_halo",
+        "name": "E4_Astrolabe",
+        "hold_frames": 900,
+        "hold_sec": 30.0
+      },
+      {
+        "id": "E5_zigzag_omega_beams",
+        "name": "E5_BeamsA",
+        "hold_frames": 60,
+        "hold_sec": 2.0
+      },
+      {
+        "id": "E5_omega_beams_target",
+        "name": "E5_Moon",
+        "hold_frames": 60,
+        "hold_sec": 2.0
+      },
+      {
+        "id": "E6_anti_life_equation_halo",
+        "name": "E6_Equation",
+        "hold_frames": 60,
+        "hold_sec": 2.0
+      },
+      {
+        "id": "E8_world_goes_dark",
+        "name": "E8_World",
+        "hold_frames": 60,
+        "hold_sec": 2.0
+      },
+      {
+        "id": "E2_throne",
+        "name": "Throne",
+        "hold_frames": 60,
+        "hold_sec": 2.0
+      }
+    ],
+    "total_polys": 495257,
+    "max_mesh_polys": 147834,
+    "max_mesh_name": "Darkseid_Head",
+    "unapplied_scales": [],
+    "missing_textures": [],
+    "flat_plastic_materials": [],
+    "grounding_issues": [],
+    "compositor_active": true,
+    "rig": [
+      {
+        "name": "Brother_Armature",
+        "missing": [],
+        "wrist_fit_mm": 1
+      },
+      {
+        "name": "Hero_Armature",
+        "missing": [],
+        "wrist_fit_mm": 1
+      }
+    ],
+    "surface": {
+      "skin_bump": 0.3499999940395355,
+      "env_total": 47,
+      "env_bad": []
+    }
+  },
+  "counts": {
+    "pass": 11,
+    "warn": 0,
+    "fail": 0
+  },
+  "rows": [
+    {
+      "check": "Render Engine / GPU",
+      "target": "CYCLES + GPU + OIDN",
+      "measured": "CYCLES / GPU (OPENIMAGEDENOISE, 16 spp)",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "Locked Hero Asset Loaded",
+      "target": "hero_char_v*_locked (>=50 bones)",
+      "measured": "heroes=['Brother_Root', 'Hero_Darkseid_Root'], bones=83",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "3D Elements ('The 3D Thing')",
+      "target": ">=2 elements, hold >=1.0s",
+      "measured": "8 elements: ['E7(2.0s)', 'E3(2.0s)', 'E4(30.0s)', 'E5(2.0s)', 'E5(2.0s)', 'E6(2.0s)', 'E8(2.0s)', 'E2(2.0s)']",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "Hero Grounding / Contact",
+      "target": "0 float/clip (>6cm)",
+      "measured": "0 issues",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "Beveled / Hero Scales",
+      "target": "0 distorted scales",
+      "measured": "0 meshes",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "Texture & Decal Integrity",
+      "target": "0 missing/blank",
+      "measured": "0 missing",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "PBR Material Detail",
+      "target": "0 flat plastic mats",
+      "measured": "0 flat mats",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "Lighting, Dual World & Bloom",
+      "target": ">=2 lights + World + Comp",
+      "measured": "7 lights, world=True, comp=True",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "Rig: IK + Poles + LIMIT_ROTATION",
+      "target": "all arms/legs/wrists, wrist fit <=25 mm",
+      "measured": "2 rigs, fit [1, 1] mm, 0 issues",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "Surface: Skin Bump / Env PBR Maps",
+      "target": "skin <=0.45, env = colour+normal+roughness",
+      "measured": "skin 0.35, env 47/47 textured",
+      "status": "PASS",
+      "fix": "-"
+    },
+    {
+      "check": "Scene Poly Budget",
+      "target": "<=1.2M polys",
+      "measured": "495,257 (max: Darkseid_Head=147,834)",
+      "status": "PASS",
+      "fix": "-"
+    }
+  ]
+}
