@@ -42,8 +42,8 @@ def glow(n, c, s):
     b.inputs["Base Color"].default_value = lin(c); b.inputs["Emission Color"].default_value = lin(c); b.inputs["Emission Strength"].default_value = s; return m
 
 
-M = dict(suit=mat("suit", "#10191d", .50, weave=.12), coat=mat("coat", "#0d4a4f", .48, sheen=.25, weave=.10), lining=mat("lining", "#5a2415", .55, sheen=.2),
-         bone=mat("bone", "#d9cdb4", .34, coat=.35, edge="#f6efdf"), copper=mat("copper", "#b5623a", .28, metal=1, edge="#f0a878"), boot=mat("boot", "#1b1614", .38, coat=.2),
+M = dict(suit=mat("suit", "#131c21", .52), coat=mat("coat", "#0a3a40", .46, sheen=.15), lining=mat("lining", "#5a2415", .55, sheen=.2),
+         bone=mat("bone", "#d9cdb4", .34, coat=.35, edge="#f6efdf"), copper=mat("copper", "#b5623a", .28, metal=1, edge="#f0a878"), boot=mat("boot", "#3a2117", .36, coat=.3),
          ember=glow("ember", "#ff8a1c", 14), sand=glow("sand", "#ffb347", 5))
 
 
@@ -107,34 +107,65 @@ def shell(n, keep, off, it=0):
     b.to_mesh(o.data); b.free(); return o
 
 
+def tree(o): b = bmesh.new(); b.from_mesh(o.data); return BVHTree.FromBMesh(b)
+def wrap(T, c, u, w, off, k=48, n=3):
+    """closed loop that hugs surface T: rays from c in the plane u,w, then smoothed"""
+    c, u, w = V(c), V(u), V(w); R = []
+    for t in circ(k): h = T.ray_cast(c, u * math.cos(t) + w * math.sin(t)); R.append(h[3] if h[0] else R[-1] if R else .06)
+    for _ in range(n): R = [(R[i - 1] + 2 * R[i] + R[(i + 1) % k]) / 4 for i in range(k)]
+    return [c + (u * math.cos(t) + w * math.sin(t)) * (r + off) for t, r in zip(circ(k), R)]
+
+
 # ---------------------------------------------------------------- body + fitted garments
 b = bmesh.new(); b.from_mesh(body.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5); b.to_mesh(body.data); b.free()
 S.view_layers[0].objects.active = body
 if body.data.has_custom_normals: bpy.ops.mesh.customdata_custom_splitnormals_clear()
 BC = [v.co.copy() for v in body.data.vertices]
-link(shell("Ovren_Coat", lambda c: .955 < c.z < 1.535 and abs(c.x) < .30, .016, 3), "coat", solid=.010, off=1, sub=2)
-link(shell("Ovren_Sash", lambda c: .985 < c.z < 1.085 and abs(c.x) < .30, .034, 4), "bone", solid=.012, off=1, sub=2)
+BT = tree(body)
+coat = link(shell("Ovren_Coat", lambda c: .955 < c.z < 1.535 and abs(c.x) < .30, .016, 3), "coat", solid=.010, off=1, sub=2); CT = tree(coat)
 link(shell("Ovren_Gauntlets", lambda c: .515 < abs(c.x) < .70 and c.z > 1.3, .013, 2), "bone", solid=.010, off=1, sub=2)
-link(shell("Ovren_Boots", lambda c: c.z < .47, .010, 1), "boot", solid=.008, off=1, sub=2)
-link(body, "suit", sub=2)
-for g, s in ((1, "l"), (-1, "r")):      # copper rings where garments end
-    for i, x in enumerate((.522, .605, .692)):
-        P = [c for c in BC if abs(c.x * g - x) < .02 and c.z > 1.3]; cy, cz = (sum(p[k] for p in P) / len(P) for k in (1, 2)); r = max(math.hypot(p.y - cy, p.z - cz) for p in P) + .020
-        link(weigh(tube(f"Ovren_Cuff_{s}{i}", [(x * g, cy + r * math.cos(t), cz + r * math.sin(t)) for t in circ(40)], .008, close=True), f"lowerarm_{s}"), "copper")
-    P = [c for c in BC if abs(c.z - .455) < .02 and c.x * g > 0]; cx, cy = (sum(p[k] for p in P) / len(P) for k in (0, 1)); r = max(math.hypot(p.x - cx, p.y - cy) for p in P) + .014
-    link(weigh(tube(f"Ovren_BootBand_{s}", [(cx + r * math.cos(t), cy + r * math.sin(t), .458) for t in circ(40)], .009, close=True), f"calf_{s}"), "copper")
+link(shell("Ovren_BootShaft", lambda c: .07 < c.z < .47, .012, 6), "boot", solid=.008, off=1, sub=2)
+X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+def mid(f): P = [c for c in BC if f(c)]; return [sum(p[k] for p in P) / len(P) for k in range(3)]
+for g, s in ((1, "l"), (-1, "r")):      # copper bands that hug the limb
+    for i, (x, o, b) in enumerate(((.520, .024, "lowerarm"), (.605, .025, "lowerarm"), (.694, .024, "lowerarm"), (.292, .028, "upperarm"))):
+        q = mid(lambda c: abs(c.x * g - x) < .02 and c.z > 1.3); link(weigh(tube(f"Ovren_Cuff_{s}{i}", wrap(BT, (x * g, q[1], q[2]), Y, Z, o), .0075, close=True), f"{b}_{s}"), "copper")
+    for i, (z, b) in enumerate(((.455, "calf"), (.120, "calf"))):
+        q = mid(lambda c: abs(c.z - z) < .02 and c.x * g > 0); link(weigh(tube(f"Ovren_BootBand_{s}{i}", wrap(BT, (q[0], q[1], z), X, Y, .022), .0085, close=True), f"{b}_{s}"), "copper")
+    rows = []                           # closed boot over the foot: no toes
+    for i in range(17):
+        t = i / 16; y = .160 - .335 * t; e = math.sqrt(max(0, 1 - abs(2 * t - 1) ** 5)); hw = (.046 + .013 * ss(.35, .75, t)) * e + .001; h = .020 + (.112 - .062 * ss(.30, .85, t)) * e
+        rows.append([V((.114 * g + hw * math.copysign(abs(math.cos(a)) ** .75, math.cos(a)), y, -.006 + h * max(0, .5 + .5 * math.copysign(abs(math.sin(a)) ** .6, math.sin(a))))) for a in circ(20)])
+    link(weigh(grid(f"Ovren_BootFoot_{s}", rows, True), lambda c, s=s: {f"foot_{s}": ss(-.09, -.03, c.y) + .001, f"ball_{s}": 1.001 - ss(-.09, -.03, c.y)}), "boot", sub=2)
+b = bmesh.new(); b.from_mesh(body.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < .085], context="VERTS"); b.to_mesh(body.data); b.free(); link(body, "suit", sub=2)
+# belt with copper edges, buckle, chest piping
+BELT = [(1.082, .020), (1.076, .030), (1.040, .033), (1.004, .034), (.998, .024)]; belt = [wrap(CT, (0, .02, z), X, Y, o, 64, 6) for z, o in BELT]; low = {"pelvis": .6, "spine_01": .4}
+link(weigh(grid("Ovren_Belt", belt, True), lambda c: low), "bone", solid=.006, sub=1)
+for i, r in enumerate((belt[0], belt[-1])): link(weigh(tube(f"Ovren_BeltEdge_{i}", r, .0055, 8, True), lambda c: low), "copper")
+def front(x, z, d): h = CT.ray_cast(V((x, -1, z)), V((0, 1, 0)))[0]; return h + V((0, -d, 0))
+by = min(p.y for r in belt for p in r) - .004
+link(weigh(tube("Ovren_Buckle", [(.040 * math.cos(t), by, 1.040 + .040 * math.sin(t)) for t in circ(40)], .008, 10, True), lambda c: low), "copper"); link(weigh(tube("Ovren_BuckleCore", [(.022 * math.cos(t), by - .002, 1.040 + .022 * math.sin(t)) for t in circ(32)], .0035, 8, True), lambda c: low), "ember")
+def chestw(c): q = ss(1.10, 1.36, c.z); return {"spine_01": max(0, 1 - 2 * q) + .001, "spine_02": 1 - abs(2 * q - 1), "spine_03": max(0, 2 * q - 1)}
+for g in (1, -1): link(weigh(tube(f"Ovren_Piping_{'l' if g > 0 else 'r'}", [front(g * (.030 + .055 * (i / 20) ** 1.6), 1.095 + .325 * i / 20, .013) for i in range(21)], .0042, 8), chestw), "copper")
 
 # ---------------------------------------------------------------- mask: smooth bone face, slanted ember eyes, one seam
-mask = shell("Ovren_Mask", lambda c: 1.595 < c.z < 1.80 and c.y < -.005, .016, 26); mask.vertex_groups.clear(); link(weigh(mask, "Head"), "bone", solid=.008, off=1, sub=2)
-b = bmesh.new(); b.from_mesh(mask.data); MT = BVHTree.FromBMesh(b)
+rows = []
+for r in range(25):                     # one smooth plate: rounded brow, tapering to a pointed chin
+    t = r / 24; z = 1.798 - .232 * t; w = .079 * min(1, .74 + 1.2 * t) * (1 - .62 * ss(.45, 1, t) ** 1.25); dp = .108 * (1 - .22 * (1 - ss(0, .28, t))) * (1 - .05 * ss(.75, 1, t)); row = []
+    for k in range(21): a = math.radians(-78 + 156 * k / 20); row.append(V((w * math.sin(a), .006 - dp * (.62 + .38 * math.cos(a)) + .010, z + .012 * (1 - t) * (math.cos(a) - 1) + .010 * t * (1 - math.cos(a)))))
+    rows.append(row)
+print("FACE_Y", round(min(c.y for c in BC if 1.58 < c.z < 1.79), 3), "MASK_Y", round(min(p.y for r in rows for p in r), 3))
+mask = grid("Ovren_Mask", rows); link(weigh(mask, "Head"), "bone", solid=.007, off=0, sub=2)
+link(weigh(tube("Ovren_MaskRim", [r[0] for r in rows] + rows[-1][1:-1] + [r[-1] for r in reversed(rows)] + rows[0][-2:0:-1], .0036, 8, True), "Head"), "copper")
+MT = tree(mask)
 def on(x, z, d): h = MT.ray_cast(V((x, -1, z)), V((0, 1, 0)))[0]; return (h if h else V((x, -.08, z))) + V((0, -d, 0))
 for g, s in ((1, "l"), (-1, "r")):
     rows = []
     for i in range(13):
         t = i / 12; x = g * (.013 + .043 * t); z = 1.688 + .020 * t ** 1.3; h = .0085 * math.sin(math.pi * (.10 + t * .86)) ** .7 * (1 - .35 * t)
-        rows.append([on(x, z + h * k, .0105) for k in (-1, -.5, 0, .5, 1)])
+        rows.append([on(x, z + h * k, .0065) for k in (-1, -.5, 0, .5, 1)])
     link(weigh(grid(f"Ovren_Eye_{s}", rows), "Head"), "ember", solid=.004)
-link(weigh(tube("Ovren_MaskSeam", [on(0, 1.667 - .0035 * i, .0098) for i in range(17)], lambda t: .0024 * (1 - .7 * t), 8), "Head"), "ember")
+link(weigh(tube("Ovren_MaskSeam", [on(0, 1.668 - .0055 * i, .0045) for i in range(17)], lambda t: .0024 * (1 - .7 * t), 8), "Head"), "ember")
 
 # ---------------------------------------------------------------- hood: cut from the head, drawn back into a point; cowl below
 hood = shell("Ovren_Hood", lambda c: c.z > 1.50 and abs(c.x) < .17, .038, 10); b = bmesh.new(); b.from_mesh(hood.data)
@@ -143,6 +174,8 @@ for v in b.verts:
     t = ss(1.70, 1.86, v.co.z); k = ss(-.02, .13, v.co.y); v.co.y += .055 * t * k; v.co.z += .045 * t * (.3 + k); v.co.x *= (1 - .30 * t * k) * (1 + .10 * (1 - ss(1.52, 1.62, v.co.z)))
 for _ in range(5): bmesh.ops.smooth_vert(b, verts=b.verts[:], factor=.4, use_axis_x=True, use_axis_y=True, use_axis_z=True)
 b.to_mesh(hood.data); b.free(); hood.vertex_groups.clear()
+for v in hood.data.vertices:           # drawn-back point, after the smoothing so it survives
+    t = ss(1.76, 1.87, v.co.z) * ss(.0, .16, v.co.y); v.co.y += .105 * t; v.co.z += .030 * t; v.co.x *= 1 - .45 * t
 link(weigh(hood, lambda c: {"Head": ss(1.52, 1.62, c.z) + .01, "spine_03": 1.01 - ss(1.52, 1.62, c.z)}), "coat", solid=.012, off=1, sub=2, m2="lining")
 for i, (z, rx, ry, r, tilt) in enumerate(((1.540, .118, .112, .030, .048), (1.505, .158, .135, .032, .054))):
     link(weigh(tube(f"Ovren_Cowl_{i}", [(rx * math.sin(t), .012 - ry * math.cos(t), z - tilt * math.cos(t) + .006 * math.sin(3 * t + i)) for t in circ(48)], r, 14, True), "spine_03"), "coat", sub=1)
@@ -171,7 +204,8 @@ for r in range(25):
 def capew(c): q = .45 * ss(0, 1, (1.35 - c.z) / .55); return {"spine_03": 1 - q, "pelvis": q}
 link(weigh(grid("Ovren_HalfCape", rows), capew), "coat", solid=.010, sub=2, m2="lining")
 link(weigh(tube("Ovren_CapeHem", rows[-1], .006, 8), capew), "copper")
-link(weigh(tube("Ovren_Clasp", [(.150 + .036 * math.cos(t), -.095 - .010 * math.sin(t), 1.440 + .036 * math.sin(t)) for t in circ(32)], .008, close=True), "spine_03"), "copper")
+Q = front(.128, 1.425, .020); link(weigh(tube("Ovren_Clasp", [Q + V((.034 * math.cos(t), .012 * math.cos(t), .034 * math.sin(t))) for t in circ(32)], .008, close=True), "spine_03"), "copper")
+link(weigh(tube("Ovren_ClaspCore", [Q + V((.014 * math.cos(t), .004 * math.cos(t), .014 * math.sin(t))) for t in circ(24)], .007, close=True), "spine_03"), "ember")
 
 # ---------------------------------------------------------------- right shoulder: four overlapping bone plates
 for i, w in enumerate(({"clavicle_r": .8, "upperarm_r": .2}, {"clavicle_r": .5, "upperarm_r": .5}, {"clavicle_r": .25, "upperarm_r": .75}, {"upperarm_r": 1})):
@@ -192,7 +226,7 @@ g0, g1 = math.radians(52), math.radians(338); arc = [g0 + (g1 - g0) * i / 90 for
 for n, r0, r1, m, th in (("Dial", HR - .030, HR, "copper", .016), ("DialInner", HR - .046, HR - .039, "ember", .006)):
     link(weigh(grid(f"Ovren_{n}", [[hp(a, r0), hp(a, r1)] for a in arc]), "spine_03"), m, solid=th, bevel=.003 if m == "copper" else 0)
 for i in range(12):
-    a = math.radians(i * 30 + 8); big = i % 3 == 0; L0, w = (.082, .030) if big else (.046, .018)
+    a = math.radians(i * 30 + 8); big = i % 3 == 0; L0, w = (.095, .085) if big else (.050, .055)
     if g0 < a < g1: link(weigh(mesh(f"Ovren_Ray_{i}", [hp(a - w, HR + .010), hp(a + w, HR + .010), hp(a, HR + .010 + L0)], [(0, 1, 2)]), "spine_03"), "bone" if big else "copper", solid=.014, bevel=.003)
 for i, (a, r, s) in enumerate(((2, .300, .024), (16, .318, .030), (33, .305, .021), (44, .335, .014))):      # loose pieces drifting in the gap
     a = math.radians(a); link(weigh(mesh(f"Ovren_Shard_{i}", [hp(a - .05, r - s), hp(a + .07, r - s * .4), hp(a + .03, r + s), hp(a - .06, r + s * .5)], [(0, 1, 2, 3)]), "spine_03"), "copper", solid=.013, bevel=.003)
