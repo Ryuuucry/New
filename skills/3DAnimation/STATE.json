@@ -2,8 +2,8 @@
   "skill_name": "3DAnimation",
   "hf_repo": "Ryuuxxz/colab-mcp-storage",
   "hf_prefix": "skills/3DAnimation",
-  "updated_utc": "2026-12-28T10:29:31Z",
-  "last_hf_sync_utc": "2026-12-28T10:29:31Z",
+  "updated_utc": "2026-12-29T08:22:26Z",
+  "last_hf_sync_utc": "2026-12-29T08:22:26Z",
   "recovered_from": "hf://datasets/Ryuuxxz/colab-mcp-storage/agy_cache/agy_workspace_backup.tar.gz",
   "ref_videos_hf": {
     "lucifer": "What If You Were Born as Lucifer Morningstar-.mp4",
@@ -31,10 +31,10 @@
   "character_status": "CLASSIC_BLUE_SMOOTHED_READY_FOR_REVIEW",
   "character_notes": "hero_char.blend = Thingiverse 3438672 (CC BY, credit JoshSTLsharer) via scripts/character_classic.py: cape removed, coloured, rigged on the same skeleton. Previous New 52 hero: archive_new52/hero_char.blend. Turnaround: checkpoints/sheets/classic_turnaround.jpg, poses: checkpoints/sheets/classic_poses.jpg Shoulders and arms smoothed 2026-12-28 with blend_muscles(); gauntlets kept (user decision). Previous version: archive_classic_v1/.",
   "rendered_frame_range": {
-    "done": 0,
+    "done": 900,
     "total": 900,
     "min_frame": 1,
-    "max_frame": 895,
+    "max_frame": 900,
     "chunks_synced": 15
   },
   "completed_artifacts": {

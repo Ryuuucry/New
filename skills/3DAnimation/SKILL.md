@@ -5,6 +5,8 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 
 # `3DAnimation` — Self-Improving Mythic/Cosmic 3D Animation Skill
 
+> **Commands for the current video: `HOW_TO_USE.md`.** Working files are `checkpoints/audio_final`, `checkpoints/frames_final`, `checkpoints/scene_final.blend`.
+
 > **Resuming? Read `HANDOFF.md` first:** current state, open question, next steps and the user's rules.
 
 > **Strict Isolation Rule:** This skill is completely standalone. Do NOT load or mix rules from legacy Shorts/stickman/Remotion/Three.js skills when working in `3DAnimation`.
@@ -40,6 +42,8 @@ description: Standalone, HF-resumable, self-improving Blender 5.2+ GPU workflow 
 - **Close-up the hands** (`middle_01_*` at ~1 m) for every fist pose; the 12-up stress sheet is too small to show a loose thumb.
 - **Big arms rule out crossed-arm poses:** `cross` clips the chest on this body; use `stance`.
 - **SFX come from the animation:** `play()` in the builder calls `mark(kind, frame)`; `timing_v3.py` turns those marks into layered sounds.
+
+- **A new hero in old cameras needs test stills, not only the gate.** The scene check passed 11 of 11 while a hand covered his face, a fist left the frame and a hand sank into the brother. Render two small frames per shot and look (`render_fast.py --frames 60,100,... --scale 40 --no-sync --frames-dir /tmp/stills`).
 
 ### RULE: beats first, on one frame timeline (from `12valor`, MIT, rules only; no Three.js, no browser, no 2D sprites)
 1. **Block before you pose.** Write `shots` and `beats` first. Each beat has an `action`, a `look` (what the eyes are on) and, when something happens to the character, a `react`. Shots and beats each cover every frame exactly once.
