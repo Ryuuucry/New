@@ -137,7 +137,10 @@ for g, s in ((1, "l"), (-1, "r")):      # copper bands that hug the limb
         t = i / 16; y = .160 - .335 * t; e = math.sqrt(max(0, 1 - abs(2 * t - 1) ** 5)); hw = (.046 + .013 * ss(.35, .75, t)) * e + .001; h = .020 + (.112 - .062 * ss(.30, .85, t)) * e
         rows.append([V((.114 * g + hw * math.copysign(abs(math.cos(a)) ** .75, math.cos(a)), y, -.006 + h * max(0, .5 + .5 * math.copysign(abs(math.sin(a)) ** .6, math.sin(a))))) for a in circ(20)])
     link(weigh(grid(f"Ovren_BootFoot_{s}", rows, True), lambda c, s=s: {f"foot_{s}": ss(-.09, -.03, c.y) + .001, f"ball_{s}": 1.001 - ss(-.09, -.03, c.y)}), "boot", sub=2)
-b = bmesh.new(); b.from_mesh(body.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < .085], context="VERTS"); b.to_mesh(body.data); b.free(); link(body, "suit", sub=2)
+b = bmesh.new(); b.from_mesh(body.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < .085], context="VERTS")
+for v in b.verts:                       # the head under the mask is never seen: flatten it so no nose or lips push through
+    if v.co.z > 1.57: v.co.y = max(v.co.y, -.052)
+b.to_mesh(body.data); b.free(); link(body, "suit", sub=2)
 # belt with copper edges, buckle, chest piping
 BELT = [(1.082, .020), (1.076, .030), (1.040, .033), (1.004, .034), (.998, .024)]; belt = [wrap(CT, (0, .02, z), X, Y, o, 64, 6) for z, o in BELT]; low = {"pelvis": .6, "spine_01": .4}
 link(weigh(grid("Ovren_Belt", belt, True), lambda c: low), "bone", solid=.006, sub=1)
@@ -187,7 +190,7 @@ for i, (a0, a1, zb) in enumerate(((-24, 24, .56), (30, 70, .40), (76, 122, .34),
     for r in range(15):
         t = r / 14; w = 1 - .52 * ss(.55, 1, t); z = 1.03 + (zb - 1.03) * t; row = []
         for k in range(11):
-            u = k / 10; a = math.radians((a0 + a1) / 2 + (u - .5) * (a1 - a0) * w); fl = .055 + .125 * t ** 1.15 + .010 * math.sin(u * math.pi * 3 + i) * t
+            u = k / 10; a = math.radians((a0 + a1) / 2 + (u - .5) * (a1 - a0) * w); fl = .026 + .154 * t ** .85 + .010 * math.sin(u * math.pi * 3 + i) * t
             row.append(V(((.150 + fl) * math.sin(a), .022 - (.112 + fl) * math.cos(a), z - .05 * t * (1 - abs(2 * u - 1)))))
         rows.append(row)
     link(weigh(grid(f"Ovren_Panel_{i}", rows), legw), "coat", solid=.009, sub=1, m2="lining")
