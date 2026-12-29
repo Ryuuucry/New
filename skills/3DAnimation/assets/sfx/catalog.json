@@ -1,0 +1,1475 @@
+{
+ "source": "FSD50K",
+ "clips": [
+  {
+   "id": "386203",
+   "role": "ratchet",
+   "file": "assets/sfx/fsd50k/ratchet_386203.wav",
+   "title": "Ratchet - Vlc - Tighten 1",
+   "uploader": "ldezem",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/386203/",
+   "sha256": "83c9c394a7bdc565ae0bd307e42d713ca086c67176e2f85161b9c90a95ec4c6c",
+   "seconds": 1.48,
+   "peak_db": -2.0,
+   "hits": [
+    [
+     0.0,
+     -1.2
+    ]
+   ]
+  },
+  {
+   "id": "412550",
+   "role": "cards",
+   "file": "assets/sfx/fsd50k/cards_412550.wav",
+   "title": "deck of cards.wav",
+   "uploader": "hmilleo",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/412550/",
+   "sha256": "07aaf25525f8651971f92e95b3ba4b67af2ec94691432d0147fda1da1d4717fa",
+   "seconds": 2.44,
+   "peak_db": -2.0,
+   "hits": [
+    [
+     0.22,
+     -17.6
+    ],
+    [
+     0.55,
+     -21.7
+    ],
+    [
+     1.47,
+     -20.2
+    ],
+    [
+     1.59,
+     -20.3
+    ],
+    [
+     1.96,
+     -2.8
+    ]
+   ]
+  },
+  {
+   "id": "174788",
+   "role": "stone",
+   "file": "assets/sfx/fsd50k/stone_174788.wav",
+   "title": "120114_04 stones drop bath.WAV",
+   "uploader": "toiletrolltube",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/174788/",
+   "sha256": "f52eb7863da3715449ce5a18d4bab1458448d9c7ebc8204d9ee4ea756eac32de",
+   "seconds": 2.26,
+   "peak_db": -4.6,
+   "hits": [
+    [
+     0.3,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "381156",
+   "role": "stone",
+   "file": "assets/sfx/fsd50k/stone_381156.wav",
+   "title": "Rock drop (edited).wav",
+   "uploader": "16coreyn",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/381156/",
+   "sha256": "2de9526a5053ebd36719ec0937cdeaa0a33bed6c078926ca6136c3b707beb1fa",
+   "seconds": 0.85,
+   "peak_db": 0.0,
+   "hits": [
+    [
+     0.17,
+     0.0
+    ],
+    [
+     0.31,
+     -9.2
+    ],
+    [
+     0.48,
+     -5.2
+    ],
+    [
+     0.76,
+     -19.6
+    ]
+   ]
+  },
+  {
+   "id": "174798",
+   "role": "stone",
+   "file": "assets/sfx/fsd50k/stone_174798.wav",
+   "title": "120115_04 stones drop bath.WAV",
+   "uploader": "toiletrolltube",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/174798/",
+   "sha256": "5bdc27ad43eb96a3404ab820895daba3547d277e8ab461dd12c70517fb70c269",
+   "seconds": 4.63,
+   "peak_db": -2.9,
+   "hits": [
+    [
+     0.18,
+     -17.1
+    ],
+    [
+     0.31,
+     0.0
+    ],
+    [
+     0.58,
+     -16.3
+    ],
+    [
+     2.49,
+     -22.8
+    ],
+    [
+     2.62,
+     -4.7
+    ]
+   ]
+  },
+  {
+   "id": "363114",
+   "role": "stone",
+   "file": "assets/sfx/fsd50k/stone_363114.wav",
+   "title": "Rock moving under waves",
+   "uploader": "FractalStudios",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/363114/",
+   "sha256": "6bfadf77665871d3f948a354b49dc4450f362d70de7dda153024ea0e8207c306",
+   "seconds": 5.23,
+   "peak_db": -12.5,
+   "hits": [
+    [
+     0.04,
+     0.0
+    ],
+    [
+     0.18,
+     -13.4
+    ],
+    [
+     1.1,
+     -3.0
+    ],
+    [
+     2.75,
+     -14.1
+    ],
+    [
+     3.39,
+     -17.2
+    ],
+    [
+     4.88,
+     -10.3
+    ],
+    [
+     5.0,
+     -10.3
+    ],
+    [
+     5.12,
+     -10.1
+    ]
+   ]
+  },
+  {
+   "id": "321143",
+   "role": "debris",
+   "file": "assets/sfx/fsd50k/debris_321143.wav",
+   "title": "Concrete and Glass breaking in dumpster",
+   "uploader": "rodincoil",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/321143/",
+   "sha256": "35264e41890a505826e3406fc4b8ff3fc3924de25fec6f9701ea4308434e3b11",
+   "seconds": 4.88,
+   "peak_db": -2.6,
+   "hits": [
+    [
+     0.01,
+     -0.0
+    ]
+   ]
+  },
+  {
+   "id": "132929",
+   "role": "debris",
+   "file": "assets/sfx/fsd50k/debris_132929.wav",
+   "title": "Explosion and Rubble/Debris",
+   "uploader": "CkSned",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/132929/",
+   "sha256": "c6c6e5d404b483506948399dc99028d734d6b7004452344e5c9e04a7f4969c23",
+   "seconds": 7.55,
+   "peak_db": 0.0,
+   "hits": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.64,
+     -8.5
+    ],
+    [
+     1.26,
+     -14.5
+    ],
+    [
+     3.43,
+     -12.7
+    ],
+    [
+     4.6,
+     -14.4
+    ],
+    [
+     4.87,
+     -14.3
+    ],
+    [
+     5.22,
+     -11.6
+    ],
+    [
+     5.34,
+     -12.1
+    ]
+   ]
+  },
+  {
+   "id": "367622",
+   "role": "debris",
+   "file": "assets/sfx/fsd50k/debris_367622.wav",
+   "title": "Explosion with Debris.wav",
+   "uploader": "FxKid2",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/367622/",
+   "sha256": "ab986d29c45fc2b60472d68f4022b46c07c865b4869947582e1d5529b8df9b3b",
+   "seconds": 5.11,
+   "peak_db": -1.7,
+   "hits": [
+    [
+     0.01,
+     0.0
+    ],
+    [
+     2.1,
+     -5.0
+    ],
+    [
+     3.07,
+     -12.1
+    ],
+    [
+     3.33,
+     -13.1
+    ],
+    [
+     3.51,
+     -7.3
+    ],
+    [
+     3.63,
+     -3.4
+    ],
+    [
+     4.09,
+     -9.7
+    ],
+    [
+     4.55,
+     -14.2
+    ]
+   ]
+  },
+  {
+   "id": "401609",
+   "role": "boom",
+   "file": "assets/sfx/fsd50k/boom_401609.wav",
+   "title": "Air Explosion.wav",
+   "uploader": "1histori",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/401609/",
+   "sha256": "eed4db75804feaf74b3774091f7fa9be5bfa93d4f37c6c96aba77bdc64a2328e",
+   "seconds": 2.05,
+   "peak_db": -1.1,
+   "hits": [
+    [
+     0.03,
+     -1.7
+    ]
+   ]
+  },
+  {
+   "id": "390155",
+   "role": "boom",
+   "file": "assets/sfx/fsd50k/boom_390155.wav",
+   "title": "BELLET_Blandine_2016_2017_Explosion.wav",
+   "uploader": "iut_Paris8",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/390155/",
+   "sha256": "0179ce37532d7226438beb8e430fa6a3fef4d3b70260422f514403ef24467b27",
+   "seconds": 16.21,
+   "peak_db": -4.3,
+   "hits": [
+    [
+     1.28,
+     -20.2
+    ],
+    [
+     2.19,
+     -20.1
+    ],
+    [
+     2.65,
+     -19.7
+    ],
+    [
+     5.91,
+     -20.1
+    ],
+    [
+     9.63,
+     -19.5
+    ],
+    [
+     9.81,
+     -10.0
+    ],
+    [
+     12.01,
+     -5.2
+    ],
+    [
+     12.32,
+     -6.2
+    ]
+   ]
+  },
+  {
+   "id": "332668",
+   "role": "thud",
+   "file": "assets/sfx/fsd50k/thud_332668.wav",
+   "title": "big thud2.wav",
+   "uploader": "Reitanna",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/332668/",
+   "sha256": "85f36de638843f09cc5d2a75ba1e6edb53a069c760f3ad446b0a24a124c96156",
+   "seconds": 0.51,
+   "peak_db": 0.0,
+   "hits": [
+    [
+     0.04,
+     0.0
+    ],
+    [
+     0.22,
+     -11.6
+    ]
+   ]
+  },
+  {
+   "id": "400997",
+   "role": "thud",
+   "file": "assets/sfx/fsd50k/thud_400997.wav",
+   "title": "Deep Thumps.wav",
+   "uploader": "eardeer",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/400997/",
+   "sha256": "5f7abce771e1e3c01651ef6bffae3eeac133164f6e9b07b404cf156cb5575884",
+   "seconds": 14.86,
+   "peak_db": 0.0,
+   "hits": [
+    [
+     3.25,
+     -3.1
+    ],
+    [
+     6.03,
+     -4.1
+    ],
+    [
+     8.78,
+     -2.2
+    ],
+    [
+     11.07,
+     0.0
+    ],
+    [
+     11.24,
+     -5.5
+    ],
+    [
+     13.52,
+     -1.2
+    ],
+    [
+     13.89,
+     -3.9
+    ],
+    [
+     14.02,
+     -4.2
+    ]
+   ]
+  },
+  {
+   "id": "156323",
+   "role": "rumble",
+   "file": "assets/sfx/fsd50k/rumble_156323.wav",
+   "title": "25-mehrumble.wav",
+   "uploader": "dayvonjersen",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/156323/",
+   "sha256": "139a1b23ffa6e898e648c89e5f1c4387b0d92eb2d9475f7bdd6d198dcff3539c",
+   "seconds": 11.21,
+   "peak_db": -6.4,
+   "hits": [
+    [
+     1.23,
+     0.0
+    ],
+    [
+     10.27,
+     -14.0
+    ]
+   ]
+  },
+  {
+   "id": "431390",
+   "role": "rumble",
+   "file": "assets/sfx/fsd50k/rumble_431390.wav",
+   "title": "Short Increasing Rumble",
+   "uploader": "epicdude959",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/431390/",
+   "sha256": "8a18deecf8aa213cbae0332a0e90cc75806c44312eb0385197481d1040b1dfb6",
+   "seconds": 2.96,
+   "peak_db": -0.0,
+   "hits": [
+    [
+     0.42,
+     -1.5
+    ],
+    [
+     0.54,
+     -1.9
+    ],
+    [
+     0.67,
+     -1.5
+    ],
+    [
+     0.81,
+     -3.1
+    ],
+    [
+     1.06,
+     -4.5
+    ],
+    [
+     1.25,
+     -2.0
+    ],
+    [
+     1.71,
+     -3.4
+    ],
+    [
+     2.04,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "386379",
+   "role": "fire",
+   "file": "assets/sfx/fsd50k/fire_386379.wav",
+   "title": "Torch - Ignite flame on",
+   "uploader": "ldezem",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/386379/",
+   "sha256": "d500f063c97c89dc9b4470a88b4a5de14cf5d456e9744cee6a46ebfa309ef371",
+   "seconds": 0.75,
+   "peak_db": -0.6,
+   "hits": [
+    [
+     0.01,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "386380",
+   "role": "fire",
+   "file": "assets/sfx/fsd50k/fire_386380.wav",
+   "title": "Torch - Ignite flame bang",
+   "uploader": "ldezem",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/386380/",
+   "sha256": "ead5645ca7bbd21caae69479cff7a5504ad99c40481de2145d7ed37437ac0876",
+   "seconds": 0.75,
+   "peak_db": 0.0,
+   "hits": [
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "387924",
+   "role": "fire",
+   "file": "assets/sfx/fsd50k/fire_387924.wav",
+   "title": "Fire -massive no cracking.wav",
+   "uploader": "Aegersum",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/387924/",
+   "sha256": "858ab4364affbe54c60e8d958e4707d534e1cd18be377d1683abeafefd5fabeb",
+   "seconds": 20.14,
+   "peak_db": -2.3,
+   "hits": [
+    [
+     0.34,
+     -2.5
+    ],
+    [
+     7.51,
+     -2.6
+    ],
+    [
+     8.18,
+     -2.1
+    ],
+    [
+     8.52,
+     -2.2
+    ],
+    [
+     10.82,
+     -2.9
+    ],
+    [
+     11.2,
+     -2.7
+    ],
+    [
+     15.99,
+     -2.7
+    ],
+    [
+     17.28,
+     -1.8
+    ]
+   ]
+  },
+  {
+   "id": "395883",
+   "role": "fire",
+   "file": "assets/sfx/fsd50k/fire_395883.wav",
+   "title": "flame in furnace.wav",
+   "uploader": "jokallset",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/395883/",
+   "sha256": "91f66a555720faae178f5ea7ab0dfea9091a10fda103720317ec6e18e49dfaad",
+   "seconds": 14.5,
+   "peak_db": -4.5,
+   "hits": [
+    [
+     0.0,
+     -7.7
+    ],
+    [
+     13.56,
+     -7.7
+    ]
+   ]
+  },
+  {
+   "id": "402262",
+   "role": "whoosh",
+   "file": "assets/sfx/fsd50k/whoosh_402262.wav",
+   "title": "Live Swoosh_28.wav",
+   "uploader": "s-cheremisinov",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/402262/",
+   "sha256": "efe2b82f8fecfe9c5165560aaeb27b2474d5edda6e91ecb15f432acfbba8b8f0",
+   "seconds": 0.45,
+   "peak_db": -4.4,
+   "hits": [
+    [
+     0.09,
+     -1.2
+    ]
+   ]
+  },
+  {
+   "id": "394099",
+   "role": "whoosh",
+   "file": "assets/sfx/fsd50k/whoosh_394099.wav",
+   "title": "Whip Crack Swish",
+   "uploader": "deleted_user_6479820",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/394099/",
+   "sha256": "d6a24621cbef763e06667f43708c496aac57132c632ff873aef1299906ffc35b",
+   "seconds": 1.89,
+   "peak_db": -11.4,
+   "hits": [
+    [
+     0.09,
+     -3.2
+    ]
+   ]
+  },
+  {
+   "id": "394103",
+   "role": "whoosh",
+   "file": "assets/sfx/fsd50k/whoosh_394103.wav",
+   "title": "Multi- Swish",
+   "uploader": "deleted_user_6479820",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/394103/",
+   "sha256": "d957a585c7b04cff1cd858e785eed7fbc0015d7938f5345df6e8092bf9ff83ce",
+   "seconds": 1.1,
+   "peak_db": -9.0,
+   "hits": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.24,
+     -3.7
+    ],
+    [
+     0.44,
+     -7.2
+    ],
+    [
+     0.9,
+     -1.9
+    ]
+   ]
+  },
+  {
+   "id": "402657",
+   "role": "whoosh",
+   "file": "assets/sfx/fsd50k/whoosh_402657.wav",
+   "title": "Swish Toss",
+   "uploader": "deleted_user_6479820",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/402657/",
+   "sha256": "a7528fe3635b87e1aac50a4569cdee540db36771b9bc1269e807364f09e59eb6",
+   "seconds": 0.31,
+   "peak_db": -22.9,
+   "hits": [
+    [
+     0.09,
+     -3.1
+    ]
+   ]
+  },
+  {
+   "id": "392404",
+   "role": "whoosh",
+   "file": "assets/sfx/fsd50k/whoosh_392404.wav",
+   "title": "RavenWhoosh1a.wav",
+   "uploader": "AlanCat",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/392404/",
+   "sha256": "b7f951efc48c6cbfeb36959b5a907ea1c72a6776fa59b6ae571ea8ca697d3245",
+   "seconds": 11.71,
+   "peak_db": -12.0,
+   "hits": [
+    [
+     1.58,
+     -7.4
+    ],
+    [
+     4.39,
+     -6.3
+    ],
+    [
+     8.9,
+     -5.5
+    ],
+    [
+     9.05,
+     -7.3
+    ],
+    [
+     9.27,
+     -3.2
+    ],
+    [
+     9.73,
+     -4.8
+    ],
+    [
+     9.93,
+     0.0
+    ],
+    [
+     10.17,
+     -8.5
+    ]
+   ]
+  },
+  {
+   "id": "396429",
+   "role": "cloth",
+   "file": "assets/sfx/fsd50k/cloth_396429.wav",
+   "title": "ClothingEquip.mp3",
+   "uploader": "SoundEffEcks",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/396429/",
+   "sha256": "7dab81ee30edd7e526cfeeaa26171cae3954715dfd69f18aba3cdb435115e5cf",
+   "seconds": 1.8,
+   "peak_db": 0.0,
+   "hits": [
+    [
+     0.37,
+     -11.8
+    ],
+    [
+     0.53,
+     -9.8
+    ],
+    [
+     0.66,
+     -11.5
+    ],
+    [
+     0.8,
+     -10.2
+    ],
+    [
+     1.41,
+     -15.1
+    ],
+    [
+     1.6,
+     -19.0
+    ]
+   ]
+  },
+  {
+   "id": "381656",
+   "role": "cloth",
+   "file": "assets/sfx/fsd50k/cloth_381656.wav",
+   "title": "obl\u00e9k\u00e1n\u00ed a svl\u00e9k\u00e1n\u00ed bundy - dressing and undressing jackets.wav",
+   "uploader": "13FPanska_Prochazkova_Lucie",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/381656/",
+   "sha256": "bd623150bf3e216bb978f7eb977523bf3aaa2f917e5dfddc1acbbe64e5cabd2e",
+   "seconds": 27.78,
+   "peak_db": -7.5,
+   "hits": [
+    [
+     6.6,
+     0.0
+    ],
+    [
+     7.0,
+     -7.4
+    ],
+    [
+     12.51,
+     -17.2
+    ],
+    [
+     18.44,
+     -16.7
+    ],
+    [
+     19.02,
+     -17.4
+    ],
+    [
+     21.96,
+     -6.3
+    ],
+    [
+     23.41,
+     -14.4
+    ],
+    [
+     23.53,
+     -4.9
+    ]
+   ]
+  },
+  {
+   "id": "422756",
+   "role": "step",
+   "file": "assets/sfx/fsd50k/step_422756.wav",
+   "title": "Footsteps_Stone_2.wav",
+   "uploader": "KieranKeegan",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/422756/",
+   "sha256": "a7a3db5175a729b23bdbed8e580b1b74db82833f5d8822cf74688c8f0282fd25",
+   "seconds": 0.6,
+   "peak_db": -7.6,
+   "hits": [
+    [
+     0.04,
+     0.0
+    ],
+    [
+     0.52,
+     -1.6
+    ]
+   ]
+  },
+  {
+   "id": "422762",
+   "role": "step",
+   "file": "assets/sfx/fsd50k/step_422762.wav",
+   "title": "Footsteps_Stone_4.wav",
+   "uploader": "KieranKeegan",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/422762/",
+   "sha256": "0ea26062fe139ecf72835b456f87b2ba2e8f5dfcb688a99353caac783946e136",
+   "seconds": 0.45,
+   "peak_db": -6.5,
+   "hits": [
+    [
+     0.04,
+     0.0
+    ],
+    [
+     0.37,
+     -8.7
+    ]
+   ]
+  },
+  {
+   "id": "386113",
+   "role": "metal",
+   "file": "assets/sfx/fsd50k/metal_386113.wav",
+   "title": "Anvil - Lokomo 125 kg - Hammer on 3mm steel 1 time short",
+   "uploader": "ldezem",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/386113/",
+   "sha256": "fc6c28f8d92680e4dce3e55d39c17f5ce0b8cb842177dff6a80d769339b6e3d6",
+   "seconds": 0.75,
+   "peak_db": -0.4,
+   "hits": [
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "386117",
+   "role": "metal",
+   "file": "assets/sfx/fsd50k/metal_386117.wav",
+   "title": "Anvil - Lokomo A 100 kg - Forging hot steel 1 time short",
+   "uploader": "ldezem",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/386117/",
+   "sha256": "d170af84b125a6cf420b7d3dd673f7c893e3400f1e46b11cb88a8ce419c72d42",
+   "seconds": 0.75,
+   "peak_db": -0.5,
+   "hits": [
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "431156",
+   "role": "metal",
+   "file": "assets/sfx/fsd50k/metal_431156.wav",
+   "title": "Rattling_chain_necklace_01.wav",
+   "uploader": "_Stregone_",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/431156/",
+   "sha256": "bc1d50cd9cad92aeff0056e1c13eeba98aa509d5ae8e3e0a0280db7f9e08f327",
+   "seconds": 5.77,
+   "peak_db": -2.7,
+   "hits": [
+    [
+     0.1,
+     -6.0
+    ],
+    [
+     0.41,
+     -5.7
+    ],
+    [
+     0.64,
+     -8.6
+    ],
+    [
+     1.32,
+     -3.0
+    ],
+    [
+     1.57,
+     -10.3
+    ],
+    [
+     3.32,
+     -6.3
+    ],
+    [
+     3.69,
+     -8.7
+    ],
+    [
+     5.04,
+     -7.8
+    ]
+   ]
+  },
+  {
+   "id": "392070",
+   "role": "metal",
+   "file": "assets/sfx/fsd50k/metal_392070.wav",
+   "title": "METAL SFX & FOLEY, light metal tap with reverb (empty canister hit with a coin).wav",
+   "uploader": "Alexbuk",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/392070/",
+   "sha256": "4ea833f3f10f0fb78fc1488de19a7303f845bf8289491e8dc1a791dca719cd4a",
+   "seconds": 8.68,
+   "peak_db": 0.0,
+   "hits": [
+    [
+     1.26,
+     -1.6
+    ],
+    [
+     1.88,
+     -1.7
+    ],
+    [
+     2.16,
+     -3.7
+    ],
+    [
+     2.46,
+     -2.3
+    ],
+    [
+     2.8,
+     -2.2
+    ],
+    [
+     4.5,
+     -2.6
+    ],
+    [
+     6.62,
+     -2.6
+    ],
+    [
+     7.98,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "424136",
+   "role": "thunder",
+   "file": "assets/sfx/fsd50k/thunder_424136.wav",
+   "title": "BIG THUNDER recorded in stereo with rain fall and lightning",
+   "uploader": "rcroller",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/424136/",
+   "sha256": "a27bc12e68cc84aaae8fb4f62c89ec78bcd2284f475fd49109888860ccf754b1",
+   "seconds": 18.19,
+   "peak_db": -0.4,
+   "hits": [
+    [
+     0.15,
+     -5.1
+    ],
+    [
+     2.77,
+     -7.0
+    ],
+    [
+     4.48,
+     -8.3
+    ],
+    [
+     5.66,
+     -5.5
+    ],
+    [
+     5.8,
+     -2.8
+    ],
+    [
+     6.04,
+     -10.1
+    ],
+    [
+     6.29,
+     -3.5
+    ],
+    [
+     7.24,
+     -3.7
+    ]
+   ]
+  },
+  {
+   "id": "394071",
+   "role": "thunder",
+   "file": "assets/sfx/fsd50k/thunder_394071.wav",
+   "title": "thunder1.aif",
+   "uploader": "sophoclesarvanitis",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/394071/",
+   "sha256": "1d413f90ae14173a73d8feb9feea98aec408e80c004db6cead05149c49f05756",
+   "seconds": 21.38,
+   "peak_db": -3.9,
+   "hits": [
+    [
+     2.18,
+     -11.2
+    ],
+    [
+     2.44,
+     -10.3
+    ],
+    [
+     2.6,
+     -5.7
+    ],
+    [
+     2.87,
+     -3.6
+    ],
+    [
+     3.73,
+     -1.4
+    ],
+    [
+     4.43,
+     -8.1
+    ],
+    [
+     5.14,
+     -11.8
+    ],
+    [
+     9.85,
+     -10.3
+    ]
+   ]
+  },
+  {
+   "id": "396240",
+   "role": "electric",
+   "file": "assets/sfx/fsd50k/electric_396240.wav",
+   "title": "Welding_Electric Sparks.wav",
+   "uploader": "weaveofkev",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/396240/",
+   "sha256": "999ba6467b1944bc8fd9f5cc18ae6d328338e7705f2d5930d97fd81887f25388",
+   "seconds": 4.5,
+   "peak_db": -1.8,
+   "hits": [
+    [
+     0.3,
+     -7.4
+    ],
+    [
+     0.43,
+     -7.4
+    ],
+    [
+     0.59,
+     -8.5
+    ],
+    [
+     0.76,
+     0.0
+    ],
+    [
+     1.06,
+     -2.5
+    ],
+    [
+     1.99,
+     -6.6
+    ],
+    [
+     2.28,
+     -8.3
+    ],
+    [
+     3.07,
+     -7.5
+    ]
+   ]
+  },
+  {
+   "id": "22033",
+   "role": "electric",
+   "file": "assets/sfx/fsd50k/electric_22033.wav",
+   "title": "big_lightning_with_dc_spike_reverse.wav",
+   "uploader": "Ionizing",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/22033/",
+   "sha256": "1df7b2920443bdb643ccae6c97f81f4e6491a5503f92c14a12be77977bd63f14",
+   "seconds": 29.87,
+   "peak_db": 0.0,
+   "hits": [
+    [
+     1.06,
+     -0.5
+    ],
+    [
+     2.37,
+     -3.0
+    ],
+    [
+     2.72,
+     -1.0
+    ],
+    [
+     3.6,
+     -2.9
+    ],
+    [
+     3.93,
+     -4.6
+    ],
+    [
+     27.13,
+     -1.6
+    ],
+    [
+     27.25,
+     -0.1
+    ],
+    [
+     29.26,
+     -4.7
+    ]
+   ]
+  },
+  {
+   "id": "153401",
+   "role": "riser",
+   "file": "assets/sfx/fsd50k/riser_153401.wav",
+   "title": "CYMBAL_crescendo1secpeak2MS.WAV",
+   "uploader": "stomachache",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/153401/",
+   "sha256": "5a9ba1faf567c00d55be07c619331de0bf472b4a8cee9ff10b048e9c2af5febf",
+   "seconds": 3.51,
+   "peak_db": -15.9,
+   "hits": [
+    [
+     0.08,
+     -16.2
+    ],
+    [
+     0.45,
+     -5.5
+    ]
+   ]
+  },
+  {
+   "id": "428611",
+   "role": "riser",
+   "file": "assets/sfx/fsd50k/riser_428611.wav",
+   "title": "Timpani Roll kevinsticks.aif",
+   "uploader": "hallkev",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/428611/",
+   "sha256": "c0fb2292e5b0db4a1292c1517b2c6ce947afd66c6f0928cf5222973e693fb5a2",
+   "seconds": 16.34,
+   "peak_db": -0.1,
+   "hits": [
+    [
+     1.0,
+     -1.0
+    ],
+    [
+     2.95,
+     -11.4
+    ],
+    [
+     6.78,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "373939",
+   "role": "riser",
+   "file": "assets/sfx/fsd50k/riser_373939.wav",
+   "title": "Timpani - rolls - C#3 (Timpani3_Roll_v3_rr1_Sum.wav)",
+   "uploader": "Samulis",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/373939/",
+   "sha256": "2a51c1f1b33f113ae07bc46a8f85a115c0207872245db4acbbdd4948e94af7b6",
+   "seconds": 24.6,
+   "peak_db": -24.6,
+   "hits": [
+    [
+     0.32,
+     -0.9
+    ],
+    [
+     0.72,
+     -0.2
+    ],
+    [
+     0.89,
+     -2.9
+    ],
+    [
+     1.11,
+     -2.6
+    ],
+    [
+     1.35,
+     -1.8
+    ],
+    [
+     2.41,
+     -1.8
+    ],
+    [
+     2.56,
+     -2.4
+    ],
+    [
+     4.01,
+     -3.2
+    ]
+   ]
+  },
+  {
+   "id": "373914",
+   "role": "drum",
+   "file": "assets/sfx/fsd50k/drum_373914.wav",
+   "title": "Timpani - F2 (Timpani1_Hit_v3_rr1_Sum.wav)",
+   "uploader": "Samulis",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/373914/",
+   "sha256": "ac4ba5f9c43d5a4d32b8431646d57c9dd2aaf3ae65c83a2ad9810623522d8d0d",
+   "seconds": 9.08,
+   "peak_db": -35.6,
+   "hits": [
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "375530",
+   "role": "drum",
+   "file": "assets/sfx/fsd50k/drum_375530.wav",
+   "title": "Gong (gong_hit_ff.wav)",
+   "uploader": "Samulis",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/375530/",
+   "sha256": "c7f6d4cde4c29789262eef2ab9152bb888b64bf72fe877ef22b94f56b7cbbe6e",
+   "seconds": 27.51,
+   "peak_db": -14.2,
+   "hits": [
+    [
+     0.1,
+     -3.1
+    ]
+   ]
+  },
+  {
+   "id": "389804",
+   "role": "glass",
+   "file": "assets/sfx/fsd50k/glass_389804.wav",
+   "title": "Shattering Glass.wav",
+   "uploader": "krnash",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/389804/",
+   "sha256": "dabd0411d078a6da7f999a9ce8587a0f3b0cd1c19030208ae63396607b2d259f",
+   "seconds": 1.0,
+   "peak_db": -5.7,
+   "hits": [
+    [
+     0.31,
+     0.0
+    ],
+    [
+     0.48,
+     -6.6
+    ],
+    [
+     0.62,
+     -22.9
+    ]
+   ]
+  },
+  {
+   "id": "395423",
+   "role": "crack",
+   "file": "assets/sfx/fsd50k/crack_395423.wav",
+   "title": "Bone break/crack 4",
+   "uploader": "ihitokage",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/395423/",
+   "sha256": "be913820a104ec389db9a2bdee4585a57a97a3e63515d13360df9d462db14292",
+   "seconds": 0.53,
+   "peak_db": -9.1,
+   "hits": [
+    [
+     0.0,
+     -22.7
+    ],
+    [
+     0.13,
+     -13.9
+    ],
+    [
+     0.27,
+     -10.1
+    ],
+    [
+     0.41,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "400653",
+   "role": "crack",
+   "file": "assets/sfx/fsd50k/crack_400653.wav",
+   "title": "Wood panel small snap crack prise",
+   "uploader": "LampEight",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/400653/",
+   "sha256": "8aab9cbc05979adbd7e8643c6c13066df37974a2283281b817b340910bbcbbd6",
+   "seconds": 11.72,
+   "peak_db": -5.4,
+   "hits": [
+    [
+     0.15,
+     -8.4
+    ],
+    [
+     0.37,
+     0.0
+    ],
+    [
+     1.32,
+     -7.2
+    ],
+    [
+     5.83,
+     -6.5
+    ],
+    [
+     6.23,
+     -4.8
+    ],
+    [
+     8.41,
+     -7.1
+    ],
+    [
+     9.42,
+     -6.3
+    ],
+    [
+     10.6,
+     -6.3
+    ]
+   ]
+  },
+  {
+   "id": "394226",
+   "role": "choir",
+   "file": "assets/sfx/fsd50k/choir_394226.wav",
+   "title": "Haaaa Epiphany Choir",
+   "uploader": "daalvinz",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/394226/",
+   "sha256": "5ed9d091fea9aeb9982de06d78413603a97ffedaf662eb73ce20674ef2158d9a",
+   "seconds": 4.0,
+   "peak_db": -1.6,
+   "hits": [
+    [
+     0.51,
+     -17.2
+    ]
+   ]
+  },
+  {
+   "id": "274121",
+   "role": "choir",
+   "file": "assets/sfx/fsd50k/choir_274121.wav",
+   "title": "Choir of Voices - Single Chord",
+   "uploader": "bone666138",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/274121/",
+   "sha256": "73ec9831d2db2239e37be7e7b1ace6fa32911e39145cd182a999895a206fafd9",
+   "seconds": 6.3,
+   "peak_db": -11.9,
+   "hits": [
+    [
+     0.26,
+     -16.0
+    ],
+    [
+     0.39,
+     -5.6
+    ]
+   ]
+  },
+  {
+   "id": "372862",
+   "role": "strings",
+   "file": "assets/sfx/fsd50k/strings_372862.wav",
+   "title": "Cello Section - tremolo - E#3 (trem_F2_v2_1.wav)",
+   "uploader": "Samulis",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://freesound.org/s/372862/",
+   "sha256": "8b38a2362a44a13454e00440a28de9f4fc3760275a1c255c81c606342e717315",
+   "seconds": 6.82,
+   "peak_db": -6.5,
+   "hits": [
+    [
+     0.03,
+     -10.8
+    ],
+    [
+     1.88,
+     -5.9
+    ],
+    [
+     2.23,
+     -7.0
+    ],
+    [
+     3.94,
+     -5.2
+    ],
+    [
+     5.24,
+     -6.1
+    ]
+   ]
+  }
+ ]
+}

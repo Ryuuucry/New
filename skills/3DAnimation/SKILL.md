@@ -68,6 +68,9 @@ Keep them simpler than the hero: satin (roughness 0.45-0.60), no bump, no textur
 ### RULE: every finished video gets its post text
 Follow `references/posting.md` and write `renders/<video name>.post.md`: 3 titles, description with credits, hashtags, tags, pinned comment, cover time, TikTok/Reels caption. Take the credits from `references/ASSET_SOURCES.md`. A video is not finished without it.
 
+### RULE: recorded sound effects, not formulas
+Use `mix3 --real CUES.json` with clips from `assets/sfx/catalog.json` (see `assets/sfx/README.md`). After each mix, transcribe it and compare with the script: every word must still be recognised. The music bed is still synthetic.
+
 ### RULE: ASSET-FIRST (never build from scratch by default)
 1. Before writing ANY custom mesh code for a character, prop, or world piece, search for an existing CC0 / public-domain model, material or HDRI: Poly Haven, Sketchfab (`license=cc0`), Quaternius, ambientCG, NASA 3D, Smithsonian, OpenGameArt, Blender Studio.
 2. Fetch the closest match, look at it, then reshape or retexture it. Build custom parts only where nothing close exists, and write down what was searched and why it was rejected.

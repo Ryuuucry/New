@@ -2,8 +2,8 @@
   "skill_name": "3DAnimation",
   "hf_repo": "Ryuuxxz/colab-mcp-storage",
   "hf_prefix": "skills/3DAnimation",
-  "updated_utc": "2026-12-29T08:22:26Z",
-  "last_hf_sync_utc": "2026-12-29T08:22:26Z",
+  "updated_utc": "2026-12-29T15:16:25Z",
+  "last_hf_sync_utc": "2026-12-29T15:16:25Z",
   "recovered_from": "hf://datasets/Ryuuxxz/colab-mcp-storage/agy_cache/agy_workspace_backup.tar.gz",
   "ref_videos_hf": {
     "lucifer": "What If You Were Born as Lucifer Morningstar-.mp4",
@@ -104,7 +104,7 @@
     }
   },
   "preview_v2_path": "renders/preview_30s_v2.mp4",
-  "next_step": "User decides on references/FULL_UPGRADE_AUDIT.md. After a yes: step 1, real sound and music on the finished picture. No render before the test stills are approved. NPC pack still waits for approval.",
+  "next_step": "User listens to renders/preview_30s_sfx_v2.mp4 and picks old or new mix. OpenRouter listening still open (key missing). Then: real music bed, then step 2 of references/FULL_UPGRADE_AUDIT.md. No render before approved test stills.",
   "v3_metrics": {
     "checker": "17 PASS / 1 WARN (bloom halo 1.27 vs 1.35) / 0 FAIL",
     "render": "4 workers, 810 frames, 31.2 min, 2.31 s/frame, peak VRAM 5535 MB, peak RAM 4740 MB, GPU 50% average",
@@ -197,5 +197,16 @@
       "opengameart.org (user downloads by hand)"
     ],
     "rendered": false
+  },
+  "audio_sfx_v2": {
+    "mix": "checkpoints/mix_30s_sfx_v2.wav",
+    "video": "renders/preview_30s_sfx_v2.mp4",
+    "catalog": "assets/sfx/catalog.json",
+    "synthetic_sfx_layers": 0,
+    "music_bed": "still synthetic drone and pulse",
+    "lufs": -14.8,
+    "true_peak": -1.2,
+    "openrouter_listening": "NOT DONE: no OPENROUTER key",
+    "human_listen": "pending"
   }
 }

@@ -212,13 +212,44 @@ def L_swellup(d=.9, f=73.4): t = tt(d); u = t / d; return fade((sum(np.sin(2 * n
 LAY = dict(sub=(L_sub, .62), mid=(L_mid, .34), tick=(L_tick, .20), tail=(L_tail, .22), gravel=(L_gravel, .22), cloth=(L_cloth, .10), armor=(L_armor, .07), creak=(L_creak, .08), swellup=(L_swellup, .30), **SYN)
 
 
+def real_fx(cues, N):
+    """Recorded clips only (assets/sfx/catalog.json). A missing file stops the mix: there is no synthetic fallback."""
+    root = Path(__file__).resolve().parent.parent; cat = {c["id"]: c for c in json.loads((root / "assets/sfx/catalog.json").read_text())["clips"]}; cache = {}; fx = np.zeros((N, 2)); used = []
+    for c in cues:
+        k = c["id"]
+        if k not in cache: cache[k] = load(root / cat[k]["file"])
+        pit = c.get("pit", 1); need = int(c["d"] * SR); y = cache[k][int(c["ss"] * SR):]
+        if c.get("end") and not c.get("rev") and not c.get("raw"):                    # riser: stop at the loudest point of the clip
+            e = np.convolve(np.abs(cache[k]), np.ones(960) / 960, "same"); q = int(np.argmax(e)); y = cache[k][max(0, q - int(need * pit)):q]
+        elif not c.get("raw"):                                                         # hit: put the attack exactly on the frame
+            h = np.abs(y[:int(.12 * SR)]); y = y[max(0, int(np.argmax(h > .3 * h.max())) - int(.002 * SR)):]
+        y = y[:int(need * pit)]
+        if len(y) < 100: raise SystemExit(f"empty cue {c}")
+        if pit != 1: y = np.interp(np.arange(0, len(y) - 1, pit), np.arange(len(y)), y)
+        if c.get("rev"): y = y[::-1]
+        y = y - y.mean()
+        for kind, f in (("high", c.get("hp")), ("low", c.get("lp"))):
+            if f: y = signal.sosfilt(signal.butter(2, f, kind, fs=SR, output="sos"), y)
+        rise = c.get("end"); y = fade(y, min(c.get("atk", len(y) / SR * .7 if rise else .0015), len(y) / SR * .9), min(c.get("rel", .012 if rise else min(.4, len(y) / SR * .45)), len(y) / SR * .9)); y *= c["g"] / (np.abs(y).max() + 1e-9)
+        i = int(c["t"] * SR) - (len(y) if rise else 0)
+        if i < 0: y = y[-i:]; i = 0
+        y = y[:max(0, N - i)]; p = np.linspace(c["pan"], c.get("pan2", c["pan"]), len(y)); fx[i:i + len(y), 0] += y * np.cos((p + 1) * np.pi / 4) * 1.3; fx[i:i + len(y), 1] += y * np.sin((p + 1) * np.pi / 4) * 1.3; used.append(cat[k]["file"])
+    r = np.random.default_rng(3); L = int(.5 * SR); u = np.arange(L) / SR                  # one shared stone-hall space for every clip, different left and right
+    for ch in (0, 1):
+        ir = signal.sosfilt(signal.butter(2, [220, 4200], "band", fs=SR, output="sos"), r.standard_normal(L) * np.exp(-u * 11) * (u > .012)); ir /= np.sqrt((ir ** 2).sum()); fx[:, ch] += .16 * signal.fftconvolve(fx.mean(1), ir)[:N]
+    return fx, sorted(set(used))
+
+
 def cmd_mix3(a):
     """VO | SFX layers with moving pan | drone + pulse arc | pre-impact dips | two-pass linear loudnorm"""
     W = Path(a.work); T = json.loads((W / "timeline.json").read_text()); C = json.loads((W / "sfx_markers.json").read_text()); D = C["duration"]; N = int(D * SR); vo = np.zeros(N); fx = np.zeros((N, 2)); n15 = int(.015 * SR); t = np.arange(N) / SR
     for L in T["lines"]:
         x = load(L["wav"]); x[:n15] *= np.linspace(0, 1, n15); x[-n15:] *= np.linspace(1, 0, n15); i = int(L["start"] * SR); x = x[:N - i]; vo[i:i + len(x)] += x * 10 ** (C.get("vo_arc", {}).get(L["id"], 0) / 20)
     vo *= .16 / np.sqrt(np.mean(vo[np.abs(vo) > .01] ** 2)); peak_ev = np.zeros(N)
-    for c in C["layers"]:
+    real = getattr(a, "real", None); files = []
+    if real:
+        C["layers"] = json.loads(Path(real).read_text())["cues"]; fx, files = real_fx(C["layers"], N)
+    for c in [] if real else C["layers"]:
         f, g = LAY[c["layer"]]; x = f(*c.get("a", [])); x = x / (np.max(np.abs(x)) + 1e-9) * g * c.get("g", 1); i = int(c["t"] * SR)
         if i < 0: x = x[-i:]; i = 0
         x = x[:max(0, N - i)]; p0 = c.get("pan", 0); p = np.linspace(p0, c.get("pan_to", p0), len(x)); fx[i:i + len(x), 0] += x * np.cos((p + 1) * np.pi / 4) * 1.3; fx[i:i + len(x), 1] += x * np.sin((p + 1) * np.pi / 4) * 1.3
@@ -235,25 +266,31 @@ def cmd_mix3(a):
                 for ch in (0, 1): q = f * (1 + (.002 if ch else -.002) * (k + 1)); pad[i:j, ch] += e * (np.sin(2 * np.pi * q * u + ch * 1.7 * k) + .35 * np.sin(4 * np.pi * q * u) + .12 * np.sin(6 * np.pi * q * u)) / (k + 1.5)
         pad = signal.sosfilt(signal.butter(2, 1400, "low", fs=SR, output="sos"), pad, axis=0); bed += pad * (.026 / (np.sqrt(np.mean(pad ** 2)) + 1e-9)) * (.35 + .65 * arc)[:, None]
     duck = 10 ** (-7.0 / 20); bed *= (1 - (1 - duck) * sp)[:, None]; fx *= (1.5 - .75 * sp)[:, None]
+    if real:                                                                                # second, faster duck only where words live (0.7-5.5 kHz): lows keep their weight
+        q = np.convolve(np.abs(vo) > .012, np.ones(int(.09 * SR)), "same") > 0; q = signal.sosfiltfilt(signal.butter(2, 14, "low", fs=SR, output="sos"), q.astype(float)).clip(0, 1)
+        fx -= signal.sosfiltfilt(signal.butter(2, [700, 5500], "band", fs=SR, output="sos"), fx, axis=0) * (.62 * q)[:, None]
     g = np.ones(N)
     for t0, t1 in C["dips"]: g[int(max(0, t0) * SR):int(t1 * SR)] = .03
     k = int(.012 * SR); g = np.convolve(np.pad(g, k, mode="edge"), np.hanning(2 * k + 1) / np.hanning(2 * k + 1).sum(), "valid")[:N]
     for t0, t1 in C["dips"]: g[int(t1 * SR):int((t1 + .02) * SR)] = 1
-    mix = vo[:, None] + (fx + bed) * g[:, None]; e = int(.30 * SR); mix[-e:] *= np.linspace(1, 0, e)[:, None]; mix = np.tanh(mix * 1.05) / 1.05; raw = W / "raw.wav"; wavfile.write(raw, SR, mix.astype(np.float32))
+    mix = vo[:, None] + (fx + bed) * g[:, None]; e = int(.30 * SR); mix[-e:] *= np.linspace(1, 0, e)[:, None]; mix = np.tanh(mix * 1.05) / 1.05; raw = W / ("raw_real.wav" if real else "raw.wav"); wavfile.write(raw, SR, mix.astype(np.float32))
+    if real: wavfile.write(W / "stem_sfx_real.wav", SR, (fx * g[:, None]).astype(np.float32)); wavfile.write(W / "stem_vo.wav", SR, vo.astype(np.float32))
     pre = "alimiter=limit=0.93:attack=2:release=60:level=false"; LN = "loudnorm=I=-15.0:TP=-1.2:LRA=9"; m = json.loads(re.findall(r"\{[^{}]+\}", sh(["ffmpeg", "-hide_banner", "-i", str(raw), "-af", f"{pre},{LN}:print_format=json", "-f", "null", "-"]))[-1])
     o = sh(["ffmpeg", "-y", "-hide_banner", "-i", str(raw), "-af", f"{pre},{LN}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true:print_format=json", "-ar", str(SR), "-c:a", "pcm_s24le", a.out]); r = json.loads(re.findall(r"\{[^{}]+\}", o)[-1])
     st = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", a.out, "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2); x = st.mean(1); hf = signal.sosfilt(signal.butter(4, 2000, "high", fs=SR, output="sos"), x); w = int(.05 * SR); busy = env > .004
-    for c in C["layers"]: i = int(max(0, c["t"]) * SR); busy[i:i + int(.6 * SR)] = True
+    for c in [] if real else C["layers"]: i = int(max(0, c["t"]) * SR); busy[i:i + int(.6 * SR)] = True
+    if real: busy |= np.convolve(np.abs(fx * g[:, None]).max(1) > .003, np.ones(int(.1 * SR)), "same")[:len(busy)] > 0      # recorded tails are longer: use the stem itself
     db = lambda q: 20 * np.log10(np.sqrt(np.mean(q ** 2)) + 1e-9); n = min(len(hf), N); ps = [db(hf[i:i + w]) for i in range(0, n - w, w) if not busy[i:i + w].any()]; q = np.sort([db(hf[i:i + w]) for i in range(0, n - w, w)]); fl = np.median(ps) if len(ps) > 3 else np.median(q[:max(3, len(q) // 20)])
     dips = [round(float(db(x[int((t1 + .005) * SR):int((t1 + .12) * SR)]) - db(x[int((t0 + .03) * SR):int((t1 - .02) * SR)])), 1) for t0, t1 in C["dips"]]
     corr = float(np.corrcoef(st[:, 0], st[:, 1])[0, 1]); secs = [db(x[int(q0 * SR):int((q0 + 1) * SR)]) for q0 in range(int(D))]
     rep = dict(lufs=float(r["output_i"]), dbtp=float(r["output_tp"]), lra=float(r["output_lra"]), norm=r["normalization_type"], pause_floor_gt2k=round(float(fl), 1), pause_windows=len(ps), sfx_layers=len(C["layers"]), sfx_events=len({c["event"] for c in C["layers"]}), layers_per_s=round(len(C["layers"]) / D, 2), dips=len(C["dips"]), dip_contrast_db=dips, stereo_corr=round(corr, 3), duck_db=-7.0, music="drone + pulse arc", fish_model=T["fish_model"], words=T["words"], wpm=T["wpm"])
-    (W / "mix_report.json").write_text(json.dumps(rep, indent=1)); print(json.dumps(rep))
+    if real: rep.update(sfx_source="recorded, CC0 (FSD50K)", recorded_files=len(files), synthetic_sfx_layers=0)
+    (W / ("mix_report_real.json" if real else "mix_report.json")).write_text(json.dumps(rep, indent=1)); print(json.dumps(rep))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); s = p.add_subparsers(dest="c", required=True)
     v = s.add_parser("vo"); v.add_argument("--script", required=True); v.add_argument("--work", required=True); v.set_defaults(f=cmd_vo)
     m = s.add_parser("mix"); m.add_argument("--work", required=True); m.add_argument("--out", required=True); m.set_defaults(f=cmd_mix)
-    m = s.add_parser("mix3"); m.add_argument("--work", required=True); m.add_argument("--out", required=True); m.set_defaults(f=cmd_mix3)
+    m = s.add_parser("mix3"); m.add_argument("--work", required=True); m.add_argument("--out", required=True); m.add_argument("--real", help="cue sheet JSON: recorded clips replace every synthetic SFX"); m.set_defaults(f=cmd_mix3)
     a = p.parse_args(); a.f(a)

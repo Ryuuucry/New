@@ -1,0 +1,29 @@
+{
+ "lufs": -14.78,
+ "dbtp": -1.21,
+ "lra": 5.1,
+ "norm": "linear",
+ "pause_floor_gt2k": -61.9,
+ "pause_windows": 2,
+ "sfx_layers": 145,
+ "sfx_events": 28,
+ "layers_per_s": 4.83,
+ "dips": 4,
+ "dip_contrast_db": [
+  52.4,
+  4.7,
+  18.9,
+  3.6
+ ],
+ "stereo_corr": 0.973,
+ "duck_db": -7.0,
+ "music": "drone + pulse arc",
+ "fish_model": [
+  "s2-pro"
+ ],
+ "words": 73,
+ "wpm": 158.7,
+ "sfx_source": "recorded, CC0 (FSD50K)",
+ "recorded_files": 41,
+ "synthetic_sfx_layers": 0
+}
